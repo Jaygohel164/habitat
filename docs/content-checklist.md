@@ -8,7 +8,8 @@ Nothing goes on the website until you've given it to us; missing items show as p
 - [ ] Owner name, a short message from the owner, and an owner photo (optional)
 - [ ] 2–3 lines on how Dwarkesh PG started and what it stands for
 - [ ] Year started (for "years running")
-- [ ] Main phone number for "Call to book a visit", and calling/visiting hours (enquiries are by phone only)
+- [x] Main phone number for "Call to book a visit": 92744 99887 (2026-11-30)
+- [ ] Calling/visiting hours (enquiries are by phone only)
 - [ ] Real numbers for stats, only if you're comfortable publishing them: residents hosted so far, locations, total beds
 - [ ] Logo (if one exists); otherwise we design a wordmark
 - [ ] Footer background photo (the domed landmark): the trial image came from a web search and its licence is unknown. Send your own photo of it (or another Vadodara landmark), or we use a freely licensed one, before launch
@@ -49,3 +50,13 @@ File names like `room-double-01.jpg`. We resize, convert to AVIF/WebP and write 
 
 ## 4. Reviews (only real ones)
 - [ ] Screenshots or links of Google reviews, or written feedback from residents with their permission to publish (name + course/job is enough; photo only with consent)
+
+## Race Course (Location One): received 2026-11-30
+Girls only; intro line; rents (twin non-AC ₹5,500 · twin ₹7,000 · triple ₹6,000); facilities;
+gas & general light bill included. Still to confirm:
+- [ ] Is the ₹7,000 twin room AC? Is triple sharing AC or non-AC?
+- [ ] Does every room have an attached bathroom?
+- [ ] Deposit for each room type, and beds available now
+- [ ] Which other facilities are included in rent (Wi-Fi, washing machine, cleaning…) and which cost extra
+- [ ] Meals, house rules, nearby landmarks, exterior and bathroom photos
+

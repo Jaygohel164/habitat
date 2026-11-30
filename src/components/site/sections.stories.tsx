@@ -47,7 +47,12 @@ export const FacilitiesAwaitingOwner: Story = {
 
 export const FacilitiesSplit: Story = {
   render: () => (
-    <FacilityGrid items={amenityCatalogue.slice(0, 6).map((a, i) => ({ ...a, included: i % 3 === 0 ? false : i % 3 === 1 ? true : null }))} />
+    <FacilityGrid
+      items={[
+        ...amenityCatalogue.filter((a) => a.scope === 'room').slice(0, 3),
+        ...amenityCatalogue.filter((a) => a.scope === 'shared').slice(0, 3),
+      ].map((a, i) => ({ ...a, included: i % 3 === 0 ? false : i % 3 === 1 ? true : null }))}
+    />
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getAllByText('Included in rent').length).toBeGreaterThan(0)

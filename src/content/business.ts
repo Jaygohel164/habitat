@@ -3,7 +3,7 @@ import type { Amenity, Business, Testimonial } from "./model"
 const env = (v: string | undefined) => (v && v.trim() ? v.trim() : null)
 
 /**
- * Facts confirmed by the owner so far: name "Dwarkesh PG", city Vadodara, Gujarat.
+ * Facts confirmed by the owner so far: name "Dwarkesh PG", city Vadodara, Gujarat, phone 92744 99887.
  * Everything else is null until supplied (see docs/content-checklist.md).
  */
 export const business: Business = {
@@ -21,7 +21,8 @@ export const business: Business = {
   owner: { name: null, message: null, photo: null },
   contact: {
     // Enquiries are by phone only (owner's decision); WhatsApp and email are not used.
-    phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE),
+    // Owner's number (2026-11-30); NEXT_PUBLIC_CONTACT_PHONE can override it.
+    phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? "+919274499887",
     whatsapp: null,
     email: null,
     hours: null,
@@ -44,6 +45,7 @@ export const amenityCatalogue: Amenity[] = [
   { id: "wardrobe", label: "Wardrobe", icon: "Shirt", scope: "room" },
   { id: "study-table", label: "Study table & chair", icon: "LampDesk", scope: "room" },
   { id: "attached-bath", label: "Attached bathroom", icon: "Bath", scope: "room" },
+  { id: "locker", label: "Personal locker", icon: "LockKeyhole", scope: "room" },
   // Shared at the PG
   { id: "meals", label: "Meals", icon: "Utensils", scope: "shared" },
   { id: "wifi", label: "Wi-Fi", icon: "Wifi", scope: "shared" },
@@ -56,6 +58,10 @@ export const amenityCatalogue: Amenity[] = [
   { id: "parking", label: "Parking", icon: "SquareParking", scope: "shared" },
   { id: "study", label: "Study area", icon: "BookOpen", scope: "shared" },
   { id: "fridge", label: "Refrigerator", icon: "Refrigerator", scope: "shared" },
+  { id: "washing-machine", label: "Washing machine", icon: "WashingMachine", scope: "shared" },
+  { id: "gas-stove", label: "Gas stove", icon: "CookingPot", scope: "shared" },
+  { id: "water-24h", label: "24-hour water supply", icon: "Droplets", scope: "shared" },
+  { id: "bills", label: "Gas & general light bill", icon: "Receipt", scope: "shared" },
 ]
 
 /** Real resident reviews only, added with permission. Empty until provided. */

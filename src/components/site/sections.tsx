@@ -7,10 +7,14 @@ import {
   Cctv,
   CheckIcon,
   CircleHelpIcon,
+  CookingPot,
+  Droplets,
   GlassWater,
   LampDesk,
+  LockKeyhole,
   PhoneIcon,
   PlusIcon,
+  Receipt,
   Refrigerator,
   Shirt,
   ShowerHead,
@@ -181,12 +185,13 @@ export function RoomCards({ rows, phone }: { rows: RoomType[]; phone: string | n
 
 const icons: Record<string, LucideIcon> = {
   Utensils, Wifi, AirVent, Sparkles, WashingMachine, BatteryCharging, ShowerHead, GlassWater, Cctv, SquareParking, BookOpen, Refrigerator,
-  BedDouble, Shirt, LampDesk, Bath,
+  BedDouble, Shirt, LampDesk, Bath, LockKeyhole, CookingPot, Droplets, Receipt,
 }
 
 /**
  * Facility tiles. Only what the owner has listed is shown; nothing is assumed.
- * `included`: true = in rent, false = extra cost, null = offered, cost to confirm, undefined = general list.
+ * `included`: true = in rent, false = extra cost; null (owner listed it, said nothing about cost)
+ * and undefined (general list) show no cost line, rather than "to confirm" on every tile.
  */
 export function FacilityGrid({
   items,
@@ -197,13 +202,7 @@ export function FacilityGrid({
 }) {
   if (!items.length) return <Placeholder inline={false}>{emptyText}</Placeholder>
   const state = (inc: boolean | null | undefined) =>
-    inc === undefined
-      ? null
-      : inc === true
-        ? { text: "Included in rent", Icon: CheckIcon }
-        : inc === false
-          ? { text: "At extra cost", Icon: PlusIcon }
-          : { text: "Cost to confirm", Icon: CircleHelpIcon }
+    inc === true ? { text: "Included in rent", Icon: CheckIcon } : inc === false ? { text: "At extra cost", Icon: PlusIcon } : null
   const tiles = (list: typeof items) => (
     <ul className="grid grid-cols-2 border-t border-l border-border md:grid-cols-4">
       {list.map((a) => {
