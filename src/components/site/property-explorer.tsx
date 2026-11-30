@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
-import { ArrowDownIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon } from "lucide-react"
 
 import { Photo, Placeholder } from "@/components/site/placeholder"
 import { Badge } from "@/components/ui/badge"
@@ -31,7 +31,6 @@ export function PropertyExplorer({
   showcases: { slug: string; node: React.ReactNode }[]
 }) {
   const [open, setOpen] = useState<string | null>(null)
-  const [preview, setPreview] = useState<string>(summaries.find((s) => s.openable)?.slug ?? summaries[0]?.slug ?? "")
   const openRef = useRef<string | null>(null)
   useLayoutEffect(() => {
     openRef.current = open
@@ -52,7 +51,6 @@ export function PropertyExplorer({
       }
       animateOpen.current = { slug, scroll }
       setOpen(slug)
-      setPreview(slug)
       if (push) history.pushState({ pg: slug }, "", `#${slug}`)
     },
     [byslug]
@@ -158,127 +156,99 @@ export function PropertyExplorer({
     }
   }, [openPg, closePg, byslug])
 
-  const current = byslug(preview)
-
+  // One list: each PG's details open right under its own row; opening another closes the last one
   return (
-    <div className="flex flex-col">
-      <div className="grid gap-10 md:grid-cols-12 md:gap-14">
-        {/* Large photo that follows the hovered / focused PG (desktop) */}
-        <div className="hidden md:col-span-5 md:block">
-          <div className="sticky top-24">
-            <div className="arch relative aspect-[4/5] overflow-hidden bg-secondary">
-              {summaries.map((s) => (
-                <div
-                  key={s.slug}
-                  aria-hidden={s.slug !== preview}
-                  className={cn(
-                    "absolute inset-0 transition-[clip-path,opacity] duration-700 ease-[cubic-bezier(.65,0,.35,1)]",
-                    s.slug === preview ? "opacity-100 [clip-path:inset(0%_0%_0%_0%)]" : "opacity-0 [clip-path:inset(0%_0%_100%_0%)]"
-                  )}
-                >
-                  <Photo image={s.cover ?? undefined} label={`${s.name}: photo coming soon`} sizes="40vw" />
-                </div>
-              ))}
-            </div>
-            {current && (
-              <p className="mt-4 text-sm text-muted-foreground" aria-hidden>
-                {current.label}
-                {current.name !== current.label ? ` · ${current.name}` : ""}
-                {current.photoCount ? ` · ${current.photoCount} photos` : ""}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* The index */}
-        <ol className="flex flex-col border-t border-border md:col-span-7">
-          {summaries.map((s) => {
-            const isOpen = open === s.slug
-            return (
-              <li
-                key={s.slug}
-                data-row-for={s.slug}
-                // Only PGs with a photo take over the big picture; others keep the last real one
-                onMouseEnter={() => s.cover && setPreview(s.slug)}
-                onFocusCapture={() => s.cover && setPreview(s.slug)}
+    <ol className="flex flex-col border-t border-border">
+      {summaries.map((s) => {
+        const isOpen = open === s.slug
+        const showcase = showcases.find((x) => x.slug === s.slug)
+        return (
+          <li key={s.slug} data-row-for={s.slug} className="border-b border-border">
+            <div
+              className={cn(
+                "group relative grid gap-5 py-8 pl-6 transition-colors md:grid-cols-12 md:items-center md:gap-10 md:py-10 md:pl-8",
+                isOpen && "bg-card"
+              )}
+            >
+              <span
+                aria-hidden
                 className={cn(
-                  "group relative grid gap-5 border-b border-border py-8 pl-6 transition-colors md:py-10 md:pl-8",
-                  isOpen && "bg-card"
+                  "absolute top-0 bottom-0 left-0 w-0.5 origin-top bg-primary transition-transform duration-500",
+                  isOpen ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"
                 )}
-              >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute top-0 bottom-0 left-0 w-0.5 origin-top bg-primary transition-transform duration-500",
-                    isOpen || s.slug === preview ? "scale-y-100" : "scale-y-0"
-                  )}
-                />
-                {/* phone: a row carries its own photo once it has one (no screen-high placeholders) */}
-                {s.cover && (
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-secondary md:hidden">
-                    <Photo image={s.cover} label={s.name} sizes="100vw" />
-                  </div>
-                )}
-                <div className="flex flex-col gap-4">
-                  <div>
-                    {s.name !== s.label && <p className="mb-2 text-sm font-medium tracking-wide text-primary-active">{s.label}</p>}
-                    <h3 className="text-[clamp(1.75rem,3.2vw,2.6rem)] leading-none">{s.name}</h3>
-                    <p className="mt-2 text-muted-foreground">
-                      {s.area && s.area !== s.name ? `${s.area}, Vadodara` : s.openable ? "Vadodara, Gujarat" : "Details coming soon"}
-                    </p>
-                  </div>
-                  {s.openable && (
-                    <>
-                      <p className="max-w-xl text-lg">
-                        {s.shortIntro ?? <Placeholder>One or two lines about this PG, from the owner</Placeholder>}
-                      </p>
-                      <div className="flex flex-wrap items-center gap-2 text-sm">
-                        {s.gender ? <Badge variant="secondary">{genderLabel[s.gender]}</Badge> : <Placeholder>Boys / girls</Placeholder>}
-                        {s.rentFrom != null ? (
-                          <span className="tabular-nums">from ₹{s.rentFrom.toLocaleString("en-IN")}/month</span>
-                        ) : (
-                          <Placeholder>from ₹ rent</Placeholder>
-                        )}
-                        {s.highlights.slice(0, 3).map((h) => (
-                          <Badge key={h} variant="outline">
-                            {h}
-                          </Badge>
-                        ))}
-                        {s.photoCount > 0 && <span className="text-muted-foreground">{s.photoCount} photos</span>}
-                      </div>
-                    </>
-                  )}
-                  <div>
-                    {s.openable ? (
-                      <a
-                        href={`#${s.slug}`}
-                        data-open-pg={s.slug}
-                        aria-controls={s.slug}
-                        aria-expanded={isOpen}
-                        className={cn(buttonVariants({ variant: isOpen ? "outline" : "default", size: "lg" }), "group/btn")}
-                      >
-                        {isOpen ? "Details open below" : "Explore details"}
-                        <ArrowDownIcon data-icon="inline-end" aria-hidden className="transition-transform group-hover/btn:translate-y-0.5" />
-                      </a>
-                    ) : (
-                      <span className="text-sm">Photos, rooms and prices for this PG are on their way.</span>
-                    )}
-                  </div>
+              />
+              {/* A row carries its own photo once it has one (no screen-high placeholders) */}
+              {s.cover && (
+                <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-secondary md:col-span-5 md:aspect-[4/3]">
+                  <Photo
+                    image={s.cover}
+                    label={s.name}
+                    sizes="(min-width: 768px) 40vw, 100vw"
+                    className="transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
                 </div>
-              </li>
-            )
-          })}
-        </ol>
-      </div>
-
-      {/* The showcases: all in the HTML, one visible at a time */}
-      <div>
-        {showcases.map(({ slug, node }) => (
-          <div key={slug} id={slug} data-showcase="" hidden={open !== slug} className="mt-16 scroll-mt-4 overflow-hidden">
-            {node}
-          </div>
-        ))}
-      </div>
-    </div>
+              )}
+              <div className={cn("flex flex-col gap-4", s.cover ? "md:col-span-7" : "md:col-span-12")}>
+                <div>
+                  {s.name !== s.label && <p className="mb-2 text-sm font-medium tracking-wide text-primary-active">{s.label}</p>}
+                  <h3 className="text-[clamp(1.75rem,3.2vw,2.6rem)] leading-none">{s.name}</h3>
+                  <p className="mt-2 text-muted-foreground">
+                    {s.area && s.area !== s.name ? `${s.area}, Vadodara` : s.openable ? "Vadodara, Gujarat" : "Details coming soon"}
+                  </p>
+                </div>
+                {s.openable && (
+                  <>
+                    <p className="max-w-xl text-lg">
+                      {s.shortIntro ?? <Placeholder>One or two lines about this PG, from the owner</Placeholder>}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      {s.gender ? <Badge variant="secondary">{genderLabel[s.gender]}</Badge> : <Placeholder>Boys / girls</Placeholder>}
+                      {s.rentFrom != null ? (
+                        <span className="tabular-nums">from ₹{s.rentFrom.toLocaleString("en-IN")}/month</span>
+                      ) : (
+                        <Placeholder>from ₹ rent</Placeholder>
+                      )}
+                      {s.highlights.slice(0, 3).map((h) => (
+                        <Badge key={h} variant="outline">
+                          {h}
+                        </Badge>
+                      ))}
+                      {s.photoCount > 0 && <span className="text-muted-foreground">{s.photoCount} photos</span>}
+                    </div>
+                  </>
+                )}
+                <div>
+                  {s.openable ? (
+                    // Open: the same button closes it again
+                    <a
+                      href={isOpen ? "#our-pgs" : `#${s.slug}`}
+                      {...(isOpen ? { "data-close-pg": "" } : { "data-open-pg": s.slug })}
+                      aria-controls={s.slug}
+                      aria-expanded={isOpen}
+                      className={cn(buttonVariants({ variant: isOpen ? "outline" : "default", size: "lg" }), "group/btn")}
+                    >
+                      {isOpen ? "Close details" : "Explore details"}
+                      {isOpen ? (
+                        <ArrowUpIcon data-icon="inline-end" aria-hidden className="transition-transform group-hover/btn:-translate-y-0.5" />
+                      ) : (
+                        <ArrowDownIcon data-icon="inline-end" aria-hidden className="transition-transform group-hover/btn:translate-y-0.5" />
+                      )}
+                    </a>
+                  ) : (
+                    <span className="text-sm">Photos, rooms and prices for this PG are on their way.</span>
+                  )}
+                </div>
+              </div>
+            </div>
+            {/* This PG's details: always in the HTML (search engines, no-JS :target), shown when open */}
+            {showcase && (
+              <div id={s.slug} data-showcase="" hidden={!isOpen} className="scroll-mt-4 overflow-hidden pb-10">
+                {showcase.node}
+              </div>
+            )}
+          </li>
+        )
+      })}
+    </ol>
   )
 }

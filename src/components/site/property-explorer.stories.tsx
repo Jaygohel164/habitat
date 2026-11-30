@@ -59,16 +59,26 @@ export const SwitchBetweenPGs: Story = {
   render: () => explorer(withSample, sampleSummaries),
   play: async ({ userEvent, canvasElement }) => {
     const doc = canvasElement.ownerDocument
-    const btn = (slug: string) => doc.querySelector<HTMLElement>(`[data-row-for="${slug}"] [data-open-pg]`)!
+    // the row's button opens its PG, and once open the same button closes it
+    const btn = (slug: string) => doc.querySelector<HTMLElement>(`[data-row-for="${slug}"] :is([data-open-pg],[data-close-pg])`)!
     await userEvent.click(btn('pg-1'))
     await waitFor(() => expect(doc.getElementById('pg-1')).toBeVisible())
+    // details open right under their own row, not at the end of the list
+    await expect(doc.querySelector('[data-row-for="pg-1"]')!.contains(doc.getElementById('pg-1'))).toBe(true)
+    await expect(btn('pg-1')).toHaveTextContent(/close details/i)
     await userEvent.click(btn('pg-2'))
     await expect(btn('pg-2')).toHaveAttribute('aria-expanded', 'true')
     await waitFor(() => expect(doc.getElementById('pg-2')).toBeVisible())
     await expect(doc.getElementById('pg-1')).not.toBeVisible()
+    await expect(btn('pg-1')).toHaveTextContent(/explore details/i)
     // Esc closes when focus is inside the open PG
     doc.getElementById('pg-2-title')!.focus()
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(doc.getElementById('pg-2')).not.toBeVisible())
+    // and the row button closes too
+    await userEvent.click(btn('pg-1'))
+    await waitFor(() => expect(doc.getElementById('pg-1')).toBeVisible())
+    await userEvent.click(btn('pg-1'))
+    await waitFor(() => expect(doc.getElementById('pg-1')).not.toBeVisible())
   },
 }

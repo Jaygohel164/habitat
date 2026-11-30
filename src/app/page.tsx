@@ -5,7 +5,7 @@ import { Hero } from "@/components/site/hero"
 import { LifeSection, lifePhotos } from "@/components/site/life-section"
 import { PropertyExplorer } from "@/components/site/property-explorer"
 import { PropertyShowcase } from "@/components/site/property-showcase"
-import { FaqList, Reviews, Section, WhyUs } from "@/components/site/sections"
+import { FaqList, Reviews, Section } from "@/components/site/sections"
 import {
   coverImage,
   faqs,
@@ -13,7 +13,6 @@ import {
   getProperties,
   mapLocations,
   propertySummaries,
-  publishedStats,
   testimonials,
 } from "@/lib/content"
 
@@ -56,6 +55,15 @@ export default function HomePage() {
       </Section>
 
       <Section
+        id="find-us"
+        eyebrow="Find us"
+        title={`Find us across ${business.city}.`}
+        intro="Tap a pin for directions in Google Maps, or open that PG's details."
+      >
+        <CityMap locations={mapLocations()} />
+      </Section>
+
+      <Section
         id="life"
         eyebrow="Life at Dwarkesh PG"
         title="Comfort, not a hostel."
@@ -64,25 +72,11 @@ export default function HomePage() {
         <LifeSection photos={lifePhotos(properties.flatMap((p) => p.gallery))} />
       </Section>
 
-      <Section id="why" eyebrow="Why Dwarkesh PG" title="Why people choose us.">
-        <WhyUs stats={publishedStats()} reasons={["Made for students and working bachelors who are new to Vadodara.", null, null]} />
-      </Section>
-
       {testimonials.length > 0 && (
         <Section id="reviews" eyebrow="Reviews" title="What residents say.">
           <Reviews items={testimonials} googleUrl={business.social.googleReviews} />
         </Section>
       )}
-
-      <Section
-        id="find-us"
-        eyebrow="Find us"
-        title={`Find us across ${business.city}.`}
-        intro="Tap a pin for directions in Google Maps, or open that PG's details."
-        tone="band"
-      >
-        <CityMap locations={mapLocations()} />
-      </Section>
 
       <Section id="faq" eyebrow="FAQ" title="Before you move in.">
         <FaqList items={faqs} />

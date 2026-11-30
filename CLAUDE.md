@@ -7,8 +7,8 @@ always "Dwarkesh PG". Planning docs: `docs/kickoff-report.md`, `docs/design-dire
 
 ## Status
 Direction A with expressive motion. **Single-page structure (owner-approved):** all 5 PGs live
-on the homepage. "Our PGs" = editorial index + one expandable showcase per PG
-(`PropertyExplorer` + `PropertyShowcase`); no per-PG pages. PG 1 has address, pin and 7 photos;
+on the homepage. "Our PGs" = a list of PG rows; each PG's showcase opens right under its own row,
+one at a time (`PropertyExplorer` + `PropertyShowcase`); no per-PG pages. PG 1 has address, pin and 7 photos;
 PGs 2–5 are placeholders. Proposal/spec: `docs/property-showcase-proposal.md`.
 
 ## Motion rules
@@ -49,8 +49,10 @@ in `node_modules/next/dist/docs/`.
   as renting a whole house. Say PG / PGs / locations. Voice: fun and youthful.
   PG = **Permanent Goodvibes** (`nameMeaning`, initials highlighted beside the wordmark); tagline
   "Your comfort zone, away from your hometown."; values Comfort · Care · Community (all in `business.ts`).
-- **Menu:** Home · Our PGs (dropdown of all PGs; glides to the section or opens a PG) ·
-  Life at Dwarkesh PG · Contact (+ Reviews once real). No About / Gallery / Facilities sections.
+- **Page order = menu order (2026-11-30):** Home · Our PGs (dropdown of all PGs; glides to the
+  section or opens a PG) · Find us (map) · Life at Dwarkesh PG · (Reviews once real) · FAQ ·
+  Contact, then the footer. "Why choose us" is off the page until the owner's new version.
+  No About / Gallery / Facilities sections.
 - **Naming:** never show "PG 1 / PG 2". A PG shows its owner-given name, else its area
   ("Race Course"), else its label ("Location One", "Location Two", …), with the label as the eyebrow.
 - **Type:** wide display capitals for the wordmark/titles/names, Rasa italic for the tagline,
