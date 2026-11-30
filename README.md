@@ -2,6 +2,8 @@
 
 A modern, responsive accommodation platform for discovering rooms, exploring amenities, comparing stays, and making enquiries. It's being built for a PG (paying guest) accommodation business.
 
+Live draft: https://dwarkesh-pg-eight.vercel.app (Vercel project `habitat21/dwarkesh-pg`; not indexed by search engines until launch)
+
 ## Run it
 
 ```bash
