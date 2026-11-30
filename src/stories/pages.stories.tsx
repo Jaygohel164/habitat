@@ -7,12 +7,13 @@ import { MobileActionBar } from '@/components/site/contact-actions'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { business } from '@/content/business'
+import { propertySummaries } from '@/lib/content'
 
 /** Full pages with the real layout chrome, for design review. */
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader name={business.name} phone={business.contact.phone} />
+      <SiteHeader name={business.name} phone={business.contact.phone} homes={propertySummaries()} />
       <main id="main" className="flex-1">
         {children}
       </main>
@@ -36,7 +37,7 @@ export const Home: Story = {
     </Shell>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(/PG living in Vadodara/)
+    await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(/Your home in Vadodara/)
   },
 }
 

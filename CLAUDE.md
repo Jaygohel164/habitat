@@ -44,6 +44,10 @@ in `node_modules/next/dist/docs/`.
 - **Contact is by phone only.** No enquiry forms, email, WhatsApp or anything that needs
   technical upkeep after launch. CTAs are "Call to book a visit" (`CallBlock`, tel: links);
   numbers come from `NEXT_PUBLIC_CONTACT_PHONE` or a PG's own `contact.phone`.
+- **Positioning:** a home away from home, like renting a flat in a new city, not a
+  paying-guest/hostel arrangement ("Life at Dwarkesh PG" section, hero copy).
+- **Menu:** Home · Our PGs (dropdown of all homes; glides to the section or opens a home) ·
+  Life at Dwarkesh PG · Contact (+ Reviews once real). No About / Gallery / Facilities sections.
 - **Naming:** never show "PG 1 / PG 2". A PG shows its owner-given name, else its area
   ("Race Course"), else its label ("Home One", "Home Two", …), with the label as the eyebrow.
 

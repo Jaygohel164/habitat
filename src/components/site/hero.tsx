@@ -97,11 +97,11 @@ export function Hero({
             {city}, Gujarat
           </p>
           <h1 id="hero-title" data-hero-title className="text-[clamp(3rem,7.4vw,6.5rem)]">
-            PG living in {city}, without the guesswork.
+            Your home in {city}, away from home.
           </h1>
           <p data-hero-fade className="max-w-md text-lg text-muted-foreground">
-            Rooms, prices, food and photos for every Dwarkesh PG location, in one place. See it here, then visit before
-            you decide.
+            Five Dwarkesh PG homes across the city. See the rooms, photos and exact location of each, then call to book
+            a visit.
           </p>
           <div data-hero-fade className="flex flex-col gap-3 sm:flex-row">
             <a href={phone ? `tel:${phone}` : "/#contact"} className={buttonVariants({ size: "lg" })}>

@@ -6,16 +6,17 @@ import { MobileActionBar } from "@/components/site/contact-actions"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { getBusiness } from "@/lib/content"
+import { getBusiness, propertySummaries } from "@/lib/content"
 import { headingFont, sansFont } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 
 const business = getBusiness()
+const homes = propertySummaries().map(({ slug, label, name, area, openable }) => ({ slug, label, name, area, openable }))
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: `${business.name}: PG accommodation in ${business.city}`, template: `%s · ${business.name}` },
-  description: `Rooms, prices, food, photos and directions for every ${business.name} location in ${business.city}, Gujarat. Book a visit or WhatsApp us.`,
+  title: { default: `${business.name}: your home in ${business.city}`, template: `%s · ${business.name}` },
+  description: `Five ${business.name} homes across ${business.city}, Gujarat. See the rooms, photos and exact location of each, then call to book a visit.`,
   // Draft build: keep out of search engines until launch.
   robots: { index: false, follow: false },
 }
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SmoothScroll />
         <TooltipProvider>
-          <SiteHeader name={business.name} phone={business.contact.phone} />
+          <SiteHeader name={business.name} phone={business.contact.phone} homes={homes} />
           <main id="main" className="flex-1">
             {children}
           </main>

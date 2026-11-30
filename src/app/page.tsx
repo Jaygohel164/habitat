@@ -1,19 +1,16 @@
 import { CityMap } from "@/components/site/city-map"
 import { CallBlock } from "@/components/site/call-block"
-import { Gallery, type GalleryItem } from "@/components/site/gallery"
 import { Hero } from "@/components/site/hero"
-import { Placeholder } from "@/components/site/placeholder"
+import { LifeSection, lifePhotos } from "@/components/site/life-section"
 import { PropertyExplorer } from "@/components/site/property-explorer"
 import { PropertyShowcase } from "@/components/site/property-showcase"
-import { FacilityGrid, FaqList, Reviews, Section, WhyUs } from "@/components/site/sections"
+import { FaqList, Reviews, Section, WhyUs } from "@/components/site/sections"
 import {
-  confirmedAmenities,
   coverImage,
   faqs,
   getBusiness,
   getProperties,
   mapLocations,
-  propertyDisplayName,
   propertySummaries,
   publishedStats,
   testimonials,
@@ -26,8 +23,6 @@ export default function HomePage() {
   const total = properties.length
   // Hero photo: the first PG with a cover
   const heroCover = properties.map((p) => coverImage(p)).find(Boolean)
-  // Homepage gallery: every PG's photos, each tagged with its PG (filter by PG)
-  const allPhotos: GalleryItem[] = properties.flatMap((p) => p.gallery.map((g) => ({ ...g, group: propertyDisplayName(p) })))
 
   return (
     <>
@@ -38,25 +33,12 @@ export default function HomePage() {
         phone={business.contact.phone}
       />
 
-      <Section id="about" eyebrow="About Dwarkesh PG" title="A local PG business in Vadodara.">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <p className="font-heading text-[clamp(1.5rem,2.6vw,2.1rem)] leading-snug">
-              {business.intro ?? <Placeholder>How Dwarkesh PG started and what it stands for, in the owner&apos;s words</Placeholder>}
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 md:col-span-5">
-            <p className="text-sm text-muted-foreground">From the owner</p>
-            <p className="text-lg">{business.owner.message ?? <Placeholder>A short note from the owner, with name and photo</Placeholder>}</p>
-          </div>
-        </div>
-      </Section>
 
       <Section
         id="our-pgs"
         eyebrow="Our PGs"
-        title="Explore our PG locations."
-        intro={`${total} Dwarkesh PG homes across ${business.city}. Open any one to see its photos, rooms, facilities and exact location.`}
+        title={`${total} homes across ${business.city}.`}
+        intro="Pick a home to see its photos, rooms, facilities and exact location, then call to visit."
         tone="band"
       >
         <PropertyExplorer
@@ -68,28 +50,20 @@ export default function HomePage() {
         />
       </Section>
 
-      <Section id="why" eyebrow="Why Dwarkesh PG" title="Why people choose Dwarkesh PG." tone="indigo">
+      <Section
+        id="life"
+        eyebrow="Life at Dwarkesh PG"
+        title="Not a PG. A home in Vadodara."
+        tone="indigo"
+      >
+        <LifeSection photos={lifePhotos(properties.flatMap((p) => p.gallery))} />
+      </Section>
+
+      <Section id="why" eyebrow="Why Dwarkesh PG" title="Why people choose Dwarkesh PG.">
         <WhyUs stats={publishedStats()} reasons={[null, null, null]} />
       </Section>
 
-      <Section
-        id="facilities"
-        eyebrow="Facilities & services"
-        title="What living at Dwarkesh PG includes."
-        intro="Each PG lists its own facilities in its details. Here is what our PGs offer overall."
-      >
-        <FacilityGrid items={confirmedAmenities()} emptyText="Facilities and services across Dwarkesh PG, from the owner" />
-      </Section>
 
-      <Section
-        id="gallery"
-        eyebrow="Gallery"
-        title="See every corner before you visit."
-        intro="Real photos from our PGs. Filter by PG, and tap any photo to view it full screen."
-        tone="band"
-      >
-        <Gallery images={allPhotos} galleryId="home-gallery" filterBy="group" />
-      </Section>
 
       {testimonials.length > 0 && (
         <Section id="reviews" eyebrow="Reviews" title="What residents say.">

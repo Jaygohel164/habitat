@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import type { PropertySummary } from "@/lib/content"
 import { MOTION_OK, ScrollTrigger, gsap } from "@/lib/gsap"
-import { scrollToEl } from "@/lib/scroll"
+import { OPEN_PG_EVENT, scrollToEl } from "@/lib/scroll"
 import { cn } from "@/lib/utils"
 
 const genderLabel = { boys: "Boys", girls: "Girls", "co-living": "Co-living" } as const
@@ -136,9 +136,17 @@ export function PropertyExplorer({
       const inside = target && openRef.current && document.getElementById(openRef.current)?.contains(target)
       if (openRef.current && !inside) closePg({ push: false })
     }
+    // From the header's "Our PGs" menu: open the home, or glide to its row if it has no details yet
+    const onRequest = (e: Event) => {
+      const slug = (e as CustomEvent<string>).detail
+      if (byslug(slug)?.openable) return openPg(slug)
+      const row = document.querySelector(`[data-row-for="${slug}"]`)
+      if (row) scrollToEl(row, { offset: 120 })
+    }
     window.addEventListener("click", onClick, true)
     window.addEventListener("keydown", onKey)
     window.addEventListener("popstate", onPop)
+    window.addEventListener(OPEN_PG_EVENT, onRequest)
     // Deep link: /#pg-2 opens PG 2 on load
     const h = decodeURIComponent(location.hash.slice(1))
     if (byslug(h)?.openable) openPg(h, { push: false })
@@ -146,6 +154,7 @@ export function PropertyExplorer({
       window.removeEventListener("click", onClick, true)
       window.removeEventListener("keydown", onKey)
       window.removeEventListener("popstate", onPop)
+      window.removeEventListener(OPEN_PG_EVENT, onRequest)
     }
   }, [openPg, closePg, byslug])
 
@@ -189,8 +198,9 @@ export function PropertyExplorer({
               <li
                 key={s.slug}
                 data-row-for={s.slug}
-                onMouseEnter={() => setPreview(s.slug)}
-                onFocusCapture={() => setPreview(s.slug)}
+                // Only homes with a photo take over the big picture; others keep the last real one
+                onMouseEnter={() => s.cover && setPreview(s.slug)}
+                onFocusCapture={() => s.cover && setPreview(s.slug)}
                 className={cn(
                   "group relative grid gap-5 border-b border-border py-8 pl-6 transition-colors md:py-10 md:pl-8",
                   isOpen && "bg-card"

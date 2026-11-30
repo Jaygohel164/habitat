@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, within } from 'storybook/test'
 
 import { business } from '@/content/business'
+import { propertySummaries } from '@/lib/content'
 import { MobileActionBar } from './contact-actions'
 import { SiteFooter } from './site-footer'
 import { SiteHeader } from './site-header'
@@ -14,15 +15,23 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Header: Story = {
-  render: () => <SiteHeader name={business.name} />,
-  play: async ({ canvas }) => {
+  render: () => <SiteHeader name={business.name} homes={propertySummaries()} />,
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     await expect(canvas.getByRole('link', { name: business.name })).toBeVisible()
+    // "Our PGs" opens a list of all five homes
+    const trigger = canvas.getByRole('button', { name: /our pgs/i })
+    await userEvent.click(trigger)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(canvas.getByRole('link', { name: /all 5 homes/i })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: /race course/i })).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   },
 }
 
 export const HeaderMobileMenu: Story = {
-  render: () => <SiteHeader name={business.name} />,
+  render: () => <SiteHeader name={business.name} homes={propertySummaries()} />,
   globals: { viewport: { value: 'mobile1', isRotated: false } },
   play: async ({ canvas, userEvent, canvasElement }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Open menu' }))
