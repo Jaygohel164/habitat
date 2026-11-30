@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 import { ArchFrame, JaaliDivider, LatticeReveal } from "@/components/brand/jaali"
 import { Photo, Placeholder } from "@/components/site/placeholder"
-import { PriceTable, Section } from "@/components/site/sections"
+import { RoomCards, Section } from "@/components/site/sections"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -99,8 +99,10 @@ export default function DesignSystemPage() {
         <Input className="h-11" placeholder="Inputs are 44px tall" aria-label="Example input" />
       </div>
 
-      <h3 className="mt-20 mb-6 text-3xl">Price table</h3>
-      <PriceTable rows={sampleRooms} />
+      <h3 className="mt-20 mb-6 text-3xl">Room cards</h3>
+      {/* In a PG showcase the cards sit under an h4 ("Rooms & prices"); keep that order here */}
+      <h4 className="sr-only">Rooms &amp; prices (sample)</h4>
+      <RoomCards rows={sampleRooms} phone={null} />
       <p className="mt-3 text-sm text-muted-foreground">Sample numbers for layout only, not Dwarkesh PG&apos;s prices.</p>
     </Section>
   )

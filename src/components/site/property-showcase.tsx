@@ -5,7 +5,7 @@ import { CallBlock } from "@/components/site/call-block"
 import { Gallery } from "@/components/site/gallery"
 import { MapCanvas } from "@/components/site/map-canvas"
 import { Photo, Placeholder } from "@/components/site/placeholder"
-import { DayHere, FacilityGrid, PriceTable } from "@/components/site/sections"
+import { DayHere, FacilityGrid, RoomCards } from "@/components/site/sections"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import type { Property } from "@/content/model"
@@ -182,7 +182,7 @@ export function PropertyShowcase({
 
           {/* D. Rooms & prices */}
           <Part id={`${id}-rooms`} title="Rooms & prices">
-            <PriceTable rows={p.roomTypes} />
+            <RoomCards rows={p.roomTypes} phone={contact.phone} />
           </Part>
 
           {/* C. Facilities: only what this PG has */}

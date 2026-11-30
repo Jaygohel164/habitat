@@ -1,16 +1,22 @@
 import {
   AirVent,
+  Bath,
+  BedDouble,
   BatteryCharging,
   BookOpen,
   Cctv,
   CheckIcon,
   CircleHelpIcon,
   GlassWater,
+  LampDesk,
+  PhoneIcon,
   PlusIcon,
   Refrigerator,
+  Shirt,
   ShowerHead,
   Sparkles,
   SquareParking,
+  Users,
   Utensils,
   WashingMachine,
   Wifi,
@@ -84,7 +90,11 @@ export function Section({
 
 const availabilityLabel = { available: "Available", "few-left": "Few beds left", full: "Full: join waitlist" } as const
 
-export function PriceTable({ rows }: { rows: RoomType[] }) {
+/**
+ * One card per room type (2 / 3 / 4 sharing…): rent first, then deposit, what the room
+ * includes and availability, with its own call button. Shows nothing the owner hasn't given.
+ */
+export function RoomCards({ rows, phone }: { rows: RoomType[]; phone: string | null }) {
   if (!rows.length) {
     return (
       <Placeholder inline={false}>
@@ -93,59 +103,77 @@ export function PriceTable({ rows }: { rows: RoomType[] }) {
     )
   }
   return (
-    <div className="border-t border-foreground/80">
-      <table className="w-full text-left">
-        <caption className="sr-only">Monthly rent and deposit by room sharing type</caption>
-        <thead className="hidden text-sm text-muted-foreground md:table-header-group">
-          <tr>
-            <th scope="col" className="py-4 font-normal">Room</th>
-            <th scope="col" className="py-4 font-normal">Rent / month</th>
-            <th scope="col" className="py-4 font-normal">Deposit</th>
-            <th scope="col" className="py-4 font-normal">Room details</th>
-            <th scope="col" className="py-4 font-normal">Availability</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.id} className="grid grid-cols-2 gap-x-4 gap-y-3 border-b border-border py-6 md:table-row md:py-0">
-              <th scope="row" className="col-span-2 font-normal md:py-7 md:pr-6">
-                <span className="type-display text-xl">{r.label}</span>
-                <span className="block text-sm text-muted-foreground">
+    <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {rows.map((r) => {
+        const features = [
+          r.ac == null ? null : { Icon: AirVent, text: r.ac ? "AC" : "Non-AC" },
+          r.bathroom && { Icon: Bath, text: `${r.bathroom === "attached" ? "Attached" : "Shared"} bathroom` },
+          ...(r.furnishing ?? []).map((f) => ({ Icon: CheckIcon, text: f })),
+        ].filter((f): f is { Icon: LucideIcon; text: string } => Boolean(f))
+        return (
+          <li key={r.id} className="flex flex-col gap-6 rounded-sm border border-border bg-card p-6 md:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h5 className="type-display text-xl">{r.label}</h5>
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <Users className="size-4" aria-hidden />
                   {r.occupants} {r.occupants === 1 ? "person" : "people"} per room
-                </span>
-              </th>
-              <td className="md:py-7">
-                <span className="block text-xs text-muted-foreground md:hidden">Rent / month</span>
-                {r.rentPerMonth != null ? <span className="type-display text-2xl tabular-nums">{formatINR(r.rentPerMonth)}</span> : <Placeholder>₹ to confirm</Placeholder>}
-              </td>
-              <td className="md:py-7">
-                <span className="block text-xs text-muted-foreground md:hidden">Deposit</span>
-                {r.deposit != null ? <span className="tabular-nums">{formatINR(r.deposit)}</span> : <Placeholder>₹ to confirm</Placeholder>}
-              </td>
-              <td className="col-span-2 text-sm md:py-7">
-                {r.ac == null && r.bathroom == null ? (
-                  <Placeholder>AC · bathroom · furniture</Placeholder>
-                ) : (
-                  <span className="text-muted-foreground">
-                    {[r.ac == null ? null : r.ac ? "AC" : "Non-AC", r.bathroom && `${r.bathroom} bathroom`, ...(r.furnishing ?? [])].filter(Boolean).join(" · ")}
-                  </span>
-                )}
-              </td>
-              <td className="col-span-2 md:py-7">
-                {r.availability ? (
-                  <Badge variant={r.availability === "full" ? "outline" : "default"}>
-                    {availabilityLabel[r.availability]}
-                    {r.bedsAvailable != null && r.availability !== "full" ? `: ${r.bedsAvailable} beds` : ""}
-                  </Badge>
-                ) : (
-                  <Placeholder>Availability</Placeholder>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+                </p>
+              </div>
+              {r.availability ? (
+                <Badge variant={r.availability === "full" ? "outline" : "default"}>
+                  {availabilityLabel[r.availability]}
+                  {r.bedsAvailable != null && r.availability !== "full" ? `: ${r.bedsAvailable} beds` : ""}
+                </Badge>
+              ) : (
+                <Placeholder>Availability</Placeholder>
+              )}
+            </div>
+
+            <dl className="grid grid-cols-2 gap-4 border-y border-border py-5">
+              <div>
+                <dt className="text-xs text-muted-foreground">Rent / month</dt>
+                <dd className="mt-1">
+                  {r.rentPerMonth != null ? (
+                    <span className="type-display text-2xl tabular-nums">{formatINR(r.rentPerMonth)}</span>
+                  ) : (
+                    <Placeholder>₹ to confirm</Placeholder>
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">Deposit</dt>
+                <dd className="mt-1 tabular-nums">{r.deposit != null ? formatINR(r.deposit) : <Placeholder>₹ to confirm</Placeholder>}</dd>
+              </div>
+            </dl>
+
+            {features.length ? (
+              <ul className="flex flex-wrap gap-2" aria-label="In this room">
+                {features.map(({ Icon, text }) => (
+                  <li key={text}>
+                    <Badge variant="secondary" className="gap-1.5">
+                      <Icon aria-hidden />
+                      {text}
+                    </Badge>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Placeholder>AC · bathroom · furniture</Placeholder>
+            )}
+            {r.notes && <p className="text-sm text-muted-foreground">{r.notes}</p>}
+
+            <a
+              href={phone ? `tel:${phone}` : "/#contact"}
+              className={cn(buttonVariants({ variant: r.availability === "full" ? "outline" : "default", size: "lg" }), "mt-auto w-full")}
+            >
+              <PhoneIcon data-icon="inline-start" aria-hidden />
+              {r.availability === "full" ? "Call to join the waitlist" : "Call about this room"}
+            </a>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -153,6 +181,7 @@ export function PriceTable({ rows }: { rows: RoomType[] }) {
 
 const icons: Record<string, LucideIcon> = {
   Utensils, Wifi, AirVent, Sparkles, WashingMachine, BatteryCharging, ShowerHead, GlassWater, Cctv, SquareParking, BookOpen, Refrigerator,
+  BedDouble, Shirt, LampDesk, Bath,
 }
 
 /**
@@ -175,9 +204,9 @@ export function FacilityGrid({
         : inc === false
           ? { text: "At extra cost", Icon: PlusIcon }
           : { text: "Cost to confirm", Icon: CircleHelpIcon }
-  return (
+  const tiles = (list: typeof items) => (
     <ul className="grid grid-cols-2 border-t border-l border-border md:grid-cols-4">
-      {items.map((a) => {
+      {list.map((a) => {
         const Icon = icons[a.icon] ?? CircleHelpIcon
         const s = state(a.included)
         return (
@@ -197,6 +226,22 @@ export function FacilityGrid({
         )
       })}
     </ul>
+  )
+  // "In your room" and "Shared at the PG", each only when the owner listed something for it
+  const groups = [
+    { title: "In your room", list: items.filter((a) => a.scope === "room") },
+    { title: "Shared at the PG", list: items.filter((a) => a.scope !== "room") },
+  ].filter((g) => g.list.length)
+  if (groups.length === 1) return tiles(groups[0].list)
+  return (
+    <div className="flex flex-col gap-10">
+      {groups.map((g) => (
+        <div key={g.title}>
+          <h5 className="type-display mb-4 text-lg">{g.title}</h5>
+          {tiles(g.list)}
+        </div>
+      ))}
+    </div>
   )
 }
 

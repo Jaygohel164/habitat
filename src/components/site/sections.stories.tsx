@@ -3,7 +3,7 @@ import { expect } from 'storybook/test'
 
 import { amenityCatalogue, faqs } from '@/content/business'
 import type { RoomType } from '@/content/model'
-import { DayHere, FacilityGrid, FaqList, PriceTable, WhyUs } from './sections'
+import { DayHere, FacilityGrid, FaqList, RoomCards, WhyUs } from './sections'
 
 /** Layout samples only: NOT Dwarkesh PG's real data. */
 const sampleRooms: RoomType[] = [
@@ -20,18 +20,21 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const PriceTableAwaitingOwner: Story = {
-  render: () => <PriceTable rows={[]} />,
+export const RoomCardsAwaitingOwner: Story = {
+  render: () => <RoomCards rows={[]} phone={null} />,
   play: async ({ canvas }) => {
     await expect(canvas.getByText(/Room types .* from the owner/)).toBeInTheDocument()
   },
 }
 
-export const PriceTableFilled: Story = {
-  render: () => <PriceTable rows={sampleRooms} />,
+export const RoomCardsFilled: Story = {
+  render: () => <RoomCards rows={sampleRooms} phone="+910000000000" />,
   play: async ({ canvas }) => {
     await expect(canvas.getByText('Full: join waitlist')).toBeVisible()
-    await expect(canvas.getByRole('table', { name: /monthly rent and deposit/i })).toBeInTheDocument()
+    // one call button per room; a full room offers the waitlist instead
+    await expect(canvas.getAllByRole('link', { name: 'Call about this room' })).toHaveLength(2)
+    await expect(canvas.getByRole('link', { name: 'Call to join the waitlist' })).toHaveAttribute('href', 'tel:+910000000000')
+    await expect(canvas.getAllByText('₹12,000')).toHaveLength(2) // rent and deposit
   },
 }
 
@@ -49,6 +52,9 @@ export const FacilitiesSplit: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getAllByText('Included in rent').length).toBeGreaterThan(0)
     await expect(canvas.getAllByText('At extra cost').length).toBeGreaterThan(0)
+    // grouped: what is in the room, and what is shared
+    await expect(canvas.getByRole('heading', { name: 'In your room' })).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Shared at the PG' })).toBeVisible()
   },
 }
 

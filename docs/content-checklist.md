@@ -21,6 +21,7 @@ Nothing goes on the website until you've given it to us; missing items show as p
 - [ ] Address (street + area), and the **Google Maps link**: open the place in Google Maps → Share → Copy link
 - [ ] 3–6 nearby landmarks with travel time (college, offices, bus/railway station, hospital, market)
 - [ ] Room types offered (single / double / triple / …), and for each: rent per month, deposit, AC or not, attached or shared bathroom, what furniture is included, beds available now
+- [ ] In each room: bed & mattress, wardrobe, study table & chair, attached bathroom, AC (tick what applies per room type)
 - [ ] Facilities, and which are included in rent vs paid extra (meals, Wi-Fi, laundry, housekeeping, AC, power backup, RO water, parking, CCTV, …)
 - [ ] Meals: how many per day, veg/non-veg, timings; weekly menu if you have one
 - [ ] House rules: entry time at night, visitors, notice period, lock-in, documents needed

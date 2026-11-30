@@ -1,3 +1,4 @@
+import { VadodaraSkyline } from "@/components/brand/vadodara-skyline"
 import { CityMap } from "@/components/site/city-map"
 import { CallBlock } from "@/components/site/call-block"
 import { Hero } from "@/components/site/hero"
@@ -90,11 +91,12 @@ export default function HomePage() {
       <Section
         id="contact"
         eyebrow="Contact"
-        title="Call to book a visit."
+        title="Ready for permanent goodvibes?"
         intro="Call to ask about rooms and prices, or to fix a time to see any of our PGs in person."
         tone="indigo"
       >
         <CallBlock phone={business.contact.phone} hours={business.contact.hours} />
+        <VadodaraSkyline className="mt-20 -mb-24 text-sandstone/80 md:-mb-36" />
       </Section>
     </>
   )

@@ -38,18 +38,24 @@ export const business: Business = {
 
 /** Amenity catalogue. Each property says which it has and whether rent covers it. */
 export const amenityCatalogue: Amenity[] = [
-  { id: "meals", label: "Meals", icon: "Utensils" },
-  { id: "wifi", label: "Wi-Fi", icon: "Wifi" },
-  { id: "ac", label: "Air conditioning", icon: "AirVent" },
-  { id: "housekeeping", label: "Housekeeping", icon: "Sparkles" },
-  { id: "laundry", label: "Laundry", icon: "WashingMachine" },
-  { id: "power-backup", label: "Power backup", icon: "BatteryCharging" },
-  { id: "hot-water", label: "Hot water", icon: "ShowerHead" },
-  { id: "ro-water", label: "RO drinking water", icon: "GlassWater" },
-  { id: "cctv", label: "CCTV & security", icon: "Cctv" },
-  { id: "parking", label: "Parking", icon: "SquareParking" },
-  { id: "study", label: "Study area", icon: "BookOpen" },
-  { id: "fridge", label: "Refrigerator", icon: "Refrigerator" },
+  // In the room
+  { id: "ac", label: "Air conditioning", icon: "AirVent", scope: "room" },
+  { id: "bed", label: "Bed & mattress", icon: "BedDouble", scope: "room" },
+  { id: "wardrobe", label: "Wardrobe", icon: "Shirt", scope: "room" },
+  { id: "study-table", label: "Study table & chair", icon: "LampDesk", scope: "room" },
+  { id: "attached-bath", label: "Attached bathroom", icon: "Bath", scope: "room" },
+  // Shared at the PG
+  { id: "meals", label: "Meals", icon: "Utensils", scope: "shared" },
+  { id: "wifi", label: "Wi-Fi", icon: "Wifi", scope: "shared" },
+  { id: "housekeeping", label: "Housekeeping", icon: "Sparkles", scope: "shared" },
+  { id: "laundry", label: "Laundry", icon: "WashingMachine", scope: "shared" },
+  { id: "power-backup", label: "Power backup", icon: "BatteryCharging", scope: "shared" },
+  { id: "hot-water", label: "Hot water", icon: "ShowerHead", scope: "shared" },
+  { id: "ro-water", label: "RO drinking water", icon: "GlassWater", scope: "shared" },
+  { id: "cctv", label: "CCTV & security", icon: "Cctv", scope: "shared" },
+  { id: "parking", label: "Parking", icon: "SquareParking", scope: "shared" },
+  { id: "study", label: "Study area", icon: "BookOpen", scope: "shared" },
+  { id: "fridge", label: "Refrigerator", icon: "Refrigerator", scope: "shared" },
 ]
 
 /** Real resident reviews only, added with permission. Empty until provided. */

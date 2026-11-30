@@ -43,6 +43,16 @@ Three roles (all set in `src/lib/fonts.ts`):
   tagline + values + "Call to book a visit",
   replaying the letter rise when it scrolls in.
 
+- **Closing call (Contact):** "Ready for permanent goodvibes?" over an original line drawing of Vadodara
+  (`VadodaraSkyline`: palace front and tower, temple spire with its flag, the city gate, chhatris), in
+  sandstone on indigo, drawing itself once with DrawSVG; complete without motion.
+
+### Rooms and facilities
+- **Room cards** (`RoomCards`): one card per sharing type; rent large in the display face, deposit,
+  what the room has as tags, availability badge, and its own call button ("Call to join the waitlist"
+  when full). Nothing shows until the owner gives it.
+- **Facilities** are grouped "In your room" / "Shared at the PG" (`scope` on each catalogue amenity).
+
 ### Words
 Never "home(s)" for what we offer: visitors read it as renting a whole house. Say "PG", "PGs" or
 "locations"; unnamed PGs are "Location One", "Location Two"… (`LOCATION_WORD` in `properties/template.ts`).

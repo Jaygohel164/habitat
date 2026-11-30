@@ -133,6 +133,8 @@ export type Amenity = {
   label: string
   /** lucide-react icon name, resolved in the UI layer */
   icon: string
+  /** Where it is: in the resident's room, or shared at the PG (groups the Facilities list) */
+  scope: "room" | "shared"
 }
 
 export type Stat = {
