@@ -38,7 +38,6 @@ export function SiteFooter({ business }: { business: Business }) {
           <address className="flex flex-col gap-2 not-italic text-muted-foreground">
             <span>{business.city}, {business.state}</span>
             <span>{contact.phone ? <a href={`tel:${contact.phone}`}>{contact.phone}</a> : <Placeholder>Phone</Placeholder>}</span>
-            <span>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <Placeholder>Email</Placeholder>}</span>
             <span>{contact.hours ?? <Placeholder>Visiting hours</Placeholder>}</span>
           </address>
         </div>

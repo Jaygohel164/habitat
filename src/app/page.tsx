@@ -1,5 +1,5 @@
 import { CityMap } from "@/components/site/city-map"
-import { EnquiryForm } from "@/components/site/enquiry-form"
+import { CallBlock } from "@/components/site/call-block"
 import { Gallery, type GalleryItem } from "@/components/site/gallery"
 import { Hero } from "@/components/site/hero"
 import { Placeholder } from "@/components/site/placeholder"
@@ -17,7 +17,6 @@ import {
   propertySummaries,
   publishedStats,
   testimonials,
-  whatsappHref,
 } from "@/lib/content"
 
 export default function HomePage() {
@@ -36,7 +35,7 @@ export default function HomePage() {
         city={business.city}
         cover={heroCover}
         coverLabel="building front or best room, in daylight"
-        whatsappHref={business.contact.whatsapp ? whatsappHref(business.contact.whatsapp, `Hi, I'm looking for a PG room at ${business.name}.`) : null}
+        phone={business.contact.phone}
       />
 
       <Section id="about" eyebrow="About Dwarkesh PG" title="A local PG business in Vadodara.">
@@ -115,13 +114,11 @@ export default function HomePage() {
       <Section
         id="contact"
         eyebrow="Contact"
-        title="Come and see your room first."
-        intro="Leave your number and we'll call or WhatsApp to fix a visit time. Enquiring is free."
+        title="Call to book your visit."
+        intro="Call to ask about rooms and prices, or to fix a time to see any of our PGs in person."
         tone="indigo"
       >
-        <div className="max-w-3xl text-foreground [&_form]:bg-card">
-          <EnquiryForm roomTypes={[]} locations={summaries.map((s) => ({ id: s.slug, label: s.area ? `${s.name} · ${s.area}` : s.name }))} />
-        </div>
+        <CallBlock phone={business.contact.phone} hours={business.contact.hours} />
       </Section>
     </>
   )

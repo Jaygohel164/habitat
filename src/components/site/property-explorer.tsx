@@ -173,8 +173,8 @@ export function PropertyExplorer({
             </div>
             {current && (
               <p className="mt-4 text-sm text-muted-foreground" aria-hidden>
-                {current.name}
-                {current.area ? ` · ${current.area}` : ""}
+                {current.label}
+                {current.name !== current.label ? ` · ${current.name}` : ""}
                 {current.photoCount ? ` · ${current.photoCount} photos` : ""}
               </p>
             )}
@@ -192,7 +192,7 @@ export function PropertyExplorer({
                 onMouseEnter={() => setPreview(s.slug)}
                 onFocusCapture={() => setPreview(s.slug)}
                 className={cn(
-                  "group relative grid gap-5 border-b border-border py-8 transition-colors md:grid-cols-[4.5rem_1fr] md:py-10",
+                  "group relative grid gap-5 border-b border-border py-8 pl-6 transition-colors md:py-10 md:pl-8",
                   isOpen && "bg-card"
                 )}
               >
@@ -207,14 +207,12 @@ export function PropertyExplorer({
                 <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-secondary md:hidden">
                   <Photo image={s.cover ?? undefined} label={`${s.name}: photo coming soon`} sizes="100vw" />
                 </div>
-                <p className="pl-4 font-heading text-lg text-primary-active tabular-nums md:pt-2" aria-hidden={!s.hasName}>
-                  {s.hasName ? `PG ${s.number}` : "\u00a0"}
-                </p>
-                <div className="flex flex-col gap-4 pl-4 md:pl-0">
+                <div className="flex flex-col gap-4">
                   <div>
+                    {s.name !== s.label && <p className="mb-2 text-sm font-medium tracking-wide text-primary-active">{s.label}</p>}
                     <h3 className="text-[clamp(2rem,3.6vw,3rem)] leading-none">{s.name}</h3>
                     <p className="mt-2 text-muted-foreground">
-                      {s.area ? `${s.area}, Vadodara` : s.openable ? "Vadodara" : "Details coming soon"}
+                      {s.area && s.area !== s.name ? `${s.area}, Vadodara` : s.openable ? "Vadodara, Gujarat" : "Details coming soon"}
                     </p>
                   </div>
                   {s.openable && (

@@ -2,7 +2,7 @@
 
 import { useRef } from "react"
 import Link from "next/link"
-import { MenuIcon } from "lucide-react"
+import { MenuIcon, PhoneIcon } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -23,7 +23,8 @@ import { cn } from "@/lib/utils"
  * Sticky header: a terracotta line shows reading progress; the bar slides away while
  * scrolling down and returns on scroll up, so photos get the full screen.
  */
-export function SiteHeader({ name }: { name: string }) {
+export function SiteHeader({ name, phone = null }: { name: string; phone?: string | null }) {
+  const callHref = phone ? `tel:${phone}` : "/#contact"
   const ref = useRef<HTMLElement>(null)
   useGSAP(
     () => {
@@ -69,9 +70,10 @@ export function SiteHeader({ name }: { name: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/#contact" className={cn(buttonVariants({ size: "sm" }), "hidden sm:inline-flex")}>
-            Book a visit
-          </Link>
+          <a href={callHref} className={cn(buttonVariants({ size: "sm" }), "hidden sm:inline-flex")}>
+            <PhoneIcon data-icon="inline-start" aria-hidden />
+            Call us
+          </a>
           <Sheet>
             <SheetTrigger className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "lg:hidden")} aria-label="Open menu">
               <MenuIcon />
@@ -91,8 +93,9 @@ export function SiteHeader({ name }: { name: string }) {
                     </li>
                   ))}
                 </ul>
-                <SheetClose render={<Link href="/#contact" />} nativeButton={false} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
-                  Book a visit
+                <SheetClose render={<a href={callHref} />} nativeButton={false} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
+                  <PhoneIcon data-icon="inline-start" aria-hidden />
+                  Call to book a visit
                 </SheetClose>
               </nav>
             </SheetContent>

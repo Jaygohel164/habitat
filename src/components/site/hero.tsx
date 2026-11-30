@@ -2,7 +2,7 @@
 
 import { useRef } from "react"
 import Link from "next/link"
-import { ArrowDownIcon, MapPinIcon } from "lucide-react"
+import { ArrowDownIcon, MapPinIcon, PhoneIcon } from "lucide-react"
 
 import { LatticeReveal } from "@/components/brand/jaali"
 import { Photo } from "@/components/site/placeholder"
@@ -21,12 +21,13 @@ export function Hero({
   city,
   cover,
   coverLabel,
-  whatsappHref,
+  phone,
 }: {
   city: string
   cover?: GalleryImage
   coverLabel: string
-  whatsappHref: string | null
+  /** Visits are booked by phone; without a number the button goes to the Contact section */
+  phone: string | null
 }) {
   const root = useRef<HTMLElement>(null)
 
@@ -103,19 +104,14 @@ export function Hero({
             you decide.
           </p>
           <div data-hero-fade className="flex flex-col gap-3 sm:flex-row">
-            <Link href="/#contact" className={buttonVariants({ size: "lg" })}>
-              Book a visit
+            <a href={phone ? `tel:${phone}` : "/#contact"} className={buttonVariants({ size: "lg" })}>
+              <PhoneIcon data-icon="inline-start" aria-hidden />
+              Call to book a visit
+            </a>
+            <Link href="/#our-pgs" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group/a")}>
+              Explore our PGs
+              <ArrowDownIcon className="transition-transform group-hover/a:translate-y-0.5" aria-hidden />
             </Link>
-            {whatsappHref ? (
-              <a href={whatsappHref} className={buttonVariants({ variant: "outline", size: "lg" })}>
-                WhatsApp us
-              </a>
-            ) : (
-              <Link href="/#our-pgs" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group/a")}>
-                Explore our PGs
-                <ArrowDownIcon className="transition-transform group-hover/a:translate-y-0.5" aria-hidden />
-              </Link>
-            )}
           </div>
         </div>
 

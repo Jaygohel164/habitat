@@ -31,17 +31,20 @@ export const HeaderMobileMenu: Story = {
   },
 }
 
-/** Call / WhatsApp stay disabled until the owner's numbers are set. */
-export const MobileBarAwaitingNumbers: Story = {
-  render: () => <MobileActionBar phone={null} whatsapp={null} name={business.name} />,
-  globals: { viewport: { value: 'mobile1', isRotated: false } },
-}
-
-export const MobileBarWithNumbers: Story = {
-  render: () => <MobileActionBar phone="+910000000000" whatsapp="910000000000" name={business.name} />,
+/** Until the owner's number is set, the bar scrolls to Contact. */
+export const MobileBarAwaitingNumber: Story = {
+  render: () => <MobileActionBar phone={null} />,
   globals: { viewport: { value: 'mobile1', isRotated: false } },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('link', { name: /whatsapp/i })).toHaveAttribute('href', expect.stringContaining('wa.me/910000000000'))
+    await expect(canvas.getByRole('link', { name: /call to book a visit/i })).toHaveAttribute('href', '/#contact')
+  },
+}
+
+export const MobileBarWithNumber: Story = {
+  render: () => <MobileActionBar phone="+910000000000" />,
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: /call to book a visit/i })).toHaveAttribute('href', 'tel:+910000000000')
   },
 }
 

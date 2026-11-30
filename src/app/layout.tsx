@@ -43,12 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SmoothScroll />
         <TooltipProvider>
-          <SiteHeader name={business.name} />
+          <SiteHeader name={business.name} phone={business.contact.phone} />
           <main id="main" className="flex-1">
             {children}
           </main>
           <SiteFooter business={business} />
-          <MobileActionBar phone={business.contact.phone} whatsapp={business.contact.whatsapp} name={business.name} />
+          <MobileActionBar phone={business.contact.phone} />
         </TooltipProvider>
       </body>
     </html>

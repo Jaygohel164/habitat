@@ -44,7 +44,7 @@ export const LiveData: Story = {
     await userEvent.click(explore)
     const showcase = canvasElement.ownerDocument.getElementById('pg-1')!
     await waitFor(() => expect(showcase).toBeVisible())
-    await expect(canvasElement.ownerDocument.getElementById('pg-1-title')).toHaveTextContent('PG 1')
+    await expect(canvasElement.ownerDocument.getElementById('pg-1-title')).toHaveTextContent('Race Course')
     await expect(canvas.getAllByText(/B-25, Ashok Society/).length).toBeGreaterThan(0)
     // its own gallery: 7 photos, filterable by category
     await expect(canvas.getByRole('button', { name: /All \(7\)/ })).toBeInTheDocument()

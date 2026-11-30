@@ -8,13 +8,13 @@ Nothing goes on the website until you've given it to us; missing items show as p
 - [ ] Owner name, a short message from the owner, and an owner photo (optional)
 - [ ] 2–3 lines on how Dwarkesh PG started and what it stands for
 - [ ] Year started (for "years running")
-- [ ] Main phone, WhatsApp number, email, office/visiting hours
+- [ ] Main phone number for "Call to book a visit", and calling/visiting hours (enquiries are by phone only)
 - [ ] Real numbers for stats, only if you're comfortable publishing them: residents hosted so far, locations, total beds
 - [ ] Logo (if one exists); otherwise we design a wordmark
 - [ ] Instagram handle (when created), Google Business Profile / reviews link
 
 ## 2. Per location (repeat for each PG)
-- [ ] Name or identifier (e.g. "Dwarkesh PG, Alkapuri")
+- [ ] Name, if it has one (otherwise the site shows its area, e.g. "Race Course")
 - [ ] Boys / girls / co-living; students, working professionals, or both
 - [ ] Address (street + area), and the **Google Maps link**: open the place in Google Maps → Share → Copy link
 - [ ] 3–6 nearby landmarks with travel time (college, offices, bus/railway station, hospital, market)
@@ -22,7 +22,7 @@ Nothing goes on the website until you've given it to us; missing items show as p
 - [ ] Facilities, and which are included in rent vs paid extra (meals, Wi-Fi, laundry, housekeeping, AC, power backup, RO water, parking, CCTV, …)
 - [ ] Meals: how many per day, veg/non-veg, timings; weekly menu if you have one
 - [ ] House rules: entry time at night, visitors, notice period, lock-in, documents needed
-- [ ] A separate phone/WhatsApp for this location's manager (if different from the main number)
+- [ ] A separate phone number for this PG's manager (if different from the main number)
 
 ## 3. Photos (per location)
 The site is designed around photography, so photos matter most.

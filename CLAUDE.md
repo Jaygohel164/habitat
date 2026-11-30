@@ -40,6 +40,13 @@ in `node_modules/next/dist/docs/`.
   A location gets a pin once `geo` is set; pins link to Google Maps directions.
 - Gujarati text: never publish machine-guessed Gujarati; the owner confirms every string. Design tokens: `design-system/dwarkesh-pg/MASTER.md`.
 
+## Owner decisions (2026-11-30)
+- **Contact is by phone only.** No enquiry forms, email, WhatsApp or anything that needs
+  technical upkeep after launch. CTAs are "Call to book a visit" (`CallBlock`, tel: links);
+  numbers come from `NEXT_PUBLIC_CONTACT_PHONE` or a PG's own `contact.phone`.
+- **Naming:** never show "PG 1 / PG 2". A PG shows its owner-given name, else its area
+  ("Race Course"), else its label ("Home One", "Home Two", …), with the label as the eyebrow.
+
 ## Ground rules
 - Never invent client facts: names, prices, addresses, amenities, rules, photos,
   reviews, ratings, occupancy. Use clearly marked placeholders

@@ -1,7 +1,7 @@
-import { ArrowUpIcon, MapPinIcon, MessageCircleIcon, NavigationIcon, PhoneIcon, XIcon } from "lucide-react"
+import { ArrowUpIcon, MapPinIcon, NavigationIcon, PhoneIcon, XIcon } from "lucide-react"
 
 import { ArchFrame } from "@/components/brand/jaali"
-import { EnquiryForm } from "@/components/site/enquiry-form"
+import { CallBlock } from "@/components/site/call-block"
 import { Gallery } from "@/components/site/gallery"
 import { MapCanvas } from "@/components/site/map-canvas"
 import { Photo, Placeholder } from "@/components/site/placeholder"
@@ -11,13 +11,13 @@ import { buttonVariants } from "@/components/ui/button"
 import type { Property } from "@/content/model"
 import {
   contactFor,
+  getBusiness,
   coverImage,
   directionsHref,
   formatINR,
   lowestRent,
   propertyAmenities,
   propertyDisplayName,
-  whatsappHref,
   type PropertySummary,
 } from "@/lib/content"
 import { cn } from "@/lib/utils"
@@ -53,6 +53,7 @@ export function PropertyShowcase({
   others,
 }: {
   property: Property
+  /** Position in the list (used for the map pin number) */
   number: number
   total: number
   others: PropertySummary[]
@@ -68,7 +69,7 @@ export function PropertyShowcase({
     { id: `${id}-rooms`, label: "Rooms & prices" },
     { id: `${id}-facilities`, label: "Facilities" },
     { id: `${id}-location`, label: "Location" },
-    { id: `${id}-enquire`, label: "Enquire" },
+    { id: `${id}-visit`, label: "Visit" },
   ]
 
   return (
@@ -79,8 +80,7 @@ export function PropertyShowcase({
         <header className="grid gap-10 p-6 md:grid-cols-12 md:items-end md:p-12">
           <div data-stagger="" className="flex flex-col gap-5 md:col-span-7">
             <p className="text-sm font-medium tracking-wide text-primary-active">
-              PG {number} of {total}
-              {p.address.area ? ` · ${p.address.area}` : ""}
+              {p.label} · one of {total} Dwarkesh PG homes
             </p>
             <h3 id={`${id}-title`} tabIndex={-1} className="text-[clamp(2.6rem,6vw,5rem)] focus:outline-none">
               {name}
@@ -100,8 +100,9 @@ export function PropertyShowcase({
               {p.gallery.length > 0 && <span className="text-muted-foreground">· {p.gallery.length} photos</span>}
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
-              <a href={`#${id}-enquire`} className={buttonVariants({ size: "lg" })}>
-                Enquire about {name}
+              <a href={contact.phone ? `tel:${contact.phone}` : `#${id}-visit`} className={buttonVariants({ size: "lg" })}>
+                <PhoneIcon data-icon="inline-start" aria-hidden />
+                Call to visit {name}
               </a>
               {directions && (
                 <a href={directions} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "lg" })}>
@@ -275,34 +276,15 @@ export function PropertyShowcase({
             </div>
           </Part>
 
-          {/* F. Enquire: pre-set to this PG */}
-          <Part id={`${id}-enquire`} title={`Enquire about ${name}`}>
+          {/* F. Visit: by phone */}
+          <Part id={`${id}-visit`} title={`Visit ${name}`}>
             <div className="grid gap-10 md:grid-cols-12">
-              <div className="md:col-span-8">
-                <EnquiryForm roomTypes={p.roomTypes} defaultLocation={p.slug} propertyName={name} />
+              <div className="md:col-span-7">
+                <CallBlock phone={contact.phone} hours={getBusiness().contact.hours} subject={name} />
               </div>
-              <div className="flex flex-col gap-3 md:col-span-4">
-                <p className="text-muted-foreground">Prefer to talk?</p>
-                {contact.whatsapp ? (
-                  <a
-                    href={whatsappHref(contact.whatsapp, `Hi, I'm interested in a room at ${name} (${p.address.area ?? "Vadodara"}).`)}
-                    className={buttonVariants({ variant: "outline", size: "lg" })}
-                  >
-                    <MessageCircleIcon data-icon="inline-start" aria-hidden />
-                    WhatsApp about {name}
-                  </a>
-                ) : (
-                  <Placeholder>WhatsApp number</Placeholder>
-                )}
-                {contact.phone ? (
-                  <a href={`tel:${contact.phone}`} className={buttonVariants({ variant: "outline", size: "lg" })}>
-                    <PhoneIcon data-icon="inline-start" aria-hidden />
-                    {contact.phone}
-                  </a>
-                ) : (
-                  <Placeholder>Phone number</Placeholder>
-                )}
-              </div>
+              <p className="text-lg text-muted-foreground md:col-span-5">
+                Call to check which rooms are free and fix a time to see {name} in person.
+              </p>
             </div>
           </Part>
 

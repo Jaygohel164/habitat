@@ -18,9 +18,9 @@ export function getProperty(slug: string): Property | undefined {
   return properties.find((p) => p.slug === slug)
 }
 
-/** The owner's name for the PG, else its label ("PG 1") until a name is confirmed. */
+/** The owner's name for the PG, else its area ("Race Course"), else its label ("Home Two"). */
 export function propertyDisplayName(p: Property) {
-  return p.name ?? p.label
+  return p.name ?? p.address.area ?? p.label
 }
 
 /** A PG can be opened once the owner has given anything real about it. */
@@ -32,6 +32,8 @@ export function hasDetails(p: Property) {
 export type PropertySummary = {
   slug: string
   number: number
+  /** "Home One" … */
+  label: string
   name: string
   hasName: boolean
   area: string | null
@@ -48,6 +50,7 @@ export function propertySummaries(): PropertySummary[] {
   return properties.map((p, i) => ({
     slug: p.slug,
     number: i + 1,
+    label: p.label,
     name: propertyDisplayName(p),
     hasName: p.name != null,
     area: p.address.area,

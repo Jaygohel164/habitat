@@ -12,12 +12,12 @@ import { business } from '@/content/business'
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader name={business.name} />
+      <SiteHeader name={business.name} phone={business.contact.phone} />
       <main id="main" className="flex-1">
         {children}
       </main>
       <SiteFooter business={business} />
-      <MobileActionBar phone={business.contact.phone} whatsapp={business.contact.whatsapp} name={business.name} />
+      <MobileActionBar phone={business.contact.phone} />
     </div>
   )
 }

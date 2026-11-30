@@ -90,7 +90,7 @@ export type Property = {
   slug: string
   /** Display name, e.g. "Dwarkesh PG, Race Course" (owner to confirm) */
   name: string | null
-  /** Internal label until named, e.g. "PG 1" */
+  /** Friendly label, e.g. "Home One" (shown above the name; the name falls back to the area) */
   label: string
   /** true while every fact below is still a placeholder */
   draft: boolean

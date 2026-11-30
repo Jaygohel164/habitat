@@ -16,9 +16,10 @@ export const business: Business = {
   foundedYear: null,
   owner: { name: null, message: null, photo: null },
   contact: {
+    // Enquiries are by phone only (owner's decision); WhatsApp and email are not used.
     phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE),
-    whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
-    email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+    whatsapp: null,
+    email: null,
     hours: null,
   },
   social: { instagram: null, googleReviews: null, youtube: null },
