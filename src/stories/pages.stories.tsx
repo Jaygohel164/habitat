@@ -38,8 +38,8 @@ export const Home: Story = {
   ),
   play: async ({ canvas }) => {
     // The wordmark is the page title (the split letters are aria-hidden decoration)
-    await expect(canvas.getByRole('heading', { level: 1, name: 'Dwarkesh PG' })).toBeVisible()
-    await expect(canvas.getAllByText('Comfortable PG stays in Vadodara').length).toBeGreaterThan(0)
+    await expect(canvas.getByRole('heading', { level: 1, name: /^Dwarkesh PG/ })).toBeVisible()
+    await expect(canvas.getAllByText('Your comfort zone, away from your hometown.').length).toBeGreaterThan(0)
   },
 }
 

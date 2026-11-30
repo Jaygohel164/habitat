@@ -13,7 +13,13 @@ export function SiteFooter({ business, count }: { business: Business; count: num
     <footer className="dark relative overflow-hidden bg-background pb-24 text-foreground md:pb-0">
       <div aria-hidden className="jaali-texture-light pointer-events-none absolute inset-0 opacity-70" />
       <div className="relative mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:px-8">
-        <FooterWordmark name={business.name} tagline={business.tagline} phone={contact.phone} />
+        <FooterWordmark
+          name={business.name}
+          meaning={business.nameMeaning}
+          tagline={business.tagline}
+          values={business.values}
+          phone={contact.phone}
+        />
         <JaaliDivider tone="sandstone" className="mt-14 h-5" />
         <div className="mt-10 grid gap-10 border-t border-border py-12 md:grid-cols-3">
           <p className="max-w-xs text-muted-foreground">

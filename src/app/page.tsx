@@ -28,7 +28,9 @@ export default function HomePage() {
     <>
       <Hero
         name={business.name}
+        meaning={business.nameMeaning}
         tagline={business.tagline}
+        values={business.values}
         count={total}
         city={business.city}
         cover={heroCover}

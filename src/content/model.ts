@@ -163,7 +163,11 @@ export type Business = {
   name: string
   /** Gujarati wordmark (spelling to be confirmed by the client) */
   nameGujarati: string | null
+  /** Playful reading of the initials, e.g. "Permanent Goodvibes" for PG (shown beside the wordmark) */
+  nameMeaning: string | null
   tagline: string | null
+  /** Short brand values, e.g. ["Comfort", "Care", "Community"] */
+  values: string[]
   intro: string | null
   city: string
   state: string

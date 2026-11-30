@@ -36,8 +36,11 @@ Three roles (all set in `src/lib/fonts.ts`):
 
 ### Signature: start and end
 - **Hero:** stacked wordmark DWARKESH / PG (PG in terracotta), letters rising out of their masks one by one,
-  then a terracotta rule draws and the italic tagline wipes in ("Comfortable PG stays in Vadodara").
-- **Footer:** the same wordmark across the full width on indigo (PG in sandstone), tagline + "Call to book a visit",
+  "PERMANENT / GOODVIBES" (small tracked caps, P and G in terracotta) wipes in beside "PG", then a terracotta
+  rule draws and the italic tagline wipes in ("Your comfort zone, away from your hometown."), with the
+  values Comfort ◆ Care ◆ Community (lattice diamonds as separators).
+- **Footer:** the same wordmark across the full width on indigo (PG in sandstone, "Permanent Goodvibes" under it),
+  tagline + values + "Call to book a visit",
   replaying the letter rise when it scrolls in.
 
 ### Words

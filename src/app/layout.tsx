@@ -16,7 +16,9 @@ const homes = propertySummaries().map(({ slug, label, name, area, openable }) =>
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: business.tagline ? `${business.name}: ${business.tagline}` : `${business.name}, ${business.city}`,
+    default: business.nameMeaning
+      ? `${business.name}: ${business.nameMeaning} · PG in ${business.city}`
+      : `${business.name} · PG in ${business.city}`,
     template: `%s · ${business.name}`,
   },
   description: `${business.name}: ${homes.length} PG locations for students and working bachelors across ${business.city}, Gujarat. Comfortable rooms, not a hostel. See each PG, then call to book a visit.`,

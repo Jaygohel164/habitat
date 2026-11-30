@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowDownIcon, MapPinIcon, PhoneIcon } from "lucide-react"
 
 import { LatticeReveal } from "@/components/brand/jaali"
+import { BrandMeaning, BrandValues } from "@/components/site/brand-meaning"
 import { Photo } from "@/components/site/placeholder"
 import { buttonVariants } from "@/components/ui/button"
 import type { GalleryImage } from "@/content/model"
@@ -20,7 +21,9 @@ import { cn } from "@/lib/utils"
  */
 export function Hero({
   name,
+  meaning,
   tagline,
+  values,
   count,
   city,
   cover,
@@ -29,8 +32,12 @@ export function Hero({
 }: {
   /** The wordmark, e.g. "Dwarkesh PG": shown huge, its last word on its own line */
   name: string
-  /** One line under the wordmark, e.g. "Comfortable PG stays in Vadodara" */
+  /** What the initials stand for, e.g. "Permanent Goodvibes", shown beside "PG" */
+  meaning: string | null
+  /** One line under the wordmark */
   tagline: string | null
+  /** e.g. Comfort · Care · Community */
+  values: string[]
   /** How many PGs the business runs */
   count: number
   city: string
@@ -60,6 +67,12 @@ export function Hero({
             { clipPath: "inset(0% 100% -20% 0%)" },
             { clipPath: "inset(0% 0% -20% 0%)", duration: 1, ease: "expo.inOut", clearProps: "clipPath" },
             0.7,
+          )
+          .fromTo(
+            "[data-hero-meaning]",
+            { clipPath: "inset(0% 100% 0% 0%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.inOut", clearProps: "clipPath" },
+            0.5,
           )
           .from("[data-hero-fade]", { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1 }, 0.9)
         return () => split.revert()
@@ -115,13 +128,12 @@ export function Hero({
             {city}, Gujarat · {count} locations
           </p>
           <div className="flex flex-col gap-5">
-            {/* Screen readers get the plain name; the split letters are decoration */}
             {/* The label keeps the name whole for screen readers once the letters are split;
                 the text itself reads "Dwarkesh PG" for search engines.
                 Sized from the column width so "DWARKESH" (7.1em wide) always fits on one line. */}
             <h1
               id="hero-title"
-              aria-label={name}
+              aria-label={meaning ? `${name}: ${meaning}` : name}
               className="flex flex-col text-[min(calc((100vw-2rem)/7.4),4.8rem)] leading-[0.92] font-semibold tracking-[-0.03em] whitespace-nowrap md:text-[calc((min(100vw,72rem)-4rem)*0.44/7.4)]"
             >
               <span data-hero-word className="block">
@@ -129,8 +141,16 @@ export function Hero({
               </span>
               {last && " "}
               {last && (
-                <span data-hero-word className="block text-primary">
-                  {last}
+                <span className="flex items-end gap-4">
+                  <span data-hero-word className="block text-primary">
+                    {last}
+                  </span>{" "}
+                  {/* PG = Permanent Goodvibes: the initials light up */}
+                  {meaning && (
+                    <span data-hero-meaning className="mb-[0.14em] block">
+                      <BrandMeaning text={meaning} stacked className="text-xs leading-snug text-foreground md:text-sm" />
+                    </span>
+                  )}
                 </span>
               )}
             </h1>
@@ -145,6 +165,9 @@ export function Hero({
                 </span>
               </p>
             )}
+            <div data-hero-fade>
+              <BrandValues values={values} className="text-muted-foreground" />
+            </div>
           </div>
           <p data-hero-fade className="max-w-md text-lg text-muted-foreground">
             For students and working bachelors new to the city: {countWord(count)} Dwarkesh PG locations where you can live in

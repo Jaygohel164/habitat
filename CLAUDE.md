@@ -46,7 +46,9 @@ in `node_modules/next/dist/docs/`.
   numbers come from `NEXT_PUBLIC_CONTACT_PHONE` or a PG's own `contact.phone`.
 - **Positioning:** comfortable PG living for students and working bachelors, not a hostel
   ("Life at Dwarkesh PG" section, hero copy). **Never call a PG a "home"** (2026-11-30): it reads
-  as renting a whole house. Say PG / PGs / locations. Tagline: "Comfortable PG stays in Vadodara".
+  as renting a whole house. Say PG / PGs / locations. Voice: fun and youthful.
+  PG = **Permanent Goodvibes** (`nameMeaning`, initials highlighted beside the wordmark); tagline
+  "Your comfort zone, away from your hometown."; values Comfort · Care · Community (all in `business.ts`).
 - **Menu:** Home · Our PGs (dropdown of all PGs; glides to the section or opens a PG) ·
   Life at Dwarkesh PG · Contact (+ Reviews once real). No About / Gallery / Facilities sections.
 - **Naming:** never show "PG 1 / PG 2". A PG shows its owner-given name, else its area
