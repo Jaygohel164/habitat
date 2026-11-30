@@ -1,0 +1,32 @@
+# --- dependencies / build ---
+node_modules/
+.next/
+out/
+dist/
+build/
+storybook-static/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- env: real secrets never go in git (template lives in .env.example) ---
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+!.env.example
+
+# --- deploy / tooling caches ---
+.vercel/
+.agents/
+.taste-skill/
+.extract-design-system/
+*.log
+.DS_Store
+
+# --- Claude Code ---
+.claude/settings.local.json
+# Taste Skill is ~40 MB (bundled stock photos). It is pinned in skills-lock.json;
+# restore with:  npx skills experimental_install -a claude-code
+.claude/skills/design-taste-frontend/
