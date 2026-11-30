@@ -77,7 +77,9 @@ npm, GitHub and Google Fonts work.
 
 ---
 
-## 3. Reference website analysis: **blocked**
+## 3. Reference website analysis
+
+**Done: see `docs/reference-analysis.md`.** (The note below is from before the host was allowed.)
 
 `blisshomespg.com` is refused by this environment's network policy, both from
 the container and from the web fetcher. I have **not** analysed it, and nothing
