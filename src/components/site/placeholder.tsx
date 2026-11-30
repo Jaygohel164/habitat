@@ -1,3 +1,6 @@
+import Image from "next/image"
+
+import type { GalleryImage } from "@/content/model"
 import { cn } from "@/lib/utils"
 
 /**
@@ -18,8 +21,8 @@ export function Placeholder({
     <Tag
       data-placeholder=""
       className={cn(
-        "rounded-sm border border-dashed border-muted-foreground/50 bg-muted/60 px-1.5 py-0.5 text-muted-foreground",
-        inline ? "inline-block text-[0.85em]" : "block p-4 text-sm",
+        "rounded-sm border border-dashed border-current/40 bg-current/5 px-1.5 py-0.5 opacity-80",
+        inline ? "inline-block text-[0.82em] leading-snug" : "block p-4 text-sm",
         className
       )}
     >
@@ -28,31 +31,49 @@ export function Placeholder({
   )
 }
 
-/** Reserved frame for a real photograph (client shoot). Keeps layout stable (no CLS). */
-export function PhotoSlot({
-  label,
-  className,
-  ratio = "4/3",
-}: {
-  label: string
-  className?: string
-  ratio?: "4/3" | "3/2" | "1/1" | "16/9" | "4/5"
-}) {
+/** Reserved frame for a real photograph (owner's photos). Fills its parent. */
+export function PhotoSlot({ label, className }: { label: string; className?: string }) {
   return (
     <div
       data-placeholder=""
       role="img"
       aria-label={`Photo to come: ${label}`}
-      style={{ aspectRatio: ratio }}
-      className={cn(
-        "relative flex w-full items-end overflow-hidden rounded-sm bg-secondary",
-        "bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(51_50_49/4%)_14px_15px)]",
-        className
-      )}
+      className={cn("jaali-texture relative flex size-full items-end bg-secondary", className)}
     >
-      <span className="m-3 rounded-sm bg-background/85 px-2 py-1 text-xs text-muted-foreground">
-        Photo: {label}
-      </span>
+      <span className="m-3 rounded-sm bg-background/90 px-2 py-1 text-xs text-muted-foreground">Photo: {label}</span>
     </div>
+  )
+}
+
+/**
+ * A property photo, or its slot until the owner sends one. Always fills its parent,
+ * so give the parent a size or aspect ratio (prevents layout shift).
+ */
+export function Photo({
+  image,
+  label,
+  sizes = "100vw",
+  priority = false,
+  className,
+}: {
+  image?: GalleryImage
+  label: string
+  sizes?: string
+  priority?: boolean
+  className?: string
+}) {
+  if (!image) return <PhotoSlot label={label} className={className} />
+  return (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      fill
+      sizes={sizes}
+      priority={priority}
+      placeholder={image.blurDataURL ? "blur" : "empty"}
+      blurDataURL={image.blurDataURL}
+      className={cn("object-cover", className)}
+      style={image.focal ? { objectPosition: `${image.focal.x * 100}% ${image.focal.y * 100}%` } : undefined}
+    />
   )
 }

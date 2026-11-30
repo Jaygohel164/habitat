@@ -1,53 +1,49 @@
 import Link from "next/link"
 
-import { navItems } from "@/components/site/site-header"
+import { JaaliDivider } from "@/components/brand/jaali"
+import { navItems } from "@/components/site/nav"
 import { Placeholder } from "@/components/site/placeholder"
-import { site } from "@/content/site"
+import type { Business } from "@/content/model"
 
-export function SiteFooter() {
-  const { contact } = site
+export function SiteFooter({ business }: { business: Business }) {
+  const { contact, social } = business
   return (
-    <footer className="dark bg-background pb-20 text-foreground md:pb-0">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
-        <div className="flex flex-col gap-3">
-          <p className="font-heading text-3xl">{site.name}</p>
-          <p className="text-sm text-muted-foreground">
-            {site.tagline ?? <Placeholder>One-line description from the client</Placeholder>}
+    <footer className="dark relative overflow-hidden bg-background pb-24 text-foreground md:pb-0">
+      <div aria-hidden className="jaali-texture-light pointer-events-none absolute inset-0 opacity-70" />
+      <div className="relative mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:px-8">
+        <p className="font-heading text-[clamp(3rem,10vw,8.5rem)] leading-none font-medium tracking-tight">{business.name}</p>
+        <JaaliDivider tone="sandstone" className="mt-6 h-5" />
+        <div className="mt-14 grid gap-10 border-t border-border py-12 md:grid-cols-3">
+          <p className="max-w-xs text-muted-foreground">
+            {business.tagline ?? <Placeholder>One line about Dwarkesh PG from the owner</Placeholder>}
           </p>
+          <nav aria-label="Footer">
+            <ul className="flex flex-col gap-2">
+              {navItems.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="text-muted-foreground transition-colors hover:text-foreground">
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+              {social.instagram && (
+                <li>
+                  <a href={social.instagram} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground">
+                    Instagram
+                  </a>
+                </li>
+              )}
+            </ul>
+          </nav>
+          <address className="flex flex-col gap-2 not-italic text-muted-foreground">
+            <span>{business.city}, {business.state}</span>
+            <span>{contact.phone ? <a href={`tel:${contact.phone}`}>{contact.phone}</a> : <Placeholder>Phone</Placeholder>}</span>
+            <span>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <Placeholder>Email</Placeholder>}</span>
+            <span>{contact.hours ?? <Placeholder>Visiting hours</Placeholder>}</span>
+          </address>
         </div>
-        <nav aria-label="Footer">
-          <ul className="flex flex-col gap-2 text-sm">
-            {navItems.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="text-muted-foreground hover:text-foreground">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/design-system" className="text-muted-foreground hover:text-foreground">
-                Design system
-              </Link>
-            </li>
-          </ul>
-        </nav>
-        <address className="flex flex-col gap-2 text-sm not-italic text-muted-foreground">
-          <span>{contact.address ?? <Placeholder>Street and area</Placeholder>}</span>
-          <span>
-            {contact.phone ? <a href={`tel:${contact.phone}`}>{contact.phone}</a> : <Placeholder>Phone</Placeholder>}
-          </span>
-          <span>
-            {contact.email ? (
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            ) : (
-              <Placeholder>Email</Placeholder>
-            )}
-          </span>
-        </address>
-      </div>
-      <div className="border-t border-border">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-muted-foreground sm:px-6 lg:px-8">
-          © {site.name}. Draft build: content marked with dashed boxes is awaiting the client.
+        <p className="border-t border-border py-6 text-xs text-muted-foreground">
+          © {business.name}. Draft build: dashed boxes are waiting for the owner&apos;s details.
         </p>
       </div>
     </footer>

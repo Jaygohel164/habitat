@@ -6,9 +6,17 @@ always "Dwarkesh PG". Planning docs: `docs/kickoff-report.md`, `docs/design-dire
 `docs/content-checklist.md`.
 
 ## Status
-Phase 1 foundation done. **Stage 2 (design direction) awaiting the owner's choice** of
-direction A/B/C in `docs/design-direction.md`. Don't restyle or rebuild pages until chosen.
-The v0.1 stone/olive theme is a placeholder, not the brand.
+**Direction A ("Jaali & lime-wash") chosen, with expressive motion.** Homepage and
+`/locations/[slug]` are built on it; waiting for the owner's details (location, photos,
+amenities) to replace placeholders. See `design-system/dwarkesh-pg/MASTER.md`.
+
+## Motion rules
+- All animation through `src/lib/gsap.ts` (GSAP + ScrollTrigger + SplitText + DrawSVG) and
+  `src/components/motion/*`; smooth scroll is Lenis (`SmoothScroll`). No second animation library.
+- Animate only inside `gsap.matchMedia().add(MOTION_OK, …)`; content must be fully visible
+  without JS or with reduced motion (animate "from", never hide in CSS). The lattice cover is
+  the one exception, gated by `html.motion` + a 3 s CSS fallback.
+- Story tests run with `reducedMotion: 'reduce'` so a11y checks see the resting state.
 
 ## Stack and commands
 Next.js 16 (App Router, Cache Components, Turbopack) · TypeScript · Tailwind v4 ·

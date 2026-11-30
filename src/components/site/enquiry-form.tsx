@@ -8,7 +8,6 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSet, 
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { sharingTypes } from "@/content/site"
 
 type Errors = Partial<Record<"name" | "phone" | "moveIn", string>>
 
@@ -18,9 +17,21 @@ type Errors = Partial<Record<"name" | "phone" | "moveIn", string>>
  * Phase 5 replaces `submit` with a server action (zod validation, email via
  * Resend, stored in the CMS enquiries inbox, BotID spam check).
  */
-export function EnquiryForm() {
+type Option = { id: string; label: string }
+
+export function EnquiryForm({
+  roomTypes,
+  locations = [],
+  defaultLocation,
+}: {
+  roomTypes: Option[]
+  /** Shown as a picker only when there is more than one location */
+  locations?: Option[]
+  defaultLocation?: string
+}) {
   const [errors, setErrors] = useState<Errors>({})
   const [sharing, setSharing] = useState<string[]>([])
+  const [location, setLocation] = useState<string[]>(defaultLocation ? [defaultLocation] : [])
   const [sent, setSent] = useState(false)
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -83,6 +94,20 @@ export function EnquiryForm() {
           </Field>
         </div>
 
+        {locations.length > 1 && (
+          <FieldSet>
+            <FieldLegend variant="label">Which location? (optional)</FieldLegend>
+            <ToggleGroup value={location} onValueChange={(v) => setLocation(v as string[])} variant="outline" spacing={2} className="flex-wrap">
+              {locations.map((l) => (
+                <ToggleGroupItem key={l.id} value={l.id} className="h-11 px-4">
+                  {l.label}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+            <input type="hidden" name="location" value={location.join(",")} />
+          </FieldSet>
+        )}
+
         <FieldSet>
           <FieldLegend variant="label">Room preference (optional)</FieldLegend>
           <ToggleGroup
@@ -93,7 +118,7 @@ export function EnquiryForm() {
             spacing={2}
             className="flex-wrap"
           >
-            {sharingTypes.map((s) => (
+            {roomTypes.map((s) => (
               <ToggleGroupItem key={s.id} value={s.id} className="h-11 px-4">
                 {s.label}
               </ToggleGroupItem>

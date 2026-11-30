@@ -19,6 +19,7 @@ const eslintConfig = defineConfig([
     ".claude/**",
     ".agents/**",
     "storybook-static/**",
+    ".vercel/**",
   ]),
   ...storybook.configs["flat/recommended"]
 ]);

@@ -1,0 +1,130 @@
+"use client"
+
+import { useRef } from "react"
+import Link from "next/link"
+import { ArrowDownIcon, MapPinIcon } from "lucide-react"
+
+import { LatticeReveal } from "@/components/brand/jaali"
+import { Photo } from "@/components/site/placeholder"
+import { buttonVariants } from "@/components/ui/button"
+import type { GalleryImage } from "@/content/model"
+import { DESKTOP_MOTION, MOTION_OK, SplitText, gsap, useGSAP } from "@/lib/gsap"
+import { cn } from "@/lib/utils"
+
+/**
+ * Cinematic hero. Desktop: the arched photo is a clip-path window onto a full-bleed
+ * image; scrolling pins the hero and opens the arch to the full screen while the
+ * headline steps aside and a second line arrives. Phones: the arch sits under the
+ * copy with the lattice reveal, no pinning.
+ */
+export function Hero({
+  city,
+  cover,
+  coverLabel,
+  whatsappHref,
+}: {
+  city: string
+  cover?: GalleryImage
+  coverLabel: string
+  whatsappHref: string | null
+}) {
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+
+      mm.add(MOTION_OK, () => {
+        const split = SplitText.create("[data-hero-title]", {
+          type: "lines",
+          mask: "lines",
+          aria: "auto",
+          autoSplit: true,
+          onSplit: (self) => gsap.from(self.lines, { yPercent: 110, duration: 1.2, stagger: 0.1, ease: "expo.out", delay: 0.2 }),
+        })
+        gsap.from("[data-hero-fade]", { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1, delay: 0.7 })
+        return () => split.revert()
+      })
+
+      mm.add(DESKTOP_MOTION, () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: root.current, start: "top top", end: "+=110%", scrub: 0.6, pin: true },
+        })
+        tl.fromTo(
+          "[data-hero-window]",
+          { clipPath: "inset(13% 5% 0% 50% round 22vw 22vw 0vw 0vw)" },
+          { clipPath: "inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)" }
+        )
+          .to("[data-hero-copy]", { xPercent: -12, autoAlpha: 0 }, 0)
+          .fromTo("[data-hero-shade]", { opacity: 0 }, { opacity: 1 }, 0.35)
+          .fromTo("[data-hero-second]", { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1 }, 0.55)
+          .fromTo("[data-hero-photo]", { scale: 1.12 }, { scale: 1 }, 0)
+      })
+    },
+    { scope: root }
+  )
+
+  return (
+    <section ref={root} aria-labelledby="hero-title" className="relative isolate overflow-hidden md:h-svh md:min-h-[640px]">
+      {/* Desktop: full-bleed photo shown through an arch-shaped window */}
+      <div
+        data-hero-window
+        className="absolute inset-0 hidden [clip-path:inset(13%_5%_0%_50%_round_22vw_22vw_0vw_0vw)] md:block"
+      >
+        <div data-hero-photo className="absolute inset-0">
+          <Photo image={cover} label={coverLabel} priority sizes="100vw" />
+        </div>
+        <div data-hero-shade className="absolute inset-0 bg-gradient-to-t from-indigo/85 via-indigo/30 to-transparent opacity-0" />
+        <div className="absolute inset-y-0 right-[5%] left-[50%] top-[13%]">
+          <LatticeReveal cols={7} rows={9} />
+        </div>
+        <p
+          data-hero-second
+          className="absolute right-0 bottom-0 left-0 mx-auto max-w-6xl px-8 pb-16 font-heading text-5xl leading-[1.02] font-medium text-[#f3eee4] opacity-0 lg:text-7xl"
+        >
+          Every room photographed.
+          <br />
+          Every price listed.
+        </p>
+      </div>
+
+      <div className="relative mx-auto grid max-w-6xl px-4 pt-10 pb-14 sm:px-6 md:h-full md:items-center md:pt-0 md:pb-0 lg:px-8">
+        <div data-hero-copy className="flex max-w-xl flex-col gap-6 md:max-w-[44%]">
+          <p data-hero-fade className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary">
+            <MapPinIcon className="size-4" aria-hidden />
+            {city}, Gujarat
+          </p>
+          <h1 id="hero-title" data-hero-title className="text-[clamp(3rem,7.4vw,6.5rem)]">
+            PG living in {city}, without the guesswork.
+          </h1>
+          <p data-hero-fade className="max-w-md text-lg text-muted-foreground">
+            Rooms, prices, food and photos for every Dwarkesh PG location, in one place. See it here, then visit before
+            you decide.
+          </p>
+          <div data-hero-fade className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/#enquire" className={buttonVariants({ size: "lg" })}>
+              Book a visit
+            </Link>
+            {whatsappHref ? (
+              <a href={whatsappHref} className={buttonVariants({ variant: "outline", size: "lg" })}>
+                WhatsApp us
+              </a>
+            ) : (
+              <Link href="/#locations" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group/a")}>
+                See locations
+                <ArrowDownIcon className="transition-transform group-hover/a:translate-y-0.5" aria-hidden />
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {/* Phones and tablets: arch below the copy */}
+        <div className="arch relative mt-10 aspect-[4/5] w-full overflow-hidden md:hidden">
+          <Photo image={cover} label={coverLabel} priority sizes="100vw" />
+          <LatticeReveal cols={6} rows={8} />
+        </div>
+      </div>
+    </section>
+  )
+}

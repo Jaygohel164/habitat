@@ -6,17 +6,18 @@ import DesignSystemPage from '@/app/design-system/page'
 import { MobileActionBar } from '@/components/site/contact-actions'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
+import { business } from '@/content/business'
 
 /** Full pages with the real layout chrome, for design review. */
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader />
+      <SiteHeader name={business.name} />
       <main id="main" className="flex-1">
         {children}
       </main>
-      <SiteFooter />
-      <MobileActionBar />
+      <SiteFooter business={business} />
+      <MobileActionBar phone={business.contact.phone} whatsapp={business.contact.whatsapp} name={business.name} />
     </div>
   )
 }
@@ -35,7 +36,7 @@ export const Home: Story = {
     </Shell>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(/PG rooms in/)
+    await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(/PG living in Vadodara/)
   },
 }
 

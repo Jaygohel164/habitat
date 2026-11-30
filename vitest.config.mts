@@ -32,7 +32,12 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: playwright(chromiumPath ? { launchOptions: { executablePath: chromiumPath } } : {}),
+            // Reduced motion: stories render their final state, so a11y checks (contrast,
+            // visibility) see what users see at rest, not a frame mid-animation.
+            provider: playwright({
+              contextOptions: { reducedMotion: 'reduce' },
+              ...(chromiumPath ? { launchOptions: { executablePath: chromiumPath } } : {}),
+            }),
             instances: [{ browser: 'chromium' }],
           },
         },

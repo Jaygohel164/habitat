@@ -111,6 +111,8 @@ export type Property = {
   amenities: AmenityInclusion[]
   meals: { included: boolean | null; perDay: number | null; type: "veg" | "non-veg" | "both" | null; note: string | null }
   houseRules: string[] | null
+  /** Daily routine for "A day here", e.g. { time: "8:00 am", label: "Breakfast" }. null = not provided */
+  schedule: { time: string; label: string }[] | null
   /** Per-property phone/WhatsApp so enquiries reach the right manager */
   contact: { phone: string | null; whatsapp: string | null } | null
   gallery: GalleryImage[]

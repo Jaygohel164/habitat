@@ -1,30 +1,39 @@
 import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
+import { SmoothScroll } from "@/components/motion/smooth-scroll"
 import { MobileActionBar } from "@/components/site/contact-actions"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { site } from "@/content/site"
+import { getBusiness } from "@/lib/content"
 import { headingFont, sansFont } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 
+const business = getBusiness()
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: `${site.name}: PG accommodation`, template: `%s · ${site.name}` },
-  description: "Rooms, prices, facilities and location for PG accommodation. Book a visit or enquire about availability.",
-  // Draft build: keep out of search engines until launch (Phase 7).
+  title: { default: `${business.name}: PG accommodation in ${business.city}`, template: `%s · ${business.name}` },
+  description: `Rooms, prices, food, photos and directions for every ${business.name} location in ${business.city}, Gujarat. Book a visit or WhatsApp us.`,
+  // Draft build: keep out of search engines until launch.
   robots: { index: false, follow: false },
 }
 
 export const viewport: Viewport = {
-  themeColor: "#eeecea",
+  themeColor: "#f3eee4",
 }
+
+// Runs before first paint: marks the page as motion-enabled so reveal covers
+// (lattice) never flash for people who prefer reduced motion or have no JS.
+const motionFlag = `if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')`
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("h-full antialiased", headingFont.variable, sansFont.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn("h-full antialiased", headingFont.variable, sansFont.variable)}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -32,13 +41,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <SmoothScroll />
         <TooltipProvider>
-          <SiteHeader />
+          <SiteHeader name={business.name} />
           <main id="main" className="flex-1">
             {children}
           </main>
-          <SiteFooter />
-          <MobileActionBar />
+          <SiteFooter business={business} />
+          <MobileActionBar phone={business.contact.phone} whatsapp={business.contact.whatsapp} name={business.name} />
         </TooltipProvider>
       </body>
     </html>

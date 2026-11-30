@@ -54,6 +54,7 @@ export const properties: Property[] = [
     ].map((amenityId) => ({ amenityId, included: null })),
     meals: { included: null, perDay: null, type: null, note: null },
     houseRules: null,
+    schedule: null,
     contact: null,
     gallery: [],
   },

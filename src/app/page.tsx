@@ -1,117 +1,123 @@
-import Link from "next/link"
-import { ArrowRightIcon, MapPinIcon } from "lucide-react"
-
-import { buttonVariants } from "@/components/ui/button"
+import { Reveal } from "@/components/motion/reveal"
 import { EnquiryForm } from "@/components/site/enquiry-form"
-import { PhotoSlot, Placeholder } from "@/components/site/placeholder"
-import { FaqList, IncludedList, PriceTable, Section, WalkTo } from "@/components/site/sections"
-import { amenities, faqs, nearby, sharingTypes, site } from "@/content/site"
-import { cn } from "@/lib/utils"
+import { Gallery } from "@/components/site/gallery"
+import { Hero } from "@/components/site/hero"
+import {
+  DayHere,
+  Facilities,
+  FaqList,
+  LocationBlock,
+  LocationGrid,
+  PriceTable,
+  Reviews,
+  Section,
+  WhyUs,
+} from "@/components/site/sections"
+import {
+  coverImage,
+  faqs,
+  getBusiness,
+  getProperties,
+  propertyDisplayName,
+  publishedStats,
+  testimonials,
+  whatsappHref,
+} from "@/lib/content"
 
 export default function HomePage() {
-  const lowest = sharingTypes
-    .map((s) => s.rentPerMonth)
-    .filter((n): n is number => n != null)
-    .sort((a, b) => a - b)[0]
+  const business = getBusiness()
+  const properties = getProperties()
+  const primary = properties[0]
+  const single = properties.length === 1
 
   return (
     <>
-      {/* 1. Hero: what it is, for whom, one hard fact, one action */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 pt-10 pb-20 sm:px-6 md:grid-cols-[1.1fr_1fr] md:items-center md:pt-16 md:pb-28 lg:px-8">
-        <div className="flex flex-col gap-6">
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPinIcon className="size-4" aria-hidden />
-            {site.area ? `${site.area}, ${site.city}` : <><Placeholder>Area</Placeholder>, {site.city}</>}
-          </p>
-          <h1 className="text-5xl leading-[1.05] md:text-6xl lg:text-7xl">
-            PG rooms in {site.city}, with prices listed upfront.
-          </h1>
-          <p className="max-w-xl text-lg text-muted-foreground">
-            {site.audience ? (
-              `For ${site.audience}.`
-            ) : (
-              <Placeholder>Who it&apos;s for: students / working professionals; boys / girls / co-living</Placeholder>
-            )}{" "}
-            Rooms from{" "}
-            {lowest ? <strong className="font-medium text-foreground">₹{lowest.toLocaleString("en-IN")}/month</strong> : <Placeholder>₹ price</Placeholder>}
-            . Everything included is listed below.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href="#enquire" className={buttonVariants({ size: "lg" })}>
-              Book a visit
-            </Link>
-            <Link href="#rooms" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group/arrow")}>
-              See rooms & prices
-              <ArrowRightIcon className="transition-transform group-hover/arrow:translate-x-0.5" aria-hidden />
-            </Link>
-          </div>
-        </div>
-        <PhotoSlot label="front of the building or best room, in daylight" ratio="4/5" className="md:max-h-[640px]" />
-      </section>
+      <Hero
+        city={business.city}
+        cover={primary ? coverImage(primary) : undefined}
+        coverLabel="building front or best room, in daylight"
+        whatsappHref={business.contact.whatsapp ? whatsappHref(business.contact.whatsapp, `Hi, I'm looking for a PG room at ${business.name}.`) : null}
+      />
 
-      {/* 2. Rooms & prices */}
       <Section
-        id="rooms"
-        eyebrow="Rooms & prices"
-        title="Pick the room that fits your budget."
-        intro="Monthly rent and deposit for each sharing type, with no surprises later."
-        className="bg-secondary/50"
+        id="locations"
+        eyebrow="Our locations"
+        title={single ? "Your Dwarkesh PG in Vadodara." : `${properties.length} Dwarkesh PG locations across Vadodara.`}
+        intro="Pick a location to see its rooms, prices, photos, food and directions."
       >
-        <PriceTable rows={sharingTypes} />
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {sharingTypes.map((s) => (
-            <PhotoSlot key={s.id} label={s.label.toLowerCase()} ratio="3/2" />
-          ))}
-        </div>
+        <LocationGrid properties={properties} />
       </Section>
 
-      {/* 3. What's included */}
+      {primary && (
+        <Section
+          id="rooms"
+          eyebrow="Rooms & prices"
+          title="Every room type, priced in the open."
+          intro={single ? "Monthly rent and deposit for each sharing type, listed upfront." : `Prices at ${propertyDisplayName(primary)}. Each location lists its own.`}
+          tone="band"
+        >
+          <PriceTable rows={primary.roomTypes} />
+        </Section>
+      )}
+
       <Section
-        id="included"
-        eyebrow="What's included"
-        title="Know exactly what your rent covers."
-        intro="Every facility is listed as included, extra, or not offered. Ask us about anything missing."
+        id="why"
+        eyebrow="Why Dwarkesh PG"
+        title="Why people choose Dwarkesh PG."
+        tone="indigo"
       >
-        <IncludedList items={amenities} />
+        <WhyUs stats={publishedStats()} reasons={[null, null, null]} />
       </Section>
 
-      {/* 4. The place: photo-led */}
-      <Section id="gallery" eyebrow="The place" title="See it before you visit." className="bg-secondary/50">
-        <div className="grid gap-4 md:grid-cols-3 md:grid-rows-2">
-          <PhotoSlot label="common area" ratio="4/3" className="md:col-span-2 md:row-span-2 md:aspect-auto md:h-full" />
-          <PhotoSlot label="dining / kitchen" ratio="4/3" />
-          <PhotoSlot label="bathroom" ratio="4/3" />
-        </div>
-      </Section>
+      {primary && (
+        <Section id="gallery" eyebrow="Photos" title="See every corner before you visit." intro="Real photos of our rooms and spaces. Tap any photo to view it full screen.">
+          <Gallery images={primary.gallery} galleryId="home-gallery" />
+        </Section>
+      )}
 
-      {/* 5. Location */}
-      <Section
-        id="location"
-        eyebrow="Location"
-        title="Close to where your day happens."
-        intro="Travel times from the door to the places you go every day."
-      >
-        <WalkTo places={nearby} />
-        <Placeholder inline={false} className="mt-6">
-          Map embed goes here once the exact address is confirmed.
-        </Placeholder>
-      </Section>
+      {primary && (
+        <Section id="facilities" eyebrow="Facilities" title="What your rent covers, and what it doesn't." tone="band">
+          <Facilities property={primary} />
+        </Section>
+      )}
 
-      {/* 6. FAQ */}
-      <Section id="faq" eyebrow="FAQ" title="Questions people ask before moving in." className="bg-secondary/50">
+      {primary && (
+        <Section id="day" eyebrow="A day here" title="How a day at Dwarkesh PG runs.">
+          <DayHere schedule={primary.schedule} />
+        </Section>
+      )}
+
+      {primary && single && (
+        <Section id="location" eyebrow="Location" title="Close to where your day happens." tone="band">
+          <LocationBlock property={primary} />
+        </Section>
+      )}
+
+      {testimonials.length > 0 && (
+        <Section id="reviews" eyebrow="Reviews" title="What residents say.">
+          <Reviews items={testimonials} googleUrl={business.social.googleReviews} />
+        </Section>
+      )}
+
+      <Section id="faq" eyebrow="FAQ" title="Questions people ask before moving in.">
         <FaqList items={faqs} />
       </Section>
 
-      {/* 7. Enquiry close */}
       <Section
         id="enquire"
         eyebrow="Book a visit"
-        title="Come and see the room first."
-        intro="Leave your number and we'll call back to fix a visit time. No payment needed to enquire."
+        title="Come and see your room first."
+        intro="Leave your number and we'll call or WhatsApp to fix a visit time. Enquiring is free."
+        tone="indigo"
       >
-        <div className="max-w-3xl">
-          <EnquiryForm />
-        </div>
+        <Reveal>
+          <div data-reveal="" className="max-w-3xl text-foreground [&_form]:bg-card">
+            <EnquiryForm
+              roomTypes={primary?.roomTypes ?? []}
+              locations={properties.map((p) => ({ id: p.slug, label: p.name ?? p.label }))}
+            />
+          </div>
+        </Reveal>
       </Section>
     </>
   )

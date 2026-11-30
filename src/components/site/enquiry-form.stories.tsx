@@ -3,16 +3,30 @@ import { expect } from 'storybook/test'
 
 import { EnquiryForm } from './enquiry-form'
 
+const roomTypes = [
+  { id: 'single', label: 'Single sharing' },
+  { id: 'double', label: 'Double sharing' },
+  { id: 'triple', label: 'Triple sharing' },
+]
+
 const meta = {
   title: 'Site/EnquiryForm',
   component: EnquiryForm,
   tags: ['autodocs'],
+  args: { roomTypes },
   decorators: [(Story) => <div className="max-w-3xl"><Story /></div>],
 } satisfies Meta<typeof EnquiryForm>
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Empty: Story = {}
+
+export const WithLocationPicker: Story = {
+  args: { locations: [{ id: 'location-1', label: 'Location 1' }, { id: 'location-2', label: 'Location 2' }] },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Location 2' })).toBeVisible()
+  },
+}
 
 export const ShowsErrorsOnEmptySubmit: Story = {
   play: async ({ canvas, userEvent }) => {

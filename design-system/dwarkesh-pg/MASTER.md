@@ -1,65 +1,55 @@
-# Dwarkesh PG design system: MASTER (v0.1, draft for review)
+# Dwarkesh PG design system: MASTER (Direction A, v1.0)
 
-Global source of truth. Page-specific overrides go in `pages/<page>.md`.
+Chosen by the owner: **Direction A, "Jaali & lime-wash"**, with expressive ("high-tech") motion.
 Live reference: `/design-system` route and Storybook (`npm run storybook`).
 
-## Direction
-**Calm, lived-in, honest.** A well-run home that a parent trusts and a resident
-is glad to live in. Not a hotel brochure, not a SaaS template.
-Taste Skill kind: **place** (people come to it). That means photo-led pages,
-flat colour, and no shader, gradient or 3D effects.
+## Idea
+The stone lattice screens (jaali) and lime-plastered walls of Gujarat's old homes. Light
+through a screen is what a good home feels like. Architectural, calm, premium, local.
 
-### How it was decided
-| Source | Suggested | Decision |
-|---|---|---|
-| ui-ux-pro-max `--design-system "student co-living rental accommodation"` | Swiss minimal; trust blue `#2563EB` + orange CTA; Outfit / Work Sans | Rejected palette as generic; kept minimal structure and the checklist |
-| ui-ux-pro-max `--domain product` | Real estate / hospitality: hero-centric + social proof | Adopted section logic |
-| Taste Skill `start.mjs deal --page place --trade hotel` | Palette *three-stones*; type Vollkorn / Work Sans | **Adopted** |
-| shadcn `init --base base --preset sera` | Editorial serif geometry | Adopted, then de-capitalised (sentence case) and 44px controls |
-
-Client brand colours or a logo, once supplied, override the palette (Taste `start.mjs brand`).
-
-## Colour tokens (`src/app/globals.css`)
+## Colour (tokens in `src/app/globals.css`)
 | Role | Token | Hex | Contrast |
 |---|---|---|---|
-| Ground | `--background` | `#eeecea` | ink 10.9:1 |
-| Surface / muted | `--secondary`, `--muted` | `#e4e1dd` | muted ink 4.9:1 |
-| Card | `--card` | `#f7f6f4` | ink 11.9:1 |
-| Ink | `--foreground` | `#333231` | |
-| Muted ink | `--muted-foreground` | `#625f5b` | 5.4:1 on ground |
-| Action (olive) | `--primary` | `#5c6b54` | white 5.7:1 |
-| Action pressed | `--primary-active` | `#4a5744` | white 7.7:1 |
-| Line | `--border` | `#d6d2cc` | |
-| Inverse band (footer) | `.dark` | ground `#333231`, ink `#eeecea` | 10.9:1 |
-
-Components use semantic classes only (`bg-primary`, `text-muted-foreground`). No raw hex in components.
+| Lime-wash ground | `--background` | `#F3EEE4` | ink 14.6:1 |
+| Band | `--secondary` / `--muted` | `#E9E1D3` | muted ink 4.8:1 |
+| Card | `--card` | `#FBF8F2` | ink 16.0:1 |
+| Ink | `--foreground` | `#201C18` | |
+| Muted ink | `--muted-foreground` | `#6B5F52` | 5.4:1 on ground |
+| Terracotta (action) | `--primary` | `#A8482B` | white 5.8:1 |
+| Terracotta pressed | `--primary-active` | `#8E3B22` | white 7.5:1 |
+| Sandstone | `--sandstone` / `--accent` | `#D8B98A` | ink 9.1:1 |
+| Indigo band | `--indigo`, `.dark` | `#22325F` | lime-wash 10.8:1, sandstone action 7.9:1 |
 
 ## Type
-- Headings: **Vollkorn** 400, tracking −0.015em, `text-wrap: balance`
-- Body / UI: **Work Sans** 400; 500 for labels and buttons; 16px minimum body
-- Scale: h1 48–72px · h2 36–48px · h3 24–30px · lead 18px · body 16px · small 14px
-- Sentence case everywhere (buttons, labels, nav)
+- **Rasa** 500 for headings (has a matching Gujarati design); Display clamp(3rem, 7.4vw, 6.5rem), sections clamp(2.4rem, 5vw, 4.25rem); tracking −0.02em; line-height 1.02
+- **Hind Vadodara** 400/500/600 for text and UI (Gujarati/Latin, named after the city); 16px minimum
+- Sentence case everywhere. Gujarati subset added only once the owner confirms Gujarati copy.
 
-## Shape, space, motion
-- Radius `0.25rem`: near-square corners
-- Container `max-w-6xl`, gutters 16 / 24 / 32px; sections `py-20 md:py-28`
-- Touch targets ≥ 44px (buttons `h-11`, inputs `h-11`, mobile bar 56px)
-- Motion: hover colour/translate ≤ 200ms; respects `prefers-reduced-motion`; no carousels, auto-tabs, parallax
+## Motif (use sparingly)
+- **Lattice:** our own two-diamond geometry. (1) `LatticeReveal` covering a photo that opens in a diagonal wave, (2) `JaaliDivider` that draws itself next to section eyebrows, (3) `.jaali-texture` in the footer, dark bands and photo slots.
+- **Arch (jharokha):** `ArchFrame` / `.arch`, for lead photos only (hero, location cards, location page cover).
+- No other ornaments: no rangoli, no paisley, no clip-art.
+
+## Motion (GSAP + Lenis; all off under reduced motion)
+| Moment | Where | What |
+|---|---|---|
+| Lattice reveal | hero, location cards, cover | cells turn + shrink diagonally, 0.75 s, once |
+| Hero opening | home hero, desktop | pinned; the arch window opens to full-bleed while the headline steps aside and "Every room photographed. Every price listed." rises |
+| Headline rise | h1 | lines rise out of a mask (SplitText) |
+| Heading fill | section h2 | words fill 18% → 100% opacity on scroll, finished by mid-screen |
+| Photo wipe | gallery rows, map | clip-path opens upward while the image settles from 1.18× |
+| Reveal | lists, cards, tables | 36px rise + fade, staggered |
+| Count-up | stats | real numbers only |
+| Header | global | progress line; hides on scroll down, returns on scroll up |
+| Gallery | desktop | "View" chip follows the cursor; PhotoSwipe zooms out of the tile |
+
+Easing: `power3.out` default, `expo` for reveals. Only `transform`, `opacity`, `clip-path` animate.
+
+## Layout
+- Container `max-w-6xl`; sections `py-24 md:py-36`; alternate plain / band / indigo
+- Section header: eyebrow (divider + label), heading on 8/12 columns, intro on 4/12 aligned to the bottom
+- Hairline borders over boxes; radius 0.25rem; touch targets ≥ 44px; sticky phone bar
 
 ## Content rules
-- One idea per section, one main action per screen ("Book a visit")
-- Real photographs of the property only; `PhotoSlot` reserves the frame until the shoot
-- Nothing about the client is invented: gaps render as dashed `Placeholder`
-- No captions under photos; addresses as street + area
-
-## Components (Storybook: `Site/*`, `UI/*`, `Pages/*`)
-`Section`, `PriceTable`, `IncludedList`, `WalkTo`, `FaqList`, `EnquiryForm`,
-`SiteHeader` (+ mobile Sheet menu), `SiteFooter` (inverse band), `MobileActionBar`,
-`Placeholder`, `PhotoSlot`, plus shadcn/ui (Base UI) primitives in `src/components/ui`.
-
-## Pre-delivery checklist
-- [ ] Contrast ≥ 4.5:1 text, visible focus on every control
-- [ ] 375 / 768 / 1024 / 1440 with no horizontal scroll
-- [ ] Story + interaction test for every new component; a11y test passes (`npm run test:stories`)
-- [ ] No emoji icons (Lucide only), no raw colours, no `space-*` utilities
-- [ ] Taste Skill finish gate on each finished page (Phase 4)
+Never invent owner facts. Unknowns render as dashed `Placeholder`s, stats hide until real,
+reviews section hides until real reviews exist, Gujarati text only after the owner confirms it.
