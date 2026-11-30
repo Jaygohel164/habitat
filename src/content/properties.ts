@@ -54,4 +54,21 @@ const draftLocation = (n: number): Property => ({
 })
 
 /** The owner has confirmed 5 Dwarkesh PG locations in Vadodara. */
-export const properties: Property[] = [1, 2, 3, 4, 5].map(draftLocation)
+export const properties: Property[] = [
+  {
+    ...draftLocation(1),
+    // Provided by the owner, 2026-11-30 (address, coordinates and Google Maps link).
+    address: {
+      line: "B-25, Ashok Society, 4, Lions Hall Rd",
+      area: "Race Course",
+      city: "Vadodara",
+      pincode: "390007",
+    },
+    geo: { lat: 22.311559, lng: 73.164164 },
+    googleMapsUrl: "https://maps.app.goo.gl/SAbfw91cCTfUH9Ha7",
+  },
+  draftLocation(2),
+  draftLocation(3),
+  draftLocation(4),
+  draftLocation(5),
+]

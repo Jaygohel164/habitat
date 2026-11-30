@@ -75,7 +75,10 @@ export function directionsHref(p: Property): string | null {
   // Coordinates give a true "directions to here" link (opens the Google Maps app on phones)
   if (p.geo) return `https://www.google.com/maps/dir/?api=1&destination=${p.geo.lat},${p.geo.lng}`
   if (p.googleMapsUrl) return p.googleMapsUrl
-  if (p.address.line) return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.address.line}, ${p.address.city}`)}`
+  if (p.address.line) {
+    const full = [p.address.line, p.address.area, p.address.city, "Gujarat", p.address.pincode].filter(Boolean).join(", ")
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(full)}`
+  }
   return null
 }
 

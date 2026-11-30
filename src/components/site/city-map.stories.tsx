@@ -34,12 +34,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Today: 5 confirmed locations, no coordinates yet, so no pins. */
-export const AwaitingCoordinates: Story = {
+/** Live data: 5 confirmed locations; PG 1 (Race Course) has its address and pin, the rest are to come. */
+export const LiveData: Story = {
   args: { locations: mapLocations() },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('button', { name: /Location \d/ })).toHaveLength(5)
-    await expect(canvas.getByText(/Pins appear/)).toBeInTheDocument()
+    const pg1 = canvas.getByRole('link', { name: /^Directions to Location 1 in Google Maps/ })
+    await expect(pg1).toHaveAttribute('href', expect.stringContaining('destination=22.311559,73.164164'))
+    await expect(canvas.getAllByText('pin to come')).toHaveLength(4)
   },
 }
 
