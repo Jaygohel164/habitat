@@ -16,7 +16,7 @@ const homes = propertySummaries().map(({ slug, label, name, area, openable }) =>
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: { default: `${business.name}: your home in ${business.city}`, template: `%s · ${business.name}` },
-  description: `Five ${business.name} homes across ${business.city}, Gujarat. See the rooms, photos and exact location of each, then call to book a visit.`,
+  description: `${business.name}: five homes for students and working bachelors across ${business.city}, Gujarat. Live in comfort, like in your own flat. See each home, then call to book a visit.`,
   // Draft build: keep out of search engines until launch.
   robots: { index: false, follow: false },
 }

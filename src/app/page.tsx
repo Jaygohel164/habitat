@@ -38,7 +38,7 @@ export default function HomePage() {
         id="our-pgs"
         eyebrow="Our PGs"
         title={`${total} homes across ${business.city}.`}
-        intro="Pick a home to see its photos, rooms, facilities and exact location, then call to visit."
+        intro="Homes for students and working bachelors across the city. Pick one to see its photos, rooms, facilities and exact location, then call to visit."
         tone="band"
       >
         <PropertyExplorer
@@ -60,7 +60,7 @@ export default function HomePage() {
       </Section>
 
       <Section id="why" eyebrow="Why Dwarkesh PG" title="Why people choose Dwarkesh PG.">
-        <WhyUs stats={publishedStats()} reasons={[null, null, null]} />
+        <WhyUs stats={publishedStats()} reasons={["Made for students and working bachelors who are new to Vadodara.", null, null]} />
       </Section>
 
 

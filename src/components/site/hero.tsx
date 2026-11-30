@@ -96,12 +96,12 @@ export function Hero({
             <MapPinIcon className="size-4" aria-hidden />
             {city}, Gujarat
           </p>
-          <h1 id="hero-title" data-hero-title className="text-[clamp(3rem,7.4vw,6.5rem)]">
+          <h1 id="hero-title" data-hero-title className="text-[clamp(3rem,6.2vw,5.5rem)]">
             Your home in {city}, away from home.
           </h1>
           <p data-hero-fade className="max-w-md text-lg text-muted-foreground">
-            Five Dwarkesh PG homes across the city. See the rooms, photos and exact location of each, then call to book
-            a visit.
+            For students and working bachelors new to the city: five Dwarkesh PG homes where you can live in comfort, like
+            in your own flat. See each home, then call to book a visit.
           </p>
           <div data-hero-fade className="flex flex-col gap-3 sm:flex-row">
             <a href={phone ? `tel:${phone}` : "/#contact"} className={buttonVariants({ size: "lg" })}>
