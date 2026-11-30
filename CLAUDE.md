@@ -28,9 +28,11 @@ in `node_modules/next/dist/docs/`.
 - `npm run lint` · `npm run typecheck` · `npm run build` · `npm run test:stories`
   (every story is a browser test; a11y violations fail it)
 - Content: multi-property model in `src/content/model.ts`, `business.ts`, `properties.ts`;
-  pages read only through `src/lib/content.ts`. `src/content/site.ts` is a temporary adapter
-  for the Phase 1 draft. Client facts are `null` until supplied (CMS in Phase 3).
+  pages read only through `src/lib/content.ts`. 5 locations (owner-confirmed). Client facts are `null` until supplied (CMS in Phase 3).
 - Photos: `public/properties/<slug>/<category>/`, each with alt text in the property's `gallery`.
+- Map: `src/components/site/city-map.tsx` (MapLibre GL + OpenFreeMap "liberty", recoloured). Its
+  worker is copied to `public/vendor/` by `scripts/copy-maplibre-worker.mjs` (npm pre-hooks).
+  A location gets a pin once `geo` is set; pins link to Google Maps directions.
 - Gujarati text: never publish machine-guessed Gujarati; the owner confirms every string. Design tokens: `design-system/dwarkesh-pg/MASTER.md`.
 
 ## Ground rules

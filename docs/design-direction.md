@@ -116,13 +116,15 @@ premium. B's dot grid could appear once as an accent (e.g. the map) if you like 
 **Performance budget:** < 200 KB JS on the homepage, LCP < 2.5 s on 4G, images lazy-loaded
 below the fold. Animations use only `transform`, `opacity` and `clip-path`.
 
-### Maps (cost-aware)
-- **Each property:** "Get directions" button → Google Maps deep link (free, no API key), plus
-  an embedded Google map loaded **on tap** (free embed; keeps the page fast).
-- **All-locations map:** **Leaflet** (BSD, ~40 KB) with a free-tier tile provider, custom pins in
-  our style, each pin opening the property card. Loaded only when the map scrolls into view.
-- **Why not the Google Maps JavaScript API:** it needs billing set up, and custom styling costs
-  more effort. We can switch later if you prefer Google's look.
+### Maps (decided)
+- **City map:** MapLibre GL + **OpenFreeMap** vector tiles (free, no API key, no cookies, no view
+  limits; OpenStreetMap data, attribution automatic). Liberty style recoloured to the Direction A
+  palette; streets, neighbourhoods, POIs, water and parks all visible. Loaded only when the map
+  section nears the screen. A stylised outline map was tried first and rejected by the owner.
+- **Pins:** numbered terracotta pins; **clicking a pin opens Google Maps directions** (the app on
+  phones); hover/focus previews the PG in the side card. Every list row has a Directions link too.
+- **Coordinates:** each location's `geo` comes from its Google Maps link; no pin is shown until then.
+- Trade-off: OpenFreeMap has no SLA; tiles can be self-hosted later if needed.
 
 ---
 

@@ -42,6 +42,7 @@ through a screen is what a good home feels like. Architectural, calm, premium, l
 | Count-up | stats | real numbers only |
 | Header | global | progress line; hides on scroll down, returns on scroll up |
 | Gallery | desktop | "View" chip follows the cursor; PhotoSwipe zooms out of the tile |
+| City map | home "Find us" | MapLibre flies from a tilted overview of Vadodara down to the pins; pins open Google Maps directions |
 
 Easing: `power3.out` default, `expo` for reveals. Only `transform`, `opacity`, `clip-path` animate.
 

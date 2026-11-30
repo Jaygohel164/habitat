@@ -21,7 +21,7 @@ export function Placeholder({
     <Tag
       data-placeholder=""
       className={cn(
-        "rounded-sm border border-dashed border-current/40 bg-current/5 px-1.5 py-0.5 opacity-80",
+        "rounded-sm border border-dashed border-current/50 px-1.5 py-0.5",
         inline ? "inline-block text-[0.82em] leading-snug" : "block p-4 text-sm",
         className
       )}

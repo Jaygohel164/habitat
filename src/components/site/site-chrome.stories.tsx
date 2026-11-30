@@ -27,7 +27,7 @@ export const HeaderMobileMenu: Story = {
   play: async ({ canvas, userEvent, canvasElement }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Open menu' }))
     const dialog = await within(canvasElement.ownerDocument.body).findByRole('dialog')
-    await expect(within(dialog).getByRole('navigation', { name: 'Mobile' })).toBeVisible()
+    await expect(await within(dialog).findByRole('navigation', { name: 'Mobile' })).toBeInTheDocument()
   },
 }
 

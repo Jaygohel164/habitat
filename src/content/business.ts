@@ -25,7 +25,7 @@ export const business: Business = {
   // Shown only once a real number is provided. Never estimated.
   stats: [
     { id: "residents", label: "Residents hosted", value: null, suffix: "+" },
-    { id: "locations", label: "PG locations in Vadodara", value: null },
+    { id: "locations", label: "PG locations in Vadodara", value: 5 }, // confirmed by the owner
     { id: "years", label: "Years running", value: null },
     { id: "beds", label: "Beds", value: null },
   ],

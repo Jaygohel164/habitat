@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal"
+import { CityMap } from "@/components/site/city-map"
 import { EnquiryForm } from "@/components/site/enquiry-form"
 import { Gallery } from "@/components/site/gallery"
 import { Hero } from "@/components/site/hero"
@@ -6,7 +7,6 @@ import {
   DayHere,
   Facilities,
   FaqList,
-  LocationBlock,
   LocationGrid,
   PriceTable,
   Reviews,
@@ -18,6 +18,7 @@ import {
   faqs,
   getBusiness,
   getProperties,
+  mapLocations,
   propertyDisplayName,
   publishedStats,
   testimonials,
@@ -48,7 +49,17 @@ export default function HomePage() {
         <LocationGrid properties={properties} />
       </Section>
 
-      {primary && (
+      <Section
+        id="map"
+        eyebrow="Find us"
+        title={`${properties.length} Dwarkesh PG ${properties.length === 1 ? "home" : "homes"} across ${business.city}.`}
+        intro="Tap a pin or a name to see that PG, then get directions straight to its door."
+        tone="band"
+      >
+        <CityMap locations={mapLocations()} />
+      </Section>
+
+      {primary && single && (
         <Section
           id="rooms"
           eyebrow="Rooms & prices"
@@ -71,27 +82,22 @@ export default function HomePage() {
 
       {primary && (
         <Section id="gallery" eyebrow="Photos" title="See every corner before you visit." intro="Real photos of our rooms and spaces. Tap any photo to view it full screen.">
-          <Gallery images={primary.gallery} galleryId="home-gallery" />
+          <Gallery images={properties.flatMap((p) => p.gallery)} galleryId="home-gallery" />
         </Section>
       )}
 
-      {primary && (
+      {primary && single && (
         <Section id="facilities" eyebrow="Facilities" title="What your rent covers, and what it doesn't." tone="band">
           <Facilities property={primary} />
         </Section>
       )}
 
-      {primary && (
+      {primary && single && (
         <Section id="day" eyebrow="A day here" title="How a day at Dwarkesh PG runs.">
           <DayHere schedule={primary.schedule} />
         </Section>
       )}
 
-      {primary && single && (
-        <Section id="location" eyebrow="Location" title="Close to where your day happens." tone="band">
-          <LocationBlock property={primary} />
-        </Section>
-      )}
 
       {testimonials.length > 0 && (
         <Section id="reviews" eyebrow="Reviews" title="What residents say.">

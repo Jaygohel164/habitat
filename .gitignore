@@ -32,3 +32,6 @@ next-env.d.ts
 .claude/skills/design-taste-frontend/
 
 *storybook.log
+
+# Copied from node_modules at build time (scripts/copy-maplibre-worker.mjs)
+public/vendor/

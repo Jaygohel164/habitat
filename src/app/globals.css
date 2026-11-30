@@ -192,3 +192,26 @@ html.lenis, html.lenis body { height: auto; }
 [data-lattice] { visibility: hidden; }
 html.motion [data-lattice] { visibility: visible; animation: lattice-fallback 0s 3s forwards; }
 @keyframes lattice-fallback { to { visibility: hidden; } }
+
+/* City map pins (MapLibre markers): numbered terracotta pins; name shows on hover/focus/active */
+.dpg-pin { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; cursor: pointer; }
+.dpg-pin__badge {
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px;
+  background: var(--primary); color: #fff; font: 600 14px/1 var(--font-sans), system-ui, sans-serif;
+  box-shadow: 0 4px 12px rgb(32 28 24 / 25%); border: 2px solid #fff; transition: transform .25s ease, background .25s ease;
+  margin-bottom: 8px;
+}
+.dpg-pin__badge::after {
+  content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top: 8px solid #fff; border-bottom: 0;
+}
+.dpg-pin__name {
+  order: -1; white-space: nowrap; padding: 3px 8px; border-radius: 4px; background: var(--card); color: var(--foreground);
+  font: 500 12px/1.3 var(--font-sans), system-ui, sans-serif; box-shadow: 0 2px 8px rgb(32 28 24 / 18%);
+  opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease; pointer-events: none;
+}
+.dpg-pin:hover .dpg-pin__name, .dpg-pin:focus-visible .dpg-pin__name, .dpg-pin.is-active .dpg-pin__name { opacity: 1; transform: none; }
+.dpg-pin:hover .dpg-pin__badge, .dpg-pin.is-active .dpg-pin__badge { background: var(--primary-active); transform: scale(1.12); }
+.dpg-pin:focus-visible { outline: none; }
+.dpg-pin:focus-visible .dpg-pin__badge { outline: 3px solid var(--ring); outline-offset: 2px; }
+.dpg-pin.is-active { z-index: 2; }

@@ -72,7 +72,7 @@ export function Section({
         <header className="mb-14 grid gap-6 md:mb-20 md:grid-cols-12">
           <div className="flex flex-col gap-5 md:col-span-8">
             {eyebrow && (
-              <p className="flex items-center gap-3 text-sm font-medium tracking-wide text-primary">
+              <p className="flex items-center gap-3 text-sm font-medium tracking-wide text-primary-active">
                 <JaaliDivider className="h-3.5" tone={tone === "indigo" ? "sandstone" : "terracotta"} />
                 {eyebrow}
               </p>

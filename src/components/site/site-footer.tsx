@@ -43,7 +43,7 @@ export function SiteFooter({ business }: { business: Business }) {
           </address>
         </div>
         <p className="border-t border-border py-6 text-xs text-muted-foreground">
-          © {business.name}. Draft build: dashed boxes are waiting for the owner&apos;s details.
+          © {business.name}. Draft build: dashed boxes are waiting for the owner&apos;s details. Map data © OpenStreetMap contributors.
         </p>
       </div>
     </footer>

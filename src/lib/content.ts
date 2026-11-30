@@ -70,10 +70,36 @@ export function whatsappHref(number: string, text?: string) {
   return `https://wa.me/${number.replace(/\D/g, "")}${q}`
 }
 
-/** Google Maps directions link: uses the owner's share URL, else coordinates, else the address. */
+/** Google Maps directions link: coordinates first, else the owner's share URL, else the address. */
 export function directionsHref(p: Property): string | null {
-  if (p.googleMapsUrl) return p.googleMapsUrl
+  // Coordinates give a true "directions to here" link (opens the Google Maps app on phones)
   if (p.geo) return `https://www.google.com/maps/dir/?api=1&destination=${p.geo.lat},${p.geo.lng}`
+  if (p.googleMapsUrl) return p.googleMapsUrl
   if (p.address.line) return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.address.line}, ${p.address.city}`)}`
   return null
+}
+
+/** Serializable summary of each location for the interactive city map (client component). */
+export type MapLocation = {
+  slug: string
+  name: string
+  hasName: boolean
+  area: string | null
+  gender: Property["gender"]
+  rentFrom: number | null
+  geo: Property["geo"]
+  directions: string | null
+}
+
+export function mapLocations(): MapLocation[] {
+  return properties.map((p) => ({
+    slug: p.slug,
+    name: p.name ?? p.label,
+    hasName: p.name != null,
+    area: p.address.area,
+    gender: p.gender,
+    rentFrom: lowestRent(p),
+    geo: p.geo,
+    directions: directionsHref(p),
+  }))
 }
