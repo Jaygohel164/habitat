@@ -68,7 +68,7 @@ export function Section({
                 {eyebrow}
               </p>
             )}
-            <SplitHeading id={id ? `${id}-title` : undefined} className="text-[clamp(2.4rem,5vw,4.25rem)]">
+            <SplitHeading id={id ? `${id}-title` : undefined} className="text-[clamp(2rem,4.2vw,3.6rem)]">
               {title}
             </SplitHeading>
           </div>
@@ -109,14 +109,14 @@ export function PriceTable({ rows }: { rows: RoomType[] }) {
           {rows.map((r) => (
             <tr key={r.id} className="grid grid-cols-2 gap-x-4 gap-y-3 border-b border-border py-6 md:table-row md:py-0">
               <th scope="row" className="col-span-2 font-normal md:py-7 md:pr-6">
-                <span className="font-heading text-3xl">{r.label}</span>
+                <span className="type-display text-xl">{r.label}</span>
                 <span className="block text-sm text-muted-foreground">
                   {r.occupants} {r.occupants === 1 ? "person" : "people"} per room
                 </span>
               </th>
               <td className="md:py-7">
                 <span className="block text-xs text-muted-foreground md:hidden">Rent / month</span>
-                {r.rentPerMonth != null ? <span className="font-heading text-3xl tabular-nums">{formatINR(r.rentPerMonth)}</span> : <Placeholder>₹ to confirm</Placeholder>}
+                {r.rentPerMonth != null ? <span className="type-display text-2xl tabular-nums">{formatINR(r.rentPerMonth)}</span> : <Placeholder>₹ to confirm</Placeholder>}
               </td>
               <td className="md:py-7">
                 <span className="block text-xs text-muted-foreground md:hidden">Deposit</span>
@@ -211,7 +211,7 @@ export function WhyUs({ stats, reasons }: { stats: Stat[]; reasons: (string | nu
             {stats.map((s) => (
               <div key={s.id} className="flex flex-col-reverse gap-1">
                 <dt className="text-sm text-muted-foreground">{s.label}</dt>
-                <dd className="font-heading text-6xl md:text-7xl">
+                <dd className="type-display text-5xl md:text-6xl">
                   <CountUp value={s.value!} suffix={s.suffix} />
                 </dd>
               </div>
@@ -243,7 +243,7 @@ export function DayHere({ schedule }: { schedule: NonNullable<Property["schedule
     <ol className="grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
       {schedule.map((r, i) => (
         <li key={i} className="flex min-h-40 flex-col justify-end gap-2 bg-background p-6">
-          <p className="font-heading text-5xl tabular-nums">{r.time}</p>
+          <p className="type-display text-3xl tabular-nums">{r.time}</p>
           <p className="text-lg">{r.label}</p>
         </li>
       ))}

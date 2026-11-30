@@ -136,7 +136,7 @@ export function PropertyExplorer({
       const inside = target && openRef.current && document.getElementById(openRef.current)?.contains(target)
       if (openRef.current && !inside) closePg({ push: false })
     }
-    // From the header's "Our PGs" menu: open the home, or glide to its row if it has no details yet
+    // From the header's "Our PGs" menu: open the PG, or glide to its row if it has no details yet
     const onRequest = (e: Event) => {
       const slug = (e as CustomEvent<string>).detail
       if (byslug(slug)?.openable) return openPg(slug)
@@ -198,7 +198,7 @@ export function PropertyExplorer({
               <li
                 key={s.slug}
                 data-row-for={s.slug}
-                // Only homes with a photo take over the big picture; others keep the last real one
+                // Only PGs with a photo take over the big picture; others keep the last real one
                 onMouseEnter={() => s.cover && setPreview(s.slug)}
                 onFocusCapture={() => s.cover && setPreview(s.slug)}
                 className={cn(
@@ -220,7 +220,7 @@ export function PropertyExplorer({
                 <div className="flex flex-col gap-4">
                   <div>
                     {s.name !== s.label && <p className="mb-2 text-sm font-medium tracking-wide text-primary-active">{s.label}</p>}
-                    <h3 className="text-[clamp(2rem,3.6vw,3rem)] leading-none">{s.name}</h3>
+                    <h3 className="text-[clamp(1.75rem,3.2vw,2.6rem)] leading-none">{s.name}</h3>
                     <p className="mt-2 text-muted-foreground">
                       {s.area && s.area !== s.name ? `${s.area}, Vadodara` : s.openable ? "Vadodara, Gujarat" : "Details coming soon"}
                     </p>

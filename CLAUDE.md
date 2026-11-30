@@ -44,12 +44,16 @@ in `node_modules/next/dist/docs/`.
 - **Contact is by phone only.** No enquiry forms, email, WhatsApp or anything that needs
   technical upkeep after launch. CTAs are "Call to book a visit" (`CallBlock`, tel: links);
   numbers come from `NEXT_PUBLIC_CONTACT_PHONE` or a PG's own `contact.phone`.
-- **Positioning:** a home away from home, like renting a flat in a new city, not a
-  paying-guest/hostel arrangement ("Life at Dwarkesh PG" section, hero copy).
-- **Menu:** Home · Our PGs (dropdown of all homes; glides to the section or opens a home) ·
+- **Positioning:** comfortable PG living for students and working bachelors, not a hostel
+  ("Life at Dwarkesh PG" section, hero copy). **Never call a PG a "home"** (2026-11-30): it reads
+  as renting a whole house. Say PG / PGs / locations. Tagline: "Comfortable PG stays in Vadodara".
+- **Menu:** Home · Our PGs (dropdown of all PGs; glides to the section or opens a PG) ·
   Life at Dwarkesh PG · Contact (+ Reviews once real). No About / Gallery / Facilities sections.
 - **Naming:** never show "PG 1 / PG 2". A PG shows its owner-given name, else its area
-  ("Race Course"), else its label ("Home One", "Home Two", …), with the label as the eyebrow.
+  ("Race Course"), else its label ("Location One", "Location Two", …), with the label as the eyebrow.
+- **Type:** wide display capitals for the wordmark/titles/names, Rasa italic for the tagline,
+  Hind Vadodara for text (`src/lib/fonts.ts`). The owner's Scenesa font is personal-use only:
+  never commit it (public repo); Unbounded stands in until a commercial licence is bought.
 
 ## Ground rules
 - Never invent client facts: names, prices, addresses, amenities, rules, photos,

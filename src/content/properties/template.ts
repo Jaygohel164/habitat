@@ -6,9 +6,14 @@ import type { Property } from "../model"
  */
 const ORDINAL = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
 
-/** Friendly label until the owner names the PG: "Home One", "Home Two", … */
-export function homeLabel(n: number) {
-  return `Home ${ORDINAL[n - 1] ?? n}`
+/**
+ * Friendly label until the owner names the PG: "Location One", "Location Two", …
+ * (Not "Home": visitors read it as renting a whole house. Change the word here only.)
+ */
+export const LOCATION_WORD = "Location"
+
+export function locationLabel(n: number) {
+  return `${LOCATION_WORD} ${ORDINAL[n - 1] ?? n}`
 }
 
 export function draftProperty(n: number): Property {
@@ -16,7 +21,7 @@ export function draftProperty(n: number): Property {
     id: `pg-${n}`,
     slug: `pg-${n}`,
     name: null,
-    label: homeLabel(n),
+    label: locationLabel(n),
     draft: true,
     gender: null,
     audience: null,

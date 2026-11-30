@@ -2,12 +2,12 @@ import type { Preview } from '@storybook/nextjs-vite'
 
 import '../src/app/globals.css'
 import { TooltipProvider } from '../src/components/ui/tooltip'
-import { headingFont, sansFont } from '../src/lib/fonts'
+import { fontVariables } from '../src/lib/fonts'
 
 const preview: Preview = {
   decorators: [
     (Story) => (
-      <div className={`${headingFont.variable} ${sansFont.variable} bg-background font-sans text-foreground antialiased`}>
+      <div className={`${fontVariables} bg-background font-sans text-foreground antialiased`}>
         <TooltipProvider>
           <Story />
         </TooltipProvider>

@@ -47,9 +47,11 @@ export default function DesignSystemPage() {
       <h3 className="mt-20 mb-6 text-3xl">Type</h3>
       <dl className="flex flex-col divide-y divide-border border-y border-border">
         {[
-          ["Display · Rasa 500", "font-heading text-7xl", "PG living in Vadodara"],
-          ["Section · Rasa 500", "font-heading text-5xl", "Every room type, priced"],
-          ["Title · Rasa 500", "font-heading text-3xl", "Double sharing"],
+          ["Wordmark · Display 600", "type-display text-7xl font-semibold tracking-[-0.03em]", "Dwarkesh PG"],
+          ["Section · Display 500", "type-display text-5xl", "5 PGs across Vadodara"],
+          ["Title · Display 500", "type-display text-2xl", "Double sharing"],
+          ["Tagline · Rasa italic 500", "font-heading text-4xl font-medium italic", "Comfortable PG stays in Vadodara"],
+          ["Lead · Rasa 400", "font-heading text-3xl leading-snug", "Moving to Vadodara shouldn’t feel like checking into a hostel."],
           ["Lead · Hind Vadodara", "text-lg text-muted-foreground", "Rooms, prices, food and photos for every location."],
           ["Body · Hind Vadodara 16px", "text-base", "Body text and forms are set in Hind Vadodara, a typeface named after the city."],
         ].map(([label, cls, sample]) => (

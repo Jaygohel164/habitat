@@ -21,9 +21,28 @@ through a screen is what a good home feels like. Architectural, calm, premium, l
 | Indigo band | `--indigo`, `.dark` | `#22325F` | lime-wash 10.8:1, sandstone action 7.9:1 |
 
 ## Type
-- **Rasa** 500 for headings (has a matching Gujarati design); Display clamp(3rem, 7.4vw, 6.5rem), sections clamp(2.4rem, 5vw, 4.25rem); tracking −0.02em; line-height 1.02
-- **Hind Vadodara** 400/500/600 for text and UI (Gujarati/Latin, named after the city); 16px minimum
-- Sentence case everywhere. Gujarati subset added only once the owner confirms Gujarati copy.
+Three roles (all set in `src/lib/fonts.ts`):
+- **Display** (`--font-display`, `h1–h3`, `.type-display`): wide geometric capitals. The owner picked
+  **Scenesa** (Funtype), which is personal-use only until a commercial licence is bought, and this repo
+  is public, so **Unbounded** (SIL OFL) stands in; swapping is one block in `fonts.ts`. Short lines only:
+  the wordmark, section titles (≤ ~4 words), PG names, room types, prices, stats. Weight 500 (wordmark 600),
+  tracking −0.015em (wordmark −0.03em), line-height 1.02, `font-synthesis: none` (Scenesa has one weight).
+  Sizes: sections clamp(2rem, 4.2vw, 3.6rem); PG name in the index clamp(1.75rem, 3.2vw, 2.6rem).
+  The wordmarks are sized from their column width (DWARKESH = 7.1em, DWARKESH PG = 9.06em) so they never wrap.
+- **Editorial serif** (`--font-heading`, `font-heading`): **Rasa** (has a matching Gujarati design) for the
+  tagline (italic 500, after a short rule), lead paragraphs, quotes, FAQ questions, addresses, the phone number.
+- **Text** (`--font-sans`): **Hind Vadodara** 400/500/600 for body and UI (Gujarati/Latin, named after the city); 16px minimum.
+- Write copy in sentence case; the display face makes it capitals. Gujarati subset added only once the owner confirms Gujarati copy.
+
+### Signature: start and end
+- **Hero:** stacked wordmark DWARKESH / PG (PG in terracotta), letters rising out of their masks one by one,
+  then a terracotta rule draws and the italic tagline wipes in ("Comfortable PG stays in Vadodara").
+- **Footer:** the same wordmark across the full width on indigo (PG in sandstone), tagline + "Call to book a visit",
+  replaying the letter rise when it scrolls in.
+
+### Words
+Never "home(s)" for what we offer: visitors read it as renting a whole house. Say "PG", "PGs" or
+"locations"; unnamed PGs are "Location One", "Location Two"… (`LOCATION_WORD` in `properties/template.ts`).
 
 ## Motif (use sparingly)
 - **Lattice:** our own two-diamond geometry. (1) `LatticeReveal` covering a photo that opens in a diagonal wave, (2) `JaaliDivider` that draws itself next to section eyebrows, (3) `.jaali-texture` in the footer, dark bands and photo slots.

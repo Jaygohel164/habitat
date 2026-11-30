@@ -17,7 +17,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <main id="main" className="flex-1">
         {children}
       </main>
-      <SiteFooter business={business} />
+      <SiteFooter business={business} count={propertySummaries().length} />
       <MobileActionBar phone={business.contact.phone} />
     </div>
   )
@@ -37,7 +37,9 @@ export const Home: Story = {
     </Shell>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(/Your home in Vadodara/)
+    // The wordmark is the page title (the split letters are aria-hidden decoration)
+    await expect(canvas.getByRole('heading', { level: 1, name: 'Dwarkesh PG' })).toBeVisible()
+    await expect(canvas.getAllByText('Comfortable PG stays in Vadodara').length).toBeGreaterThan(0)
   },
 }
 

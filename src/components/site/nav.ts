@@ -1,6 +1,6 @@
 import { testimonials } from "@/content/business"
 
-export type NavItem = { href: string; label: string; /** opens the list of homes */ homesMenu?: boolean }
+export type NavItem = { href: string; label: string; /** opens the list of PGs */ homesMenu?: boolean }
 
 /** Primary navigation (homepage sections), shared by the header and the footer. */
 export const navItems: NavItem[] = [
@@ -12,5 +12,5 @@ export const navItems: NavItem[] = [
   { href: "/#contact", label: "Contact" },
 ]
 
-/** Minimal per-home data for the "Our PGs" menu. */
+/** Minimal per-PG data for the "Our PGs" menu. */
 export type NavHome = { slug: string; label: string; name: string; area: string | null; openable: boolean }

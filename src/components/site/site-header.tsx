@@ -22,7 +22,7 @@ function goHome(slug: string, openable: boolean) {
 
 /**
  * Sticky header: reading-progress line; hides on scroll down, returns on scroll up.
- * "Our PGs" opens a small list of all homes; every menu link glides to its section.
+ * "Our PGs" opens a small list of all PGs; every menu link glides to its section.
  */
 export function SiteHeader({ name, phone = null, homes = [] }: { name: string; phone?: string | null; homes?: NavHome[] }) {
   const callHref = phone ? `tel:${phone}` : "/#contact"
@@ -86,7 +86,7 @@ export function SiteHeader({ name, phone = null, homes = [] }: { name: string; p
         <Link
           href="/"
           onClick={(e) => onNav(e, "/")}
-          className="flex items-baseline gap-2 rounded-sm font-heading text-2xl font-medium tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
+          className="type-display flex items-baseline gap-2 rounded-sm text-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           {name}
         </Link>
@@ -128,7 +128,7 @@ export function SiteHeader({ name, phone = null, homes = [] }: { name: string; p
                         onClick={(e) => onNav(e, item.href)}
                         className="flex items-center justify-between border-b border-border bg-secondary px-5 py-4 font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
                       >
-                        All {homes.length} homes
+                        All {homes.length} PGs
                         <ChevronDownIcon className="size-4 -rotate-90" aria-hidden />
                       </a>
                       <ul>
@@ -145,7 +145,7 @@ export function SiteHeader({ name, phone = null, homes = [] }: { name: string; p
                             >
                               <span className="flex flex-col">
                                 {h.name !== h.label && <span className="text-xs text-primary-active">{h.label}</span>}
-                                <span className="font-heading text-xl">{h.name}</span>
+                                <span className="type-display text-base">{h.name}</span>
                               </span>
                               <span className="text-xs whitespace-nowrap text-muted-foreground">{h.openable ? "View" : "Coming soon"}</span>
                             </a>
@@ -178,7 +178,7 @@ export function SiteHeader({ name, phone = null, homes = [] }: { name: string; p
             </SheetTrigger>
             <SheetContent side="right" className="jaali-texture overflow-y-auto">
               <SheetHeader>
-                <SheetTitle className="font-heading text-3xl font-medium">{name}</SheetTitle>
+                <SheetTitle className="type-display text-2xl">{name}</SheetTitle>
                 <SheetDescription className="sr-only">Site navigation</SheetDescription>
               </SheetHeader>
               <nav aria-label="Mobile" className="px-4 pb-8">

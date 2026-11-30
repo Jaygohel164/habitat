@@ -28,7 +28,7 @@ export function scrollToTop() {
   else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })
 }
 
-/** Ask the "Our PGs" explorer to open a home (or scroll to its row if it has no details yet). */
+/** Ask the "Our PGs" explorer to open a PG (or scroll to its row if it has no details yet). */
 export const OPEN_PG_EVENT = "dpg:open"
 export function requestOpenPg(slug: string) {
   window.dispatchEvent(new CustomEvent(OPEN_PG_EVENT, { detail: slug }))

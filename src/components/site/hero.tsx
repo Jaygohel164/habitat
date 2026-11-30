@@ -9,6 +9,7 @@ import { Photo } from "@/components/site/placeholder"
 import { buttonVariants } from "@/components/ui/button"
 import type { GalleryImage } from "@/content/model"
 import { DESKTOP_MOTION, MOTION_OK, SplitText, gsap, useGSAP } from "@/lib/gsap"
+import { countWord } from "@/lib/words"
 import { cn } from "@/lib/utils"
 
 /**
@@ -18,11 +19,20 @@ import { cn } from "@/lib/utils"
  * copy with the lattice reveal, no pinning.
  */
 export function Hero({
+  name,
+  tagline,
+  count,
   city,
   cover,
   coverLabel,
   phone,
 }: {
+  /** The wordmark, e.g. "Dwarkesh PG": shown huge, its last word on its own line */
+  name: string
+  /** One line under the wordmark, e.g. "Comfortable PG stays in Vadodara" */
+  tagline: string | null
+  /** How many PGs the business runs */
+  count: number
   city: string
   cover?: GalleryImage
   coverLabel: string
@@ -30,20 +40,28 @@ export function Hero({
   phone: string | null
 }) {
   const root = useRef<HTMLElement>(null)
+  // "Dwarkesh PG" → "Dwarkesh" / "PG"
+  const words = name.trim().split(/\s+/)
+  const last = words.length > 1 ? words.pop() : undefined
+  const first = words.join(" ")
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
 
       mm.add(MOTION_OK, () => {
-        const split = SplitText.create("[data-hero-title]", {
-          type: "lines",
-          mask: "lines",
-          aria: "auto",
-          autoSplit: true,
-          onSplit: (self) => gsap.from(self.lines, { yPercent: 110, duration: 1.2, stagger: 0.1, ease: "expo.out", delay: 0.2 }),
-        })
-        gsap.from("[data-hero-fade]", { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1, delay: 0.7 })
+        // Wordmark: letters rise out of their own masks; the tagline then draws in from the left
+        const split = SplitText.create("[data-hero-word]", { type: "chars", mask: "chars", aria: "none" })
+        const tl = gsap.timeline({ delay: 0.15 })
+        tl.from(split.chars, { yPercent: 115, duration: 1.1, stagger: 0.045, ease: "expo.out" })
+          .from("[data-hero-rule]", { scaleX: 0, transformOrigin: "left center", duration: 0.8, ease: "expo.inOut" }, 0.55)
+          .fromTo(
+            "[data-hero-tagline]",
+            { clipPath: "inset(0% 100% -20% 0%)" },
+            { clipPath: "inset(0% 0% -20% 0%)", duration: 1, ease: "expo.inOut", clearProps: "clipPath" },
+            0.7,
+          )
+          .from("[data-hero-fade]", { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1 }, 0.9)
         return () => split.revert()
       })
 
@@ -55,7 +73,7 @@ export function Hero({
         tl.fromTo(
           "[data-hero-window]",
           { clipPath: "inset(13% 5% 0% 50% round 22vw 22vw 0vw 0vw)" },
-          { clipPath: "inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)" }
+          { clipPath: "inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)" },
         )
           .to("[data-hero-copy]", { xPercent: -12, autoAlpha: 0 }, 0)
           .fromTo("[data-hero-shade]", { opacity: 0 }, { opacity: 1 }, 0.35)
@@ -63,26 +81,26 @@ export function Hero({
           .fromTo("[data-hero-photo]", { scale: 1.12 }, { scale: 1 }, 0)
       })
     },
-    { scope: root }
+    { scope: root },
   )
 
   return (
     <section ref={root} aria-labelledby="hero-title" className="relative isolate overflow-hidden md:h-svh md:min-h-[640px]">
       {/* Desktop: full-bleed photo shown through an arch-shaped window */}
-      <div
-        data-hero-window
-        className="absolute inset-0 hidden [clip-path:inset(13%_5%_0%_50%_round_22vw_22vw_0vw_0vw)] md:block"
-      >
+      <div data-hero-window className="absolute inset-0 hidden [clip-path:inset(13%_5%_0%_50%_round_22vw_22vw_0vw_0vw)] md:block">
         <div data-hero-photo className="absolute inset-0">
           <Photo image={cover} label={coverLabel} priority sizes="100vw" />
         </div>
-        <div data-hero-shade className="absolute inset-0 bg-gradient-to-t from-indigo/85 via-indigo/30 to-transparent opacity-0" />
+        <div
+          data-hero-shade
+          className="absolute inset-0 bg-gradient-to-t from-indigo/85 via-indigo/30 to-transparent opacity-0"
+        />
         <div className="absolute inset-y-0 right-[5%] left-[50%] top-[13%]">
           <LatticeReveal cols={7} rows={9} />
         </div>
         <p
           data-hero-second
-          className="absolute right-0 bottom-0 left-0 mx-auto max-w-6xl px-8 pb-16 font-heading text-5xl leading-[1.02] font-medium text-[#f3eee4] opacity-0 lg:text-7xl"
+          className="type-display absolute right-0 bottom-0 left-0 mx-auto max-w-6xl px-8 pb-16 text-4xl text-[#f3eee4] opacity-0 lg:text-5xl"
         >
           Every room photographed.
           <br />
@@ -91,17 +109,46 @@ export function Hero({
       </div>
 
       <div className="relative mx-auto grid max-w-6xl px-4 pt-10 pb-14 sm:px-6 md:h-full md:items-center md:pt-0 md:pb-0 lg:px-8">
-        <div data-hero-copy className="flex max-w-xl flex-col gap-6 md:max-w-[44%]">
-          <p data-hero-fade className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary">
+        <div data-hero-copy className="flex max-w-xl flex-col gap-7 md:max-w-[44%]">
+          <p data-hero-fade className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary-active">
             <MapPinIcon className="size-4" aria-hidden />
-            {city}, Gujarat
+            {city}, Gujarat · {count} locations
           </p>
-          <h1 id="hero-title" data-hero-title className="text-[clamp(3rem,6.2vw,5.5rem)]">
-            Your home in {city}, away from home.
-          </h1>
+          <div className="flex flex-col gap-5">
+            {/* Screen readers get the plain name; the split letters are decoration */}
+            {/* The label keeps the name whole for screen readers once the letters are split;
+                the text itself reads "Dwarkesh PG" for search engines.
+                Sized from the column width so "DWARKESH" (7.1em wide) always fits on one line. */}
+            <h1
+              id="hero-title"
+              aria-label={name}
+              className="flex flex-col text-[min(calc((100vw-2rem)/7.4),4.8rem)] leading-[0.92] font-semibold tracking-[-0.03em] whitespace-nowrap md:text-[calc((min(100vw,72rem)-4rem)*0.44/7.4)]"
+            >
+              <span data-hero-word className="block">
+                {first}
+              </span>
+              {last && " "}
+              {last && (
+                <span data-hero-word className="block text-primary">
+                  {last}
+                </span>
+              )}
+            </h1>
+            {tagline && (
+              <p className="flex items-center gap-4">
+                <span data-hero-rule aria-hidden className="h-px w-10 shrink-0 bg-primary md:w-14" />
+                <span
+                  data-hero-tagline
+                  className="font-heading text-[clamp(1.3rem,2.2vw,2.1rem)] leading-tight font-medium text-foreground italic"
+                >
+                  {tagline}
+                </span>
+              </p>
+            )}
+          </div>
           <p data-hero-fade className="max-w-md text-lg text-muted-foreground">
-            For students and working bachelors new to the city: five Dwarkesh PG homes where you can live in comfort, like
-            in your own flat. See each home, then call to book a visit.
+            For students and working bachelors new to the city: {countWord(count)} Dwarkesh PG locations where you can live in
+            comfort. See each PG&apos;s photos, rooms and location, then call to book a visit.
           </p>
           <div data-hero-fade className="flex flex-col gap-3 sm:flex-row">
             <a href={phone ? `tel:${phone}` : "/#contact"} className={buttonVariants({ size: "lg" })}>

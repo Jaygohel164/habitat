@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { getBusiness, propertySummaries } from "@/lib/content"
-import { headingFont, sansFont } from "@/lib/fonts"
+import { fontVariables } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 
 const business = getBusiness()
@@ -15,8 +15,11 @@ const homes = propertySummaries().map(({ slug, label, name, area, openable }) =>
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: `${business.name}: your home in ${business.city}`, template: `%s · ${business.name}` },
-  description: `${business.name}: five homes for students and working bachelors across ${business.city}, Gujarat. Live in comfort, like in your own flat. See each home, then call to book a visit.`,
+  title: {
+    default: business.tagline ? `${business.name}: ${business.tagline}` : `${business.name}, ${business.city}`,
+    template: `%s · ${business.name}`,
+  },
+  description: `${business.name}: ${homes.length} PG locations for students and working bachelors across ${business.city}, Gujarat. Comfortable rooms, not a hostel. See each PG, then call to book a visit.`,
   // Draft build: keep out of search engines until launch.
   robots: { index: false, follow: false },
 }
@@ -31,7 +34,7 @@ const motionFlag = `document.documentElement.classList.add('js');if(matchMedia('
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("h-full antialiased", headingFont.variable, sansFont.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn("h-full antialiased", fontVariables)}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
       </head>
@@ -48,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main" className="flex-1">
             {children}
           </main>
-          <SiteFooter business={business} />
+          <SiteFooter business={business} count={homes.length} />
           <MobileActionBar phone={business.contact.phone} />
         </TooltipProvider>
       </body>

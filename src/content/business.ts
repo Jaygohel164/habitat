@@ -9,7 +9,8 @@ const env = (v: string | undefined) => (v && v.trim() ? v.trim() : null)
 export const business: Business = {
   name: env(process.env.NEXT_PUBLIC_SITE_NAME) ?? "Dwarkesh PG",
   nameGujarati: null, // proposed "દ્વારકેશ પીજી", awaiting the client's confirmation of spelling
-  tagline: null,
+  // Suggested with the owner (no "home": it read as renting a whole house). Change freely.
+  tagline: "Comfortable PG stays in Vadodara",
   intro: null,
   city: "Vadodara",
   state: "Gujarat",

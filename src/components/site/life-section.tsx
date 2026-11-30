@@ -17,33 +17,34 @@ export function lifePhotos(all: GalleryImage[]): (GalleryImage | undefined)[] {
 }
 
 const ideas = [
-  "Living rooms, kitchens and bedrooms that look and feel like a family flat.",
-  "A place in a new city that feels like the home you left behind.",
+  "Living rooms, kitchens and bedrooms you would be happy to live in, not dormitory halls.",
+  "A comfortable place to come back to in a new city, far from your hometown.",
   "Made for students and working bachelors who want to live in comfort.",
 ]
 
-/** Who the homes are for (owner's brief: bachelors, working people and full-time students). */
+/** Who Dwarkesh PG is for (owner's brief: bachelors, working people and full-time students). */
 const audiences = [
   {
     Icon: GraduationCap,
     title: "Students",
-    text: "Studying full time? Come back from college to a comfortable room and a calm home, so your days can go into your studies.",
+    text: "Studying full time? Come back from college to a comfortable room and a calm, quiet place, so your days can go into your studies.",
   },
   {
     Icon: BriefcaseBusiness,
     title: "Working bachelors",
-    text: "New job in Vadodara? Skip the hunt for a flat and its set-up. Move into a home that's ready to live in, and come back after work to a place that feels like yours.",
+    text: "New job in Vadodara? Skip the hunt for a flat and its set-up. Move into a PG that's ready to live in, and come back after work to a place that feels like yours.",
   },
   {
     Icon: Users,
     title: "Anyone starting out",
-    text: "Interns, trainees, anyone new to the city: if you want a home here rather than a hostel bed, you're welcome at Dwarkesh PG.",
+    text: "Interns, trainees, anyone new to the city: if you want real comfort rather than a hostel bed, you're welcome at Dwarkesh PG.",
   },
 ]
 
 /**
- * "Life at Dwarkesh PG": the owner's positioning (a home away from home, like renting a flat,
- * not a hostel), told with real photos of the homes. Daily-life specifics come from the owner.
+ * "Life at Dwarkesh PG": the owner's positioning (the comfort of your own place, not a hostel;
+ * never "home", which reads as renting a whole house), told with real photos of the PGs.
+ * Daily-life specifics come from the owner.
  */
 export function LifeSection({ photos }: { photos: (GalleryImage | undefined)[] }) {
   const [a, b, c, d] = photos
@@ -53,8 +54,8 @@ export function LifeSection({ photos }: { photos: (GalleryImage | undefined)[] }
       <div className="grid gap-12 md:grid-cols-12 md:gap-16">
         <div className="flex flex-col gap-8 md:col-span-5">
           <p className="font-heading text-[clamp(1.5rem,2.6vw,2.1rem)] leading-snug">
-            Moving to Vadodara for college or work shouldn&apos;t feel like checking into a hostel. A Dwarkesh PG home is set up
-            like a flat you would rent, so it feels like yours from the first day.
+            Moving to Vadodara for college or work shouldn&apos;t feel like checking into a hostel. Every Dwarkesh PG is set up
+            for comfortable everyday living, so your room feels like yours from the first day.
           </p>
           <ul className="flex flex-col border-t border-border">
             {ideas.map((t) => (
@@ -108,12 +109,12 @@ export function LifeSection({ photos }: { photos: (GalleryImage | undefined)[] }
 
       {/* Who it's for */}
       <div>
-        <h3 className="mb-8 font-heading text-[clamp(1.9rem,3.4vw,2.75rem)]">Who it&apos;s for</h3>
+        <h3 className="mb-8 text-[clamp(1.6rem,3vw,2.4rem)]">Who it&apos;s for</h3>
         <Reveal className="grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-3">
           {audiences.map(({ Icon, title, text }) => (
             <div key={title} data-reveal="" className="flex flex-col gap-5 bg-background p-7 md:p-9">
               <Icon className="size-8 text-primary" strokeWidth={1.5} aria-hidden />
-              <h4 className="font-heading text-3xl">{title}</h4>
+              <h4 className="type-display text-xl">{title}</h4>
               <p className="text-lg text-muted-foreground">{text}</p>
             </div>
           ))}

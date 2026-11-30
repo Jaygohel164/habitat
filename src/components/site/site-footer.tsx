@@ -1,21 +1,24 @@
 import Link from "next/link"
 
 import { JaaliDivider } from "@/components/brand/jaali"
+import { FooterWordmark } from "@/components/site/footer-wordmark"
 import { navItems } from "@/components/site/nav"
 import { Placeholder } from "@/components/site/placeholder"
 import type { Business } from "@/content/model"
+import { countWord } from "@/lib/words"
 
-export function SiteFooter({ business }: { business: Business }) {
+export function SiteFooter({ business, count }: { business: Business; count: number }) {
   const { contact, social } = business
   return (
     <footer className="dark relative overflow-hidden bg-background pb-24 text-foreground md:pb-0">
       <div aria-hidden className="jaali-texture-light pointer-events-none absolute inset-0 opacity-70" />
       <div className="relative mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:px-8">
-        <p className="font-heading text-[clamp(3rem,10vw,8.5rem)] leading-none font-medium tracking-tight">{business.name}</p>
-        <JaaliDivider tone="sandstone" className="mt-6 h-5" />
-        <div className="mt-14 grid gap-10 border-t border-border py-12 md:grid-cols-3">
+        <FooterWordmark name={business.name} tagline={business.tagline} phone={contact.phone} />
+        <JaaliDivider tone="sandstone" className="mt-14 h-5" />
+        <div className="mt-10 grid gap-10 border-t border-border py-12 md:grid-cols-3">
           <p className="max-w-xs text-muted-foreground">
-            {business.tagline ?? <Placeholder>One line about Dwarkesh PG from the owner</Placeholder>}
+            {business.intro ??
+              `Comfortable PG rooms for students and working bachelors, at ${countWord(count)} locations across ${business.city}.`}
           </p>
           <nav aria-label="Footer">
             <ul className="flex flex-col gap-2">

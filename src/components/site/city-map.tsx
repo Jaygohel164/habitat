@@ -51,7 +51,7 @@ export function CityMap({ locations }: { locations: MapLocation[] }) {
                 >
                   <span className="flex items-baseline gap-3">
                     <span className="text-sm tabular-nums">{l.number}</span>
-                    <span className="font-heading text-2xl">{l.name}</span>
+                    <span className="type-display text-lg">{l.name}</span>
                   </span>
                   <span className="text-sm">{l.area}</span>
                 </button>
@@ -77,7 +77,7 @@ export function CityMap({ locations }: { locations: MapLocation[] }) {
         {current && (
           <div className="flex flex-col gap-4 rounded-sm border border-border bg-card p-6" aria-live="polite">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-heading text-3xl">{current.name}</span>
+              <span className="type-display text-2xl">{current.name}</span>
               {current.gender ? <Badge variant="secondary">{genderLabel[current.gender]}</Badge> : <Placeholder>Boys / girls</Placeholder>}
             </div>
             <p className="text-muted-foreground">

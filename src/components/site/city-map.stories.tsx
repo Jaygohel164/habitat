@@ -34,12 +34,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Live data: 5 confirmed homes; Home One (Race Course) has its address and pin, the rest are to come. */
+/** Live data: 5 confirmed PGs; Location One (Race Course) has its address and pin, the rest are to come. */
 export const LiveData: Story = {
   args: { locations: mapLocations() },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: /Race Course/ })).toBeInTheDocument()
-    await expect(canvas.getAllByRole('button', { name: /Home (Two|Three|Four|Five)/ })).toHaveLength(4)
+    await expect(canvas.getAllByRole('button', { name: /Location (Two|Three|Four|Five)/ })).toHaveLength(4)
     const pg1 = canvas.getByRole('link', { name: /^Directions to Race Course in Google Maps/ })
     await expect(pg1).toHaveAttribute('href', expect.stringContaining('destination=22.311559,73.164164'))
     await expect(canvas.getAllByText('pin to come')).toHaveLength(4)

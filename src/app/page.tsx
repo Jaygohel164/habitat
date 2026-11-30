@@ -27,18 +27,20 @@ export default function HomePage() {
   return (
     <>
       <Hero
+        name={business.name}
+        tagline={business.tagline}
+        count={total}
         city={business.city}
         cover={heroCover}
         coverLabel="building front or best room, in daylight"
         phone={business.contact.phone}
       />
 
-
       <Section
         id="our-pgs"
         eyebrow="Our PGs"
-        title={`${total} homes across ${business.city}.`}
-        intro="Homes for students and working bachelors across the city. Pick one to see its photos, rooms, facilities and exact location, then call to visit."
+        title={`${total} PGs across ${business.city}.`}
+        intro="For students and working bachelors. Pick a PG to see its photos, rooms, facilities and exact location, then call to visit."
         tone="band"
       >
         <PropertyExplorer
@@ -53,17 +55,15 @@ export default function HomePage() {
       <Section
         id="life"
         eyebrow="Life at Dwarkesh PG"
-        title="Not a PG. A home in Vadodara."
+        title="Comfort, not a hostel."
         tone="indigo"
       >
         <LifeSection photos={lifePhotos(properties.flatMap((p) => p.gallery))} />
       </Section>
 
-      <Section id="why" eyebrow="Why Dwarkesh PG" title="Why people choose Dwarkesh PG.">
+      <Section id="why" eyebrow="Why Dwarkesh PG" title="Why people choose us.">
         <WhyUs stats={publishedStats()} reasons={["Made for students and working bachelors who are new to Vadodara.", null, null]} />
       </Section>
-
-
 
       {testimonials.length > 0 && (
         <Section id="reviews" eyebrow="Reviews" title="What residents say.">
@@ -74,21 +74,21 @@ export default function HomePage() {
       <Section
         id="find-us"
         eyebrow="Find us"
-        title={`${total} Dwarkesh PG homes across ${business.city}.`}
+        title={`Find us across ${business.city}.`}
         intro="Tap a pin for directions in Google Maps, or open that PG's details."
         tone="band"
       >
         <CityMap locations={mapLocations()} />
       </Section>
 
-      <Section id="faq" eyebrow="FAQ" title="Questions people ask before moving in.">
+      <Section id="faq" eyebrow="FAQ" title="Before you move in.">
         <FaqList items={faqs} />
       </Section>
 
       <Section
         id="contact"
         eyebrow="Contact"
-        title="Call to book your visit."
+        title="Call to book a visit."
         intro="Call to ask about rooms and prices, or to fix a time to see any of our PGs in person."
         tone="indigo"
       >

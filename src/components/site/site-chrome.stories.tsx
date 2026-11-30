@@ -19,11 +19,11 @@ export const Header: Story = {
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     await expect(canvas.getByRole('link', { name: business.name })).toBeVisible()
-    // "Our PGs" opens a list of all five homes
+    // "Our PGs" opens a list of all five PGs
     const trigger = canvas.getByRole('button', { name: /our pgs/i })
     await userEvent.click(trigger)
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    await expect(canvas.getByRole('link', { name: /all 5 homes/i })).toBeVisible()
+    await expect(canvas.getByRole('link', { name: /all 5 PGs/i })).toBeVisible()
     await expect(canvas.getByRole('link', { name: /race course/i })).toBeVisible()
     await userEvent.keyboard('{Escape}')
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
@@ -57,4 +57,4 @@ export const MobileBarWithNumber: Story = {
   },
 }
 
-export const Footer: Story = { render: () => <SiteFooter business={business} /> }
+export const Footer: Story = { render: () => <SiteFooter business={business} count={propertySummaries().length} /> }

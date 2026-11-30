@@ -11,6 +11,8 @@ Nothing goes on the website until you've given it to us; missing items show as p
 - [ ] Main phone number for "Call to book a visit", and calling/visiting hours (enquiries are by phone only)
 - [ ] Real numbers for stats, only if you're comfortable publishing them: residents hosted so far, locations, total beds
 - [ ] Logo (if one exists); otherwise we design a wordmark
+- [ ] Heading font: to use **Scenesa**, buy its commercial licence (funtypefonts.com) and send us the licensed file. Until then a free look-alike is used
+- [ ] Confirm the tagline under the name: "Comfortable PG stays in Vadodara" (or choose another)
 - [ ] Instagram handle (when created), Google Business Profile / reviews link
 
 ## 2. Per location (repeat for each PG)

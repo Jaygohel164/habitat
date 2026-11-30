@@ -32,7 +32,7 @@ function fullAddress(p: Property) {
 function Part({ id, title, children, className }: { id: string; title: string; children: React.ReactNode; className?: string }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} data-stagger="" className={cn("scroll-mt-28 border-t border-border py-14 md:py-20", className)}>
-      <h4 id={`${id}-title`} className="mb-10 font-heading text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium">
+      <h4 id={`${id}-title`} className="type-display mb-10 text-[clamp(1.5rem,2.8vw,2.25rem)]">
         {title}
       </h4>
       {children}
@@ -80,9 +80,9 @@ export function PropertyShowcase({
         <header className="grid gap-10 p-6 md:grid-cols-12 md:items-end md:p-12">
           <div data-stagger="" className="flex flex-col gap-5 md:col-span-7">
             <p className="text-sm font-medium tracking-wide text-primary-active">
-              {p.label} · one of {total} Dwarkesh PG homes
+              {p.label} · one of {total} Dwarkesh PG locations
             </p>
-            <h3 id={`${id}-title`} tabIndex={-1} className="text-[clamp(2.6rem,6vw,5rem)] focus:outline-none">
+            <h3 id={`${id}-title`} tabIndex={-1} className="text-[clamp(2.2rem,5.5vw,4.5rem)] focus:outline-none">
               {name}
             </h3>
             {p.address.line ? (
@@ -190,13 +190,13 @@ export function PropertyShowcase({
             <FacilityGrid items={amenities} />
             <div className="mt-10 grid gap-10 md:grid-cols-2">
               <div>
-                <h5 className="mb-2 font-heading text-2xl">Food</h5>
+                <h5 className="type-display mb-3 text-lg">Food</h5>
                 <p className="text-muted-foreground">
                   {p.meals.note ?? <Placeholder>Meals per day, veg/non-veg, timings</Placeholder>}
                 </p>
               </div>
               <div>
-                <h5 className="mb-2 font-heading text-2xl">House rules</h5>
+                <h5 className="type-display mb-3 text-lg">House rules</h5>
                 {p.houseRules?.length ? (
                   <ul className="flex list-disc flex-col gap-1 pl-5 text-muted-foreground">
                     {p.houseRules.map((r) => (
@@ -210,7 +210,7 @@ export function PropertyShowcase({
             </div>
             {p.schedule?.length ? (
               <div className="mt-10">
-                <h5 className="mb-4 font-heading text-2xl">A day here</h5>
+                <h5 className="type-display mb-4 text-lg">A day here</h5>
                 <DayHere schedule={p.schedule} />
               </div>
             ) : null}
@@ -307,7 +307,7 @@ export function PropertyShowcase({
                           className="transition-transform duration-700 group-hover:scale-[1.04]"
                         />
                       </span>
-                      <span className="font-heading text-xl">{o.name}</span>
+                      <span className="type-display text-lg">{o.name}</span>
                       <span className="text-sm text-muted-foreground">{o.area ?? "Vadodara"} · Open details</span>
                     </a>
                   ) : (
@@ -315,7 +315,7 @@ export function PropertyShowcase({
                       <span className="relative block aspect-[4/3] overflow-hidden rounded-sm bg-secondary">
                         <Photo label={o.name} />
                       </span>
-                      <span className="font-heading text-xl">{o.name}</span>
+                      <span className="type-display text-lg">{o.name}</span>
                       <span className="text-sm text-muted-foreground">Details coming soon</span>
                     </div>
                   )}
