@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 
 import { JaaliDivider } from "@/components/brand/jaali"
@@ -11,6 +12,19 @@ export function SiteFooter({ business, count }: { business: Business; count: num
   const { contact, social } = business
   return (
     <footer className="dark relative overflow-hidden bg-background pb-24 text-foreground md:pb-0">
+      {/* A Vadodara landmark, softly blurred, rising behind the wordmark; fades into indigo above and below.
+          TODO(client): trial photo of unknown licence. Replace with the owner's own photo or a
+          freely licensed one before it goes to production. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[44rem] md:h-[48rem]">
+        <Image
+          src="/backgrounds/vadodara-dome-blur.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[50%_12%] opacity-90 mix-blend-soft-light"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--background)_0%,transparent_28%,transparent_55%,var(--background)_100%)]" />
+      </div>
       <div aria-hidden className="jaali-texture-light pointer-events-none absolute inset-0 opacity-70" />
       <div className="relative mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:px-8">
         <FooterWordmark

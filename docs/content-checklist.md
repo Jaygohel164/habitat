@@ -11,6 +11,7 @@ Nothing goes on the website until you've given it to us; missing items show as p
 - [ ] Main phone number for "Call to book a visit", and calling/visiting hours (enquiries are by phone only)
 - [ ] Real numbers for stats, only if you're comfortable publishing them: residents hosted so far, locations, total beds
 - [ ] Logo (if one exists); otherwise we design a wordmark
+- [ ] Footer background photo (the domed landmark): the trial image came from a web search and its licence is unknown. Send your own photo of it (or another Vadodara landmark), or we use a freely licensed one, before launch
 - [ ] Heading font: to use **Scenesa**, buy its commercial licence (funtypefonts.com) and send us the licensed file. Until then a free look-alike is used
 - [ ] Confirm the brand line "PG = Permanent Goodvibes", the tagline "Your comfort zone, away from your hometown." and the values "Comfort · Care · Community" (or choose others)
 - [ ] Instagram handle (when created), Google Business Profile / reviews link
