@@ -1,3 +1,4 @@
+import { location1Gallery } from "./galleries/location-1"
 import type { Property, RoomType } from "./model"
 
 /**
@@ -66,6 +67,7 @@ export const properties: Property[] = [
     },
     geo: { lat: 22.311559, lng: 73.164164 },
     googleMapsUrl: "https://maps.app.goo.gl/SAbfw91cCTfUH9Ha7",
+    gallery: location1Gallery,
   },
   draftLocation(2),
   draftLocation(3),
