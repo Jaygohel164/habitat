@@ -103,7 +103,7 @@ export function Hero({
             you decide.
           </p>
           <div data-hero-fade className="flex flex-col gap-3 sm:flex-row">
-            <Link href="/#enquire" className={buttonVariants({ size: "lg" })}>
+            <Link href="/#contact" className={buttonVariants({ size: "lg" })}>
               Book a visit
             </Link>
             {whatsappHref ? (
@@ -111,8 +111,8 @@ export function Hero({
                 WhatsApp us
               </a>
             ) : (
-              <Link href="/#locations" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group/a")}>
-                See locations
+              <Link href="/#our-pgs" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group/a")}>
+                Explore our PGs
                 <ArrowDownIcon className="transition-transform group-hover/a:translate-y-0.5" aria-hidden />
               </Link>
             )}

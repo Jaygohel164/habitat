@@ -48,17 +48,17 @@ export function SiteHeader({ name }: { name: string }) {
   return (
     <header ref={ref} className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-baseline gap-2 font-heading text-2xl font-medium tracking-tight">
+        <Link href="/" className="flex items-baseline gap-2 rounded-sm font-heading text-2xl font-medium tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none">
           {name}
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="group relative rounded-sm px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none"
+                  className="group relative rounded-sm px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   {item.label}
                   <span aria-hidden className="absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
@@ -69,11 +69,11 @@ export function SiteHeader({ name }: { name: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/#enquire" className={cn(buttonVariants({ size: "sm" }), "hidden sm:inline-flex")}>
+          <Link href="/#contact" className={cn(buttonVariants({ size: "sm" }), "hidden sm:inline-flex")}>
             Book a visit
           </Link>
           <Sheet>
-            <SheetTrigger className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "md:hidden")} aria-label="Open menu">
+            <SheetTrigger className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "lg:hidden")} aria-label="Open menu">
               <MenuIcon />
             </SheetTrigger>
             <SheetContent side="right" className="jaali-texture">
@@ -91,7 +91,7 @@ export function SiteHeader({ name }: { name: string }) {
                     </li>
                   ))}
                 </ul>
-                <SheetClose render={<Link href="/#enquire" />} nativeButton={false} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
+                <SheetClose render={<Link href="/#contact" />} nativeButton={false} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}>
                   Book a visit
                 </SheetClose>
               </nav>

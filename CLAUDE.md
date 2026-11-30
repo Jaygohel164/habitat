@@ -6,9 +6,10 @@ always "Dwarkesh PG". Planning docs: `docs/kickoff-report.md`, `docs/design-dire
 `docs/content-checklist.md`.
 
 ## Status
-**Direction A ("Jaali & lime-wash") chosen, with expressive motion.** Homepage and
-`/locations/[slug]` are built on it; waiting for the owner's details (location, photos,
-amenities) to replace placeholders. See `design-system/dwarkesh-pg/MASTER.md`.
+Direction A with expressive motion. **Single-page structure (owner-approved):** all 5 PGs live
+on the homepage. "Our PGs" = editorial index + one expandable showcase per PG
+(`PropertyExplorer` + `PropertyShowcase`); no per-PG pages. PG 1 has address, pin and 7 photos;
+PGs 2–5 are placeholders. Proposal/spec: `docs/property-showcase-proposal.md`.
 
 ## Motion rules
 - All animation through `src/lib/gsap.ts` (GSAP + ScrollTrigger + SplitText + DrawSVG) and
@@ -27,9 +28,13 @@ in `node_modules/next/dist/docs/`.
 - `npm run dev`: app on :3000 · `npm run storybook`: Storybook + MCP on :6006
 - `npm run lint` · `npm run typecheck` · `npm run build` · `npm run test:stories`
   (every story is a browser test; a11y violations fail it)
-- Content: multi-property model in `src/content/model.ts`, `business.ts`, `properties.ts`;
-  pages read only through `src/lib/content.ts`. 5 locations (owner-confirmed). Client facts are `null` until supplied (CMS in Phase 3).
-- Photos: `public/properties/<slug>/<category>/`, each with alt text in the property's `gallery`.
+- Content: model in `src/content/model.ts`; business in `business.ts`; one file per PG in
+  `src/content/properties/pg-N.ts` (empty template in `template.ts`); galleries in
+  `src/content/galleries/`. Components read only through `src/lib/content.ts`. Client facts are `null` until supplied (CMS in Phase 3).
+- Photos: `node scripts/add-photos.mjs pg-N manifest.json` → `public/properties/pg-N/<category>/`
+  + gallery entries (alt text required). Never mix PGs' photos.
+- Showcase links: `[data-open-pg="pg-N"]` opens a PG anywhere on the page, `[data-close-pg]` closes;
+  `/#pg-N` deep-links. Showcases stay in the HTML (hidden) for SEO and no-JS `:target`.
 - Map: `src/components/site/city-map.tsx` (MapLibre GL + OpenFreeMap "liberty", recoloured). Its
   worker is copied to `public/vendor/` by `scripts/copy-maplibre-worker.mjs` (npm pre-hooks).
   A location gets a pin once `geo` is set; pins link to Google Maps directions.

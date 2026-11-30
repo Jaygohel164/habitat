@@ -1,25 +1,20 @@
-import { Reveal } from "@/components/motion/reveal"
 import { CityMap } from "@/components/site/city-map"
 import { EnquiryForm } from "@/components/site/enquiry-form"
-import { Gallery } from "@/components/site/gallery"
+import { Gallery, type GalleryItem } from "@/components/site/gallery"
 import { Hero } from "@/components/site/hero"
+import { Placeholder } from "@/components/site/placeholder"
+import { PropertyExplorer } from "@/components/site/property-explorer"
+import { PropertyShowcase } from "@/components/site/property-showcase"
+import { FacilityGrid, FaqList, Reviews, Section, WhyUs } from "@/components/site/sections"
 import {
-  DayHere,
-  Facilities,
-  FaqList,
-  LocationGrid,
-  PriceTable,
-  Reviews,
-  Section,
-  WhyUs,
-} from "@/components/site/sections"
-import {
+  confirmedAmenities,
   coverImage,
   faqs,
   getBusiness,
   getProperties,
   mapLocations,
   propertyDisplayName,
+  propertySummaries,
   publishedStats,
   testimonials,
   whatsappHref,
@@ -28,76 +23,74 @@ import {
 export default function HomePage() {
   const business = getBusiness()
   const properties = getProperties()
-  const primary = properties[0]
-  const single = properties.length === 1
+  const summaries = propertySummaries()
+  const total = properties.length
+  // Hero photo: the first PG with a cover
+  const heroCover = properties.map((p) => coverImage(p)).find(Boolean)
+  // Homepage gallery: every PG's photos, each tagged with its PG (filter by PG)
+  const allPhotos: GalleryItem[] = properties.flatMap((p) => p.gallery.map((g) => ({ ...g, group: propertyDisplayName(p) })))
 
   return (
     <>
       <Hero
         city={business.city}
-        cover={primary ? coverImage(primary) : undefined}
+        cover={heroCover}
         coverLabel="building front or best room, in daylight"
         whatsappHref={business.contact.whatsapp ? whatsappHref(business.contact.whatsapp, `Hi, I'm looking for a PG room at ${business.name}.`) : null}
       />
 
-      <Section
-        id="locations"
-        eyebrow="Our locations"
-        title={single ? "Your Dwarkesh PG in Vadodara." : `${properties.length} Dwarkesh PG locations across Vadodara.`}
-        intro="Pick a location to see its rooms, prices, photos, food and directions."
-      >
-        <LocationGrid properties={properties} />
+      <Section id="about" eyebrow="About Dwarkesh PG" title="A local PG business in Vadodara.">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p className="font-heading text-[clamp(1.5rem,2.6vw,2.1rem)] leading-snug">
+              {business.intro ?? <Placeholder>How Dwarkesh PG started and what it stands for, in the owner&apos;s words</Placeholder>}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 md:col-span-5">
+            <p className="text-sm text-muted-foreground">From the owner</p>
+            <p className="text-lg">{business.owner.message ?? <Placeholder>A short note from the owner, with name and photo</Placeholder>}</p>
+          </div>
+        </div>
       </Section>
 
       <Section
-        id="map"
-        eyebrow="Find us"
-        title={`${properties.length} Dwarkesh PG ${properties.length === 1 ? "home" : "homes"} across ${business.city}.`}
-        intro="Tap a pin or a name to see that PG, then get directions straight to its door."
+        id="our-pgs"
+        eyebrow="Our PGs"
+        title="Explore our PG locations."
+        intro={`${total} Dwarkesh PG homes across ${business.city}. Open any one to see its photos, rooms, facilities and exact location.`}
         tone="band"
       >
-        <CityMap locations={mapLocations()} />
+        <PropertyExplorer
+          summaries={summaries}
+          showcases={properties.map((p, i) => ({
+            slug: p.slug,
+            node: <PropertyShowcase property={p} number={i + 1} total={total} others={summaries.filter((s) => s.slug !== p.slug)} />,
+          }))}
+        />
       </Section>
 
-      {primary && single && (
-        <Section
-          id="rooms"
-          eyebrow="Rooms & prices"
-          title="Every room type, priced in the open."
-          intro={single ? "Monthly rent and deposit for each sharing type, listed upfront." : `Prices at ${propertyDisplayName(primary)}. Each location lists its own.`}
-          tone="band"
-        >
-          <PriceTable rows={primary.roomTypes} />
-        </Section>
-      )}
-
-      <Section
-        id="why"
-        eyebrow="Why Dwarkesh PG"
-        title="Why people choose Dwarkesh PG."
-        tone="indigo"
-      >
+      <Section id="why" eyebrow="Why Dwarkesh PG" title="Why people choose Dwarkesh PG." tone="indigo">
         <WhyUs stats={publishedStats()} reasons={[null, null, null]} />
       </Section>
 
-      {primary && (
-        <Section id="gallery" eyebrow="Photos" title="See every corner before you visit." intro="Real photos of our rooms and spaces. Tap any photo to view it full screen.">
-          <Gallery images={properties.flatMap((p) => p.gallery)} galleryId="home-gallery" />
-        </Section>
-      )}
+      <Section
+        id="facilities"
+        eyebrow="Facilities & services"
+        title="What living at Dwarkesh PG includes."
+        intro="Each PG lists its own facilities in its details. Here is what our PGs offer overall."
+      >
+        <FacilityGrid items={confirmedAmenities()} emptyText="Facilities and services across Dwarkesh PG, from the owner" />
+      </Section>
 
-      {primary && single && (
-        <Section id="facilities" eyebrow="Facilities" title="What your rent covers, and what it doesn't." tone="band">
-          <Facilities property={primary} />
-        </Section>
-      )}
-
-      {primary && single && (
-        <Section id="day" eyebrow="A day here" title="How a day at Dwarkesh PG runs.">
-          <DayHere schedule={primary.schedule} />
-        </Section>
-      )}
-
+      <Section
+        id="gallery"
+        eyebrow="Gallery"
+        title="See every corner before you visit."
+        intro="Real photos from our PGs. Filter by PG, and tap any photo to view it full screen."
+        tone="band"
+      >
+        <Gallery images={allPhotos} galleryId="home-gallery" filterBy="group" />
+      </Section>
 
       {testimonials.length > 0 && (
         <Section id="reviews" eyebrow="Reviews" title="What residents say.">
@@ -105,25 +98,30 @@ export default function HomePage() {
         </Section>
       )}
 
+      <Section
+        id="find-us"
+        eyebrow="Find us"
+        title={`${total} Dwarkesh PG homes across ${business.city}.`}
+        intro="Tap a pin for directions in Google Maps, or open that PG's details."
+        tone="band"
+      >
+        <CityMap locations={mapLocations()} />
+      </Section>
+
       <Section id="faq" eyebrow="FAQ" title="Questions people ask before moving in.">
         <FaqList items={faqs} />
       </Section>
 
       <Section
-        id="enquire"
-        eyebrow="Book a visit"
+        id="contact"
+        eyebrow="Contact"
         title="Come and see your room first."
         intro="Leave your number and we'll call or WhatsApp to fix a visit time. Enquiring is free."
         tone="indigo"
       >
-        <Reveal>
-          <div data-reveal="" className="max-w-3xl text-foreground [&_form]:bg-card">
-            <EnquiryForm
-              roomTypes={primary?.roomTypes ?? []}
-              locations={properties.map((p) => ({ id: p.slug, label: p.name ?? p.label }))}
-            />
-          </div>
-        </Reveal>
+        <div className="max-w-3xl text-foreground [&_form]:bg-card">
+          <EnquiryForm roomTypes={[]} locations={summaries.map((s) => ({ id: s.slug, label: s.area ? `${s.name} · ${s.area}` : s.name }))} />
+        </div>
       </Section>
     </>
   )

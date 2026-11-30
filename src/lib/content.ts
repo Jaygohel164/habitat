@@ -18,8 +18,53 @@ export function getProperty(slug: string): Property | undefined {
   return properties.find((p) => p.slug === slug)
 }
 
+/** The owner's name for the PG, else its label ("PG 1") until a name is confirmed. */
 export function propertyDisplayName(p: Property) {
-  return p.name ?? `${business.name}, ${p.label}`
+  return p.name ?? p.label
+}
+
+/** A PG can be opened once the owner has given anything real about it. */
+export function hasDetails(p: Property) {
+  return Boolean(p.address.line || p.gallery.length || p.roomTypes.length || p.amenities.length || p.fullIntro || p.shortIntro)
+}
+
+/** Serializable summary for the (client) overview index and "other PGs" previews. */
+export type PropertySummary = {
+  slug: string
+  number: number
+  name: string
+  hasName: boolean
+  area: string | null
+  gender: Property["gender"]
+  rentFrom: number | null
+  shortIntro: string | null
+  highlights: string[]
+  cover: GalleryImage | null
+  photoCount: number
+  openable: boolean
+}
+
+export function propertySummaries(): PropertySummary[] {
+  return properties.map((p, i) => ({
+    slug: p.slug,
+    number: i + 1,
+    name: propertyDisplayName(p),
+    hasName: p.name != null,
+    area: p.address.area,
+    gender: p.gender,
+    rentFrom: lowestRent(p),
+    shortIntro: p.shortIntro,
+    highlights: p.highlights,
+    cover: coverImage(p) ?? null,
+    photoCount: p.gallery.length,
+    openable: hasDetails(p),
+  }))
+}
+
+/** Union of amenities a PG has confirmed as included (for the general Facilities section). */
+export function confirmedAmenities() {
+  const ids = new Set(properties.flatMap((p) => p.amenities.filter((a) => a.included !== null).map((a) => a.amenityId)))
+  return amenityCatalogue.filter((a) => ids.has(a.id))
 }
 
 /** Lowest confirmed monthly rent across room types (null if none confirmed). */
@@ -97,7 +142,7 @@ export type MapLocation = {
 export function mapLocations(): MapLocation[] {
   return properties.map((p) => ({
     slug: p.slug,
-    name: p.name ?? p.label,
+    name: propertyDisplayName(p),
     hasName: p.name != null,
     area: p.address.area,
     gender: p.gender,

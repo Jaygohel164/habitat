@@ -24,9 +24,9 @@ export const viewport: Viewport = {
   themeColor: "#f3eee4",
 }
 
-// Runs before first paint: marks the page as motion-enabled so reveal covers
-// (lattice) never flash for people who prefer reduced motion or have no JS.
-const motionFlag = `if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')`
+// Runs before first paint: marks JS (PG showcases switch from :target to scripted open)
+// and motion (lattice covers never flash for reduced-motion or no-JS visitors).
+const motionFlag = `document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')`
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only z-50 rounded-sm bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[60] rounded-sm bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:ring-2 focus:ring-foreground focus:ring-offset-2 focus:outline-none"
         >
           Skip to content
         </a>

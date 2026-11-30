@@ -86,17 +86,24 @@ export type AmenityInclusion = {
 
 export type Property = {
   id: string
-  /** URL segment: /locations/<slug>. Stable; don't change after launch. */
+  /** Homepage anchor: /#<slug> opens this PG's showcase. Stable; don't change after launch. */
   slug: string
-  /** Display name, e.g. "Dwarkesh PG, Alkapuri" (client to confirm) */
+  /** Display name, e.g. "Dwarkesh PG, Race Course" (owner to confirm) */
   name: string | null
-  /** Internal label until named, e.g. "Location 1" */
+  /** Internal label until named, e.g. "PG 1" */
   label: string
   /** true while every fact below is still a placeholder */
   draft: boolean
   gender: Gender | null
   audience: ("students" | "working-professionals")[] | null
-  intro: string | null
+  /** One or two lines for the overview row */
+  shortIntro: string | null
+  /** A paragraph for the expanded showcase */
+  fullIntro: string | null
+  /** What makes this PG different, in the owner's words */
+  special: string | null
+  /** 2–4 short facts, e.g. "5 min walk to MSU" */
+  highlights: string[]
   address: {
     line: string | null // street + area (no flat number needed on the site)
     area: string | null

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useId, useState } from "react"
 import { CheckCircle2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -23,12 +23,17 @@ export function EnquiryForm({
   roomTypes,
   locations = [],
   defaultLocation,
+  propertyName,
 }: {
   roomTypes: Option[]
+  /** Name of the PG this form is about (inside a PG's showcase); sent with the enquiry */
+  propertyName?: string
   /** Shown as a picker only when there is more than one location */
   locations?: Option[]
   defaultLocation?: string
 }) {
+  const uid = useId()
+  const fid = (k: string) => `${uid}-${k}`
   const [errors, setErrors] = useState<Errors>({})
   const [sharing, setSharing] = useState<string[]>([])
   const [location, setLocation] = useState<string[]>(defaultLocation ? [defaultLocation] : [])
@@ -47,7 +52,7 @@ export function EnquiryForm({
     setErrors(next)
     if (Object.keys(next).length === 0) setSent(true)
     else {
-      const firstId = { name: "enq-name", phone: "enq-phone", moveIn: "enq-movein" }[Object.keys(next)[0] as keyof Errors]
+      const firstId = { name: fid("name"), phone: fid("phone"), moveIn: fid("movein") }[Object.keys(next)[0] as keyof Errors]
       document.getElementById(firstId)?.focus()
     }
   }
@@ -58,8 +63,8 @@ export function EnquiryForm({
         <CheckCircle2Icon className="size-8 text-primary" aria-hidden />
         <p className="font-heading text-3xl">Thanks, we&apos;ve got your request.</p>
         <p className="text-muted-foreground">
-          Preview build: enquiries are not delivered yet. In the live site the owner is notified instantly and
-          you&apos;ll get a confirmation.
+          Preview build: enquiries are not delivered yet. In the live site the owner is notified instantly and you&apos;ll get a
+          confirmation.
         </p>
         <Button variant="outline" onClick={() => setSent(false)}>
           Send another
@@ -73,23 +78,23 @@ export function EnquiryForm({
       <FieldGroup className="gap-6">
         <div className="grid gap-6 sm:grid-cols-2">
           <Field data-invalid={!!errors.name || undefined}>
-            <FieldLabel htmlFor="enq-name">Your name</FieldLabel>
-            <Input id="enq-name" name="name" autoComplete="name" className="h-11" aria-invalid={!!errors.name} />
+            <FieldLabel htmlFor={fid("name")}>Your name</FieldLabel>
+            <Input id={fid("name")} name="name" autoComplete="name" className="h-11" aria-invalid={!!errors.name} />
             <FieldError>{errors.name}</FieldError>
           </Field>
           <Field data-invalid={!!errors.phone || undefined}>
-            <FieldLabel htmlFor="enq-phone">Mobile number</FieldLabel>
+            <FieldLabel htmlFor={fid("phone")}>Mobile number</FieldLabel>
             <Input
-              id="enq-phone"
+              id={fid("phone")}
               name="phone"
               type="tel"
               inputMode="tel"
               autoComplete="tel"
               className="h-11"
               aria-invalid={!!errors.phone}
-              aria-describedby="enq-phone-help"
+              aria-describedby={fid("phone-help")}
             />
-            <FieldDescription id="enq-phone-help">We&apos;ll call or WhatsApp you on this number.</FieldDescription>
+            <FieldDescription id={fid("phone-help")}>We&apos;ll call or WhatsApp you on this number.</FieldDescription>
             <FieldError>{errors.phone}</FieldError>
           </Field>
         </div>
@@ -97,45 +102,54 @@ export function EnquiryForm({
         {locations.length > 1 && (
           <FieldSet>
             <FieldLegend variant="label">Which location? (optional)</FieldLegend>
-            <ToggleGroup value={location} onValueChange={(v) => setLocation(v as string[])} variant="outline" spacing={2} className="flex-wrap">
+            <ToggleGroup
+              value={location}
+              onValueChange={(v) => setLocation(v as string[])}
+              variant="outline"
+              spacing={2}
+              className="flex-wrap"
+            >
               {locations.map((l) => (
                 <ToggleGroupItem key={l.id} value={l.id} className="h-11 px-4">
                   {l.label}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
-            <input type="hidden" name="location" value={location.join(",")} />
+          </FieldSet>
+        )}
+        <input type="hidden" name="location" value={location.join(",")} />
+        {propertyName && <input type="hidden" name="property" value={propertyName} />}
+
+        {roomTypes.length > 0 && (
+          <FieldSet>
+            <FieldLegend variant="label">Room preference (optional)</FieldLegend>
+            <ToggleGroup
+              multiple
+              value={sharing}
+              onValueChange={(v) => setSharing(v as string[])}
+              variant="outline"
+              spacing={2}
+              className="flex-wrap"
+            >
+              {roomTypes.map((s) => (
+                <ToggleGroupItem key={s.id} value={s.id} className="h-11 px-4">
+                  {s.label}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+            <input type="hidden" name="sharing" value={sharing.join(",")} />
           </FieldSet>
         )}
 
-        <FieldSet>
-          <FieldLegend variant="label">Room preference (optional)</FieldLegend>
-          <ToggleGroup
-            multiple
-            value={sharing}
-            onValueChange={(v) => setSharing(v as string[])}
-            variant="outline"
-            spacing={2}
-            className="flex-wrap"
-          >
-            {roomTypes.map((s) => (
-              <ToggleGroupItem key={s.id} value={s.id} className="h-11 px-4">
-                {s.label}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-          <input type="hidden" name="sharing" value={sharing.join(",")} />
-        </FieldSet>
-
         <Field data-invalid={!!errors.moveIn || undefined} className="sm:max-w-xs">
-          <FieldLabel htmlFor="enq-movein">Move-in month</FieldLabel>
-          <Input id="enq-movein" name="moveIn" type="month" className="h-11" aria-invalid={!!errors.moveIn} />
+          <FieldLabel htmlFor={fid("movein")}>Move-in month</FieldLabel>
+          <Input id={fid("movein")} name="moveIn" type="month" className="h-11" aria-invalid={!!errors.moveIn} />
           <FieldError>{errors.moveIn}</FieldError>
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="enq-msg">Anything we should know? (optional)</FieldLabel>
-          <Textarea id="enq-msg" name="message" rows={3} placeholder="e.g. preferred visit time, food preference" />
+          <FieldLabel htmlFor={fid("msg")}>Anything we should know? (optional)</FieldLabel>
+          <Textarea id={fid("msg")} name="message" rows={3} placeholder="e.g. preferred visit time, food preference" />
         </Field>
 
         <Button type="submit" size="lg" className="w-full sm:w-auto">

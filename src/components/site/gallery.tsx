@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import "photoswipe/style.css"
 
 import { Photo } from "@/components/site/placeholder"
@@ -9,6 +9,8 @@ import { MOTION_OK, gsap, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 
 type Tile = { image?: GalleryImage; label: string; ratio: number }
+/** A photo, optionally tagged with the PG it belongs to (homepage gallery filter). */
+export type GalleryItem = GalleryImage & { group?: string }
 
 /** Shapes used for the empty slots, so the mosaic already reads as a mosaic. */
 const SLOT_PLAN: { category: GalleryCategory; label: string; ratio: number }[] = [
@@ -34,12 +36,27 @@ function rowsOf<T>(items: T[], size: number) {
  * and rows end flush with no sideways overflow. Real photos open in PhotoSwipe,
  * zooming out of the tile that was tapped.
  */
-export function Gallery({ images, galleryId }: { images: GalleryImage[]; galleryId: string }) {
+export function Gallery({
+  images,
+  galleryId,
+  filterBy,
+}: {
+  images: GalleryItem[]
+  galleryId: string
+  /** Show filter buttons by photo category (inside a PG) or by PG (homepage). Hidden if only one option. */
+  filterBy?: "category" | "group"
+}) {
   const root = useRef<HTMLDivElement>(null)
   const chip = useRef<HTMLSpanElement>(null)
+  const [filter, setFilter] = useState<string>("all")
 
-  const tiles: Tile[] = images.length
-    ? images.map((img) => ({ image: img, label: img.alt, ratio: img.width / img.height }))
+  const keyOf = (img: GalleryItem) => (filterBy === "group" ? (img.group ?? "") : img.category)
+  const options = filterBy ? [...new Set(images.map(keyOf))].filter(Boolean) : []
+  const labelOf = (k: string) => (filterBy === "category" ? galleryCategoryLabel[k as GalleryCategory] : k)
+  const shown = filter === "all" ? images : images.filter((img) => keyOf(img) === filter)
+
+  const tiles: Tile[] = shown.length
+    ? shown.map((img) => ({ image: img, label: img.alt, ratio: img.width / img.height }))
     : SLOT_PLAN.map((s) => ({ label: s.label, ratio: s.ratio }))
   const real = images.length > 0
 
@@ -103,57 +120,82 @@ export function Gallery({ images, galleryId }: { images: GalleryImage[]; gallery
         }
       })
     },
-    { scope: root, dependencies: [real] }
+    { scope: root, dependencies: [real] },
   )
 
   // 3 per row on wide screens; CSS turns rows into 2-up on phones
   const rows = rowsOf(tiles, 3)
 
   return (
-    <div ref={root} id={galleryId} className="relative flex flex-col gap-2 md:gap-3">
-      {rows.map((row, ri) => (
-        <div key={ri} data-row="" className="flex flex-wrap gap-2 md:flex-nowrap md:gap-3">
-          {row.map((t, i) => {
-            const style = { flexGrow: t.ratio, flexBasis: 0, aspectRatio: String(t.ratio) }
-            const tileClass = "group relative min-w-[calc(50%-0.25rem)] overflow-hidden rounded-sm bg-secondary md:min-w-0"
-            return t.image ? (
-              <a
-                key={i}
-                href={t.image.src}
-                data-pswp-width={t.image.width}
-                data-pswp-height={t.image.height}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(tileClass, "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none")}
-                style={style}
-              >
-                <Photo
-                  image={t.image}
-                  label={t.label}
-                  sizes="(min-width: 768px) 33vw, 50vw"
-                  className="transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
-                />
-                <span className="absolute bottom-2 left-2 rounded-sm bg-background/90 px-2 py-0.5 text-xs text-foreground opacity-0 transition-opacity group-focus-visible:opacity-100">
-                  {galleryCategoryLabel[t.image.category]}
-                </span>
-              </a>
-            ) : (
-              <div key={i} className={tileClass} style={style}>
-                <Photo label={t.label} />
-              </div>
-            )
-          })}
+    <div className="flex flex-col gap-6">
+      {options.length > 1 && (
+        <div role="group" aria-label="Filter photos" className="flex flex-wrap gap-2">
+          {["all", ...options].map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={filter === k}
+              onClick={() => setFilter(k)}
+              className={cn(
+                "min-h-11 rounded-full border px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                filter === k
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border text-foreground hover:border-foreground",
+              )}
+            >
+              {k === "all" ? `All (${images.length})` : `${labelOf(k)} (${images.filter((i) => keyOf(i) === k).length})`}
+            </button>
+          ))}
         </div>
-      ))}
-      {real && (
-        <span
-          ref={chip}
-          aria-hidden
-          className="pointer-events-none absolute top-0 left-0 z-20 scale-50 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground opacity-0"
-        >
-          View
-        </span>
       )}
+      <div ref={root} id={galleryId} className="relative flex flex-col gap-2 md:gap-3">
+        {rows.map((row, ri) => (
+          <div key={ri} data-row="" className="flex flex-wrap gap-2 md:flex-nowrap md:gap-3">
+            {row.map((t, i) => {
+              const style = { flexGrow: t.ratio, flexBasis: 0, aspectRatio: String(t.ratio) }
+              const tileClass = "group relative min-w-[calc(50%-0.25rem)] overflow-hidden rounded-sm bg-secondary md:min-w-0"
+              return t.image ? (
+                <a
+                  key={t.image.src}
+                  href={t.image.src}
+                  data-pswp-width={t.image.width}
+                  data-pswp-height={t.image.height}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cn(
+                    tileClass,
+                    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none",
+                  )}
+                  style={style}
+                >
+                  <Photo
+                    image={t.image}
+                    label={t.label}
+                    sizes="(min-width: 768px) 33vw, 50vw"
+                    className="transition-transform duration-700 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
+                  />
+                  <span className="absolute bottom-2 left-2 rounded-sm bg-background/90 px-2 py-0.5 text-xs text-foreground opacity-0 transition-opacity group-focus-visible:opacity-100">
+                    {galleryCategoryLabel[t.image.category]}
+                  </span>
+                </a>
+              ) : (
+                <div key={i} className={tileClass} style={style}>
+                  <Photo label={t.label} />
+                </div>
+              )
+            })}
+          </div>
+        ))}
+        {real && (
+          <span
+            ref={chip}
+            aria-hidden
+            className="pointer-events-none absolute top-0 left-0 z-20 scale-50 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground opacity-0"
+          >
+            View
+          </span>
+        )}
+      </div>
     </div>
   )
 }

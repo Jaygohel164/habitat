@@ -37,7 +37,7 @@ export function MobileActionBar({ phone, whatsapp, name }: { phone: string | nul
           WhatsApp
         </span>
       )}
-      <Link href="/#enquire" className={cn(item, "bg-primary text-primary-foreground")}>
+      <Link href="/#contact" className={cn(item, "bg-primary text-primary-foreground")}>
         <CalendarCheckIcon className="size-5" aria-hidden />
         Book a visit
       </Link>

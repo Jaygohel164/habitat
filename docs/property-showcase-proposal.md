@@ -1,6 +1,6 @@
 # Proposal: single-page property showcase (5 PGs, expand in place)
 
-Status: **awaiting the owner's approval**. Nothing below is built yet except PG 1's location data.
+Status: **approved and built** (2026-11-30). Flip photo morph deferred; the showcase opens with a height + stagger + cover wipe instead.
 
 ## 1. What changes
 

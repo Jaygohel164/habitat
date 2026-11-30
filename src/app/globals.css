@@ -215,3 +215,6 @@ html.motion [data-lattice] { visibility: visible; animation: lattice-fallback 0s
 .dpg-pin:focus-visible { outline: none; }
 .dpg-pin:focus-visible .dpg-pin__badge { outline: 3px solid var(--ring); outline-offset: 2px; }
 .dpg-pin.is-active { z-index: 2; }
+
+/* PG showcases: without JavaScript a showcase opens through its #pg-N link (:target) */
+html:not(.js) [data-showcase]:target { display: block !important; }

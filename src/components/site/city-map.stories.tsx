@@ -15,7 +15,7 @@ const sample: MapLocation[] = [
   ['Karelibaug', 22.31831, 73.20152],
   ['Fatehgunj', 22.32395, 73.18854],
 ].map(([area, lat, lng], i) => ({
-  slug: `location-${i + 1}`,
+  slug: `pg-${i + 1}`,
   name: `Sample ${i + 1}`,
   hasName: true,
   area: area as string,
@@ -38,8 +38,8 @@ type Story = StoryObj<typeof meta>
 export const LiveData: Story = {
   args: { locations: mapLocations() },
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole('button', { name: /Location \d/ })).toHaveLength(5)
-    const pg1 = canvas.getByRole('link', { name: /^Directions to Location 1 in Google Maps/ })
+    await expect(canvas.getAllByRole('button', { name: /PG \d/ })).toHaveLength(5)
+    const pg1 = canvas.getByRole('link', { name: /^Directions to PG 1 in Google Maps/ })
     await expect(pg1).toHaveAttribute('href', expect.stringContaining('destination=22.311559,73.164164'))
     await expect(canvas.getAllByText('pin to come')).toHaveLength(4)
   },
@@ -55,6 +55,6 @@ export const SamplePins: Story = {
     await expect(rows[2]).toHaveAttribute('target', '_blank')
     // Choosing a location previews it in the card
     await userEvent.click(canvas.getByRole('button', { name: /Sample 3/ }))
-    await expect(canvas.getByRole('link', { name: /view this pg/i })).toHaveAttribute('href', '/locations/location-3')
+    await expect(canvas.getByRole('link', { name: /see this pg/i })).toHaveAttribute('href', '#pg-3')
   },
 }
