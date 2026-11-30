@@ -30,3 +30,5 @@ next-env.d.ts
 # Taste Skill is ~40 MB (bundled stock photos). It is pinned in skills-lock.json;
 # restore with:  npx skills experimental_install -a claude-code
 .claude/skills/design-taste-frontend/
+
+*storybook.log

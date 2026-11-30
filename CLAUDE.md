@@ -4,7 +4,20 @@ Website + light business platform for a client who runs PG (paying guest)
 accommodation. Planning docs: `docs/kickoff-report.md`.
 
 ## Status
-Phase 0 (discovery and planning). **No implementation until the owner approves the plan.**
+Plan approved 2026-11-30. **Phase 1 (foundation) done**; next is Phase 2 (design system review)
+and the client content checklist in `docs/kickoff-report.md`.
+
+## Stack and commands
+Next.js 16 (App Router, Cache Components, Turbopack) · TypeScript · Tailwind v4 ·
+shadcn/ui on **Base UI** (style `sera`; use `render`, not `asChild`) · Storybook 10
+(`nextjs-vite`) with addon-mcp / a11y / vitest. Read `AGENTS.md`: Next 16 docs live
+in `node_modules/next/dist/docs/`.
+
+- `npm run dev`: app on :3000 · `npm run storybook`: Storybook + MCP on :6006
+- `npm run lint` · `npm run typecheck` · `npm run build` · `npm run test:stories`
+  (every story is a browser test; a11y violations fail it)
+- Content lives in `src/content/site.ts` (client facts are `null` until supplied;
+  replaced by Payload CMS in Phase 3). Design tokens: `design-system/habitat/MASTER.md`.
 
 ## Ground rules
 - Never invent client facts: names, prices, addresses, amenities, rules, photos,
@@ -27,8 +40,9 @@ Phase 0 (discovery and planning). **No implementation until the owner approves t
    Skip its `playwright install` step: Chromium is pre-installed.
 5. `magicpath`: optional; needs a MagicPath account and network access to magicpath.ai.
 
-MCP servers: `.mcp.json` registers `shadcn` (registry search/view/add). Storybook's
-`@storybook/addon-mcp` gets added in Phase 1 (endpoint `http://localhost:6006/mcp`).
+MCP servers (`.mcp.json`): `shadcn` (registry search/view/add) and `storybook`
+(`http://localhost:6006/mcp`; only up while `npm run storybook` runs). With Storybook
+running, call its `docs-list` before building UI, and `test-run` after changes.
 
 ## Restoring skills
 The Taste Skill (~40 MB) is git-ignored and pinned in `skills-lock.json`. Restore with:

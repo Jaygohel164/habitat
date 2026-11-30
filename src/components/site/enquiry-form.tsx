@@ -1,0 +1,122 @@
+"use client"
+
+import { useState } from "react"
+import { CheckCircle2Icon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSet, FieldLegend } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { sharingTypes } from "@/content/site"
+
+type Errors = Partial<Record<"name" | "phone" | "moveIn", string>>
+
+/**
+ * Enquiry / visit request form.
+ * Phase 1: validates on the client and shows a confirmation; nothing is sent.
+ * Phase 5 replaces `submit` with a server action (zod validation, email via
+ * Resend, stored in the CMS enquiries inbox, BotID spam check).
+ */
+export function EnquiryForm() {
+  const [errors, setErrors] = useState<Errors>({})
+  const [sharing, setSharing] = useState<string[]>([])
+  const [sent, setSent] = useState(false)
+
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    const next: Errors = {}
+    const name = String(data.get("name") ?? "").trim()
+    const phone = String(data.get("phone") ?? "").replace(/[\s-]/g, "")
+    const moveIn = String(data.get("moveIn") ?? "")
+    if (name.length < 2) next.name = "Please enter your name."
+    if (!/^(\+?91)?[6-9]\d{9}$/.test(phone)) next.phone = "Enter a 10-digit Indian mobile number."
+    if (!moveIn) next.moveIn = "Choose roughly when you'd like to move in."
+    setErrors(next)
+    if (Object.keys(next).length === 0) setSent(true)
+    else {
+      const firstId = { name: "enq-name", phone: "enq-phone", moveIn: "enq-movein" }[Object.keys(next)[0] as keyof Errors]
+      document.getElementById(firstId)?.focus()
+    }
+  }
+
+  if (sent) {
+    return (
+      <div role="status" className="flex flex-col items-start gap-4 rounded-sm border border-border bg-card p-8">
+        <CheckCircle2Icon className="size-8 text-primary" aria-hidden />
+        <p className="font-heading text-3xl">Thanks, we&apos;ve got your request.</p>
+        <p className="text-muted-foreground">
+          Preview build: enquiries are not delivered yet. In the live site the owner is notified instantly and
+          you&apos;ll get a confirmation.
+        </p>
+        <Button variant="outline" onClick={() => setSent(false)}>
+          Send another
+        </Button>
+      </div>
+    )
+  }
+
+  return (
+    <form noValidate onSubmit={submit} className="rounded-sm border border-border bg-card p-6 md:p-8">
+      <FieldGroup className="gap-6">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <Field data-invalid={!!errors.name || undefined}>
+            <FieldLabel htmlFor="enq-name">Your name</FieldLabel>
+            <Input id="enq-name" name="name" autoComplete="name" className="h-11" aria-invalid={!!errors.name} />
+            <FieldError>{errors.name}</FieldError>
+          </Field>
+          <Field data-invalid={!!errors.phone || undefined}>
+            <FieldLabel htmlFor="enq-phone">Mobile number</FieldLabel>
+            <Input
+              id="enq-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              className="h-11"
+              aria-invalid={!!errors.phone}
+              aria-describedby="enq-phone-help"
+            />
+            <FieldDescription id="enq-phone-help">We&apos;ll call or WhatsApp you on this number.</FieldDescription>
+            <FieldError>{errors.phone}</FieldError>
+          </Field>
+        </div>
+
+        <FieldSet>
+          <FieldLegend variant="label">Room preference (optional)</FieldLegend>
+          <ToggleGroup
+            multiple
+            value={sharing}
+            onValueChange={(v) => setSharing(v as string[])}
+            variant="outline"
+            spacing={2}
+            className="flex-wrap"
+          >
+            {sharingTypes.map((s) => (
+              <ToggleGroupItem key={s.id} value={s.id} className="h-11 px-4">
+                {s.label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          <input type="hidden" name="sharing" value={sharing.join(",")} />
+        </FieldSet>
+
+        <Field data-invalid={!!errors.moveIn || undefined} className="sm:max-w-xs">
+          <FieldLabel htmlFor="enq-movein">Move-in month</FieldLabel>
+          <Input id="enq-movein" name="moveIn" type="month" className="h-11" aria-invalid={!!errors.moveIn} />
+          <FieldError>{errors.moveIn}</FieldError>
+        </Field>
+
+        <Field>
+          <FieldLabel htmlFor="enq-msg">Anything we should know? (optional)</FieldLabel>
+          <Textarea id="enq-msg" name="message" rows={3} placeholder="e.g. preferred visit time, food preference" />
+        </Field>
+
+        <Button type="submit" size="lg" className="w-full sm:w-auto">
+          Request a visit
+        </Button>
+      </FieldGroup>
+    </form>
+  )
+}
