@@ -259,7 +259,7 @@ export function PropertyExplorer({
                         <ArrowDownIcon data-icon="inline-end" aria-hidden className="transition-transform group-hover/btn:translate-y-0.5" />
                       </a>
                     ) : (
-                      <span className="text-sm text-muted-foreground">Photos, rooms and prices for this PG are on their way.</span>
+                      <span className="text-sm">Photos, rooms and prices for this PG are on their way.</span>
                     )}
                   </div>
                 </div>

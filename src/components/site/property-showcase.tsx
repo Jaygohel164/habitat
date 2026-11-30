@@ -137,9 +137,9 @@ export function PropertyShowcase({
             <a
               href="#our-pgs"
               data-close-pg=""
-              className="ml-auto flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-border px-4 py-2.5 text-sm font-medium whitespace-nowrap hover:border-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "ml-auto shrink-0 whitespace-nowrap")}
             >
-              <XIcon className="size-4" aria-hidden />
+              <XIcon data-icon="inline-start" aria-hidden />
               Close details
             </a>
           </div>
@@ -311,7 +311,7 @@ export function PropertyShowcase({
                       <span className="text-sm text-muted-foreground">{o.area ?? "Vadodara"} · Open details</span>
                     </a>
                   ) : (
-                    <div className="flex flex-col gap-3 opacity-80">
+                    <div className="flex flex-col gap-3">
                       <span className="relative block aspect-[4/3] overflow-hidden rounded-sm bg-secondary">
                         <Photo label={o.name} />
                       </span>

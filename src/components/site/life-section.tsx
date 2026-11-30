@@ -17,7 +17,7 @@ export function lifePhotos(all: GalleryImage[]): (GalleryImage | undefined)[] {
 }
 
 const ideas = [
-  "Living rooms, kitchens and bedrooms you would be happy to live in, not dormitory halls.",
+  "Proper living rooms, kitchens and bedrooms, set up for everyday life.",
   "A comfortable place to come back to in a new city, far from your hometown.",
   "Made for students and working bachelors who want to live in comfort.",
 ]

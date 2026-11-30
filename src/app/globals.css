@@ -67,7 +67,7 @@
   --secondary: #e9e1d3;           /* deeper lime-wash band */
   --secondary-foreground: #201c18;
   --muted: #e9e1d3;
-  --muted-foreground: #6b5f52;    /* 5.4:1 on ground, 4.8:1 on band */
+  --muted-foreground: #554a3f;    /* 7.45:1 on ground, 6.6:1 on band (Taste Skill: body text 7:1) */
   --accent: #d8b98a;              /* sandstone */
   --accent-foreground: #201c18;
   --indigo: #22325f;              /* dark bands */
@@ -106,7 +106,7 @@
   --secondary: #2a3b6e;
   --secondary-foreground: #f3eee4;
   --muted: #2a3b6e;
-  --muted-foreground: #c9bfae;    /* 6.8:1 */
+  --muted-foreground: #d0c7b7;    /* 7.4:1 */
   --accent: #2a3b6e;
   --accent-foreground: #f3eee4;
   --destructive: #f0a08f;
@@ -216,7 +216,6 @@ html.motion [data-lattice] { visibility: visible; animation: lattice-fallback 0s
 }
 .dpg-pin:hover .dpg-pin__name, .dpg-pin:focus-visible .dpg-pin__name, .dpg-pin.is-active .dpg-pin__name { opacity: 1; transform: none; }
 .dpg-pin:hover .dpg-pin__badge, .dpg-pin.is-active .dpg-pin__badge { background: var(--primary-active); transform: scale(1.12); }
-.dpg-pin:focus-visible { outline: none; }
 .dpg-pin:focus-visible .dpg-pin__badge { outline: 3px solid var(--ring); outline-offset: 2px; }
 .dpg-pin.is-active { z-index: 2; }
 
@@ -231,4 +230,10 @@ html:not(.js) [data-showcase]:target { display: block !important; }
   letter-spacing: -0.015em;
   line-height: 1.02;
   font-synthesis: none;
+}
+
+/* Map controls: thumb-sized on phones (MapLibre's default buttons are 29px) */
+@media (max-width: 767px) {
+  .maplibregl-map .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+  .maplibregl-map .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button { width: 44px; height: 44px; background-position: center; }
 }

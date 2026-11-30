@@ -27,10 +27,13 @@ export function SiteFooter({ business, count }: { business: Business; count: num
               `Comfortable PG rooms for students and working bachelors, at ${countWord(count)} locations across ${business.city}.`}
           </p>
           <nav aria-label="Footer">
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col md:gap-2">
               {navItems.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="text-muted-foreground transition-colors hover:text-foreground">
+                  <Link
+                    href={n.href}
+                    className="inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-foreground md:min-h-0"
+                  >
                     {n.label}
                   </Link>
                 </li>

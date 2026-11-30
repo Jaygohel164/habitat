@@ -59,7 +59,8 @@ export function Hero({
       mm.add(MOTION_OK, () => {
         // Wordmark: letters rise out of their own masks; the tagline then draws in from the left
         const split = SplitText.create("[data-hero-word]", { type: "chars", mask: "chars", aria: "none" })
-        const tl = gsap.timeline({ delay: 0.15 })
+        // Masks come off once the letters land, so tall glyphs are never clipped at rest
+        const tl = gsap.timeline({ delay: 0.15, onComplete: () => split.revert() })
         tl.from(split.chars, { yPercent: 115, duration: 1.1, stagger: 0.045, ease: "expo.out" })
           .from("[data-hero-rule]", { scaleX: 0, transformOrigin: "left center", duration: 0.8, ease: "expo.inOut" }, 0.55)
           .fromTo(

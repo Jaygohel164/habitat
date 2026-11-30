@@ -4,6 +4,7 @@ import { useRef } from "react"
 import { ArrowRightIcon, PhoneIcon } from "lucide-react"
 
 import { BrandMeaning, BrandValues } from "@/components/site/brand-meaning"
+import { buttonVariants } from "@/components/ui/button"
 import { MOTION_OK, SplitText, gsap, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 
@@ -34,7 +35,10 @@ export function FooterWordmark({
     () => {
       gsap.matchMedia().add(MOTION_OK, () => {
         const split = SplitText.create("[data-fw-word]", { type: "chars", mask: "chars", aria: "none" })
-        const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 88%", once: true } })
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: root.current, start: "top 88%", once: true },
+          onComplete: () => split.revert(), // masks off at rest: tall glyphs never clipped
+        })
         tl.from(split.chars, { yPercent: 115, duration: 1.1, stagger: 0.04, ease: "expo.out" })
           .from("[data-fw-rule]", { scaleX: 0, transformOrigin: "left center", duration: 0.8, ease: "expo.inOut" }, 0.45)
           .fromTo(
@@ -95,14 +99,11 @@ export function FooterWordmark({
         <a
           data-fw-cta
           href={phone ? `tel:${phone}` : "/#contact"}
-          className={cn(
-            "group inline-flex w-fit items-center gap-3 rounded-full border border-sandstone/60 px-6 py-3 font-medium transition-colors",
-            "hover:bg-sandstone hover:text-indigo focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-          )}
+          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group w-fit")}
         >
-          <PhoneIcon className="size-4" aria-hidden />
+          <PhoneIcon data-icon="inline-start" aria-hidden />
           Call to book a visit
-          <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-0.5" aria-hidden />
         </a>
       </div>
     </div>

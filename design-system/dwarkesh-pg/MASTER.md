@@ -11,10 +11,10 @@ through a screen is what a good home feels like. Architectural, calm, premium, l
 | Role | Token | Hex | Contrast |
 |---|---|---|---|
 | Lime-wash ground | `--background` | `#F3EEE4` | ink 14.6:1 |
-| Band | `--secondary` / `--muted` | `#E9E1D3` | muted ink 4.8:1 |
+| Band | `--secondary` / `--muted` | `#E9E1D3` | muted ink 6.6:1 |
 | Card | `--card` | `#FBF8F2` | ink 16.0:1 |
 | Ink | `--foreground` | `#201C18` | |
-| Muted ink | `--muted-foreground` | `#6B5F52` | 5.4:1 on ground |
+| Muted ink | `--muted-foreground` | `#554A3F` (indigo band `#D0C7B7`) | 7.45:1 on ground; body text at 7:1 (Taste Skill) |
 | Terracotta (action) | `--primary` | `#A8482B` | white 5.8:1 |
 | Terracotta pressed | `--primary-active` | `#8E3B22` | white 7.5:1 |
 | Sandstone | `--sandstone` / `--accent` | `#D8B98A` | ink 9.1:1 |
