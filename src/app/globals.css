@@ -235,5 +235,4 @@ html:not(.js) [data-showcase]:target { display: block !important; }
 /* Map controls: thumb-sized on phones (MapLibre's default buttons are 29px) */
 @media (max-width: 767px) {
   .maplibregl-map .maplibregl-ctrl-group button { width: 44px; height: 44px; }
-  .maplibregl-map .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button { width: 44px; height: 44px; background-position: center; }
 }

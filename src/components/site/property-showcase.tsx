@@ -99,7 +99,7 @@ export function PropertyShowcase({
               {rent != null ? <span className="font-medium tabular-nums">{formatINR(rent)}/month</span> : <Placeholder>₹ rent</Placeholder>}
               {p.gallery.length > 0 && <span className="text-muted-foreground">· {p.gallery.length} photos</span>}
             </div>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
               <a href={contact.phone ? `tel:${contact.phone}` : `#${id}-visit`} className={buttonVariants({ size: "lg" })}>
                 <PhoneIcon data-icon="inline-start" aria-hidden />
                 Call to visit {name}

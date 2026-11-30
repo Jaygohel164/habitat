@@ -65,6 +65,15 @@ export function SplitHeading({
             if (mode === "rise") {
               return gsap.from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.09, ease: "expo.out", delay: 0.15 })
             }
+            // Phones: tied to the finger, the fill often stops half-grey (short screen, call bar
+            // at the bottom), so there it plays once, word by word, as the heading arrives.
+            if (window.matchMedia("(max-width: 767px)").matches) {
+              return gsap.fromTo(
+                self.words,
+                { opacity: 0.18 },
+                { opacity: 1, duration: 0.5, stagger: 0.09, ease: "power1.out", scrollTrigger: { trigger: ref.current, start: "top 85%", once: true } }
+              )
+            }
             return gsap.fromTo(
               self.words,
               { opacity: 0.18 },

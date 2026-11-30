@@ -53,7 +53,7 @@ export function CityMap({ locations }: { locations: MapLocation[] }) {
                     <span className="text-sm tabular-nums">{l.number}</span>
                     <span className="type-display text-lg">{l.name}</span>
                   </span>
-                  <span className="text-sm">{l.area}</span>
+                  {l.area && l.area !== l.name && <span className="text-sm">{l.area}</span>}
                 </button>
                 {l.directions ? (
                   <a

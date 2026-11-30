@@ -62,7 +62,7 @@ export function Section({
       id={id}
       aria-labelledby={id ? `${id}-title` : undefined}
       className={cn(
-        "relative scroll-mt-20 py-24 md:py-36",
+        "relative scroll-mt-20 py-16 md:py-36",
         tone === "band" && "bg-secondary",
         tone === "indigo" && "dark bg-background text-foreground",
         className
@@ -70,7 +70,7 @@ export function Section({
     >
       {tone === "indigo" && <div aria-hidden className="jaali-texture-light pointer-events-none absolute inset-0 opacity-60" />}
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <header className="mb-14 grid gap-6 md:mb-20 md:grid-cols-12">
+        <header className="mb-10 grid gap-5 md:mb-20 md:gap-6 md:grid-cols-12">
           <div className="flex flex-col gap-5 md:col-span-8">
             {eyebrow && (
               <p className="flex items-center gap-3 text-sm font-medium tracking-wide text-primary-active">

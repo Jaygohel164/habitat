@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { JaaliDivider } from "@/components/brand/jaali"
+import { formatPhone } from "@/components/site/call-block"
 import { FooterWordmark } from "@/components/site/footer-wordmark"
 import { navItems } from "@/components/site/nav"
 import { Placeholder } from "@/components/site/placeholder"
@@ -63,7 +64,7 @@ export function SiteFooter({ business, count }: { business: Business; count: num
           </nav>
           <address className="flex flex-col gap-2 not-italic text-muted-foreground">
             <span>{business.city}, {business.state}</span>
-            <span>{contact.phone ? <a href={`tel:${contact.phone}`}>{contact.phone}</a> : <Placeholder>Phone</Placeholder>}</span>
+            <span>{contact.phone ? <a href={`tel:${contact.phone}`}>{formatPhone(contact.phone)}</a> : <Placeholder>Phone</Placeholder>}</span>
             <span>{contact.hours ?? <Placeholder>Visiting hours</Placeholder>}</span>
           </address>
         </div>

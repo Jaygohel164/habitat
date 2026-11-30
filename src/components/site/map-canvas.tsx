@@ -95,12 +95,15 @@ export function MapCanvas({
       // Worker served as a static file (copied by scripts/copy-maplibre-worker.mjs)
       setWorkerUrl("/vendor/maplibre-gl-worker.mjs")
       const motion = window.matchMedia(MOTION_OK).matches
+      // Phones: a flatter fly-in that settles top-down: easier to read on a small screen, and a
+      // tilted view would need far-off tiles that load slowly on mobile data
+      const phone = window.matchMedia("(max-width: 767px)").matches
       const instance = new MapGL({
         container: el,
         style: STYLE_URL,
         center: VADODARA,
         zoom: motion ? 10.6 : 12,
-        pitch: motion ? 55 : 0,
+        pitch: motion ? (phone ? 30 : 55) : 0,
         bearing: motion ? -18 : 0,
         cooperativeGestures: true,
         attributionControl: { compact: true },
@@ -110,6 +113,10 @@ export function MapCanvas({
       instance.on("style.load", () => applyPalette(instance))
       instance.on("load", () => {
         setReady(true)
+        // MapLibre opens the compact credit on narrow screens, covering the map; start it closed
+        const attrib = el.querySelector(".maplibregl-ctrl-attrib")
+        attrib?.classList.remove("maplibregl-compact-show")
+        attrib?.removeAttribute("open")
         const bounds = new LngLatBounds()
         const pinned = locations.filter((l) => l.geo)
         for (const l of pinned) {
@@ -139,7 +146,7 @@ export function MapCanvas({
           zoom: fit?.zoom ?? (pinned.length === 1 ? zoomSingle : 12.2),
           bearing: 0,
         }
-        if (motion) instance.flyTo({ ...camera, pitch: 35, duration: 3200, curve: 1.3 })
+        if (motion) instance.flyTo({ ...camera, pitch: phone ? 0 : 35, duration: phone ? 2400 : 3200, curve: 1.3 })
         else instance.jumpTo({ ...camera, pitch: 0 })
       })
     }

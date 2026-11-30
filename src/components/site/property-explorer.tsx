@@ -161,7 +161,7 @@ export function PropertyExplorer({
   const current = byslug(preview)
 
   return (
-    <div className="flex flex-col gap-16">
+    <div className="flex flex-col">
       <div className="grid gap-10 md:grid-cols-12 md:gap-14">
         {/* Large photo that follows the hovered / focused PG (desktop) */}
         <div className="hidden md:col-span-5 md:block">
@@ -213,10 +213,12 @@ export function PropertyExplorer({
                     isOpen || s.slug === preview ? "scale-y-100" : "scale-y-0"
                   )}
                 />
-                {/* phone: each row carries its own photo */}
-                <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-secondary md:hidden">
-                  <Photo image={s.cover ?? undefined} label={`${s.name}: photo coming soon`} sizes="100vw" />
-                </div>
+                {/* phone: a row carries its own photo once it has one (no screen-high placeholders) */}
+                {s.cover && (
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-secondary md:hidden">
+                    <Photo image={s.cover} label={s.name} sizes="100vw" />
+                  </div>
+                )}
                 <div className="flex flex-col gap-4">
                   <div>
                     {s.name !== s.label && <p className="mb-2 text-sm font-medium tracking-wide text-primary-active">{s.label}</p>}
@@ -272,7 +274,7 @@ export function PropertyExplorer({
       {/* The showcases: all in the HTML, one visible at a time */}
       <div>
         {showcases.map(({ slug, node }) => (
-          <div key={slug} id={slug} data-showcase="" hidden={open !== slug} className="scroll-mt-4 overflow-hidden">
+          <div key={slug} id={slug} data-showcase="" hidden={open !== slug} className="mt-16 scroll-mt-4 overflow-hidden">
             {node}
           </div>
         ))}

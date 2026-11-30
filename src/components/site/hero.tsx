@@ -79,6 +79,20 @@ export function Hero({
         return () => split.revert()
       })
 
+      // Phones: the hero photo settles from a slight zoom as it scrolls past
+      mm.add("(prefers-reduced-motion: no-preference) and (max-width: 767px)", () => {
+        gsap.fromTo(
+          "[data-hero-mobile-zoom]",
+          { scale: 1.18, yPercent: -4 },
+          {
+            scale: 1,
+            yPercent: 4,
+            ease: "none",
+            scrollTrigger: { trigger: "[data-hero-mobile-photo]", start: "top bottom", end: "bottom top", scrub: true },
+          },
+        )
+      })
+
       mm.add(DESKTOP_MOTION, () => {
         const tl = gsap.timeline({
           defaults: { ease: "none" },
@@ -170,12 +184,24 @@ export function Hero({
               <BrandValues values={values} className="text-muted-foreground" />
             </div>
           </div>
+          {/* Phones: the arch sits right under the name, so a real room is on the first screen;
+              it settles from a slight zoom as you scroll (the phone version of the desktop opening) */}
+          <div data-hero-mobile-photo className="arch relative -mx-1 aspect-[5/4] overflow-hidden md:hidden">
+            <div data-hero-mobile-zoom className="absolute inset-0">
+              <Photo image={cover} label={coverLabel} priority sizes="100vw" />
+            </div>
+            <LatticeReveal cols={6} rows={5} />
+          </div>
           <p data-hero-fade className="max-w-md text-lg text-muted-foreground">
             For students and working bachelors new to the city: {countWord(count)} Dwarkesh PG locations where you can live in
             comfort. See each PG&apos;s photos, rooms and location, then call to book a visit.
           </p>
           <div data-hero-fade className="flex flex-col gap-3 sm:flex-row">
-            <a href={phone ? `tel:${phone}` : "/#contact"} className={buttonVariants({ size: "lg" })}>
+            {/* On phones the fixed call bar is always there, so the hero doesn't repeat it */}
+            <a
+              href={phone ? `tel:${phone}` : "/#contact"}
+              className={cn(buttonVariants({ size: "lg" }), "hidden md:inline-flex")}
+            >
               <PhoneIcon data-icon="inline-start" aria-hidden />
               Call to book a visit
             </a>
@@ -184,12 +210,6 @@ export function Hero({
               <ArrowDownIcon className="transition-transform group-hover/a:translate-y-0.5" aria-hidden />
             </Link>
           </div>
-        </div>
-
-        {/* Phones and tablets: arch below the copy */}
-        <div className="arch relative mt-10 aspect-[4/5] w-full overflow-hidden md:hidden">
-          <Photo image={cover} label={coverLabel} priority sizes="100vw" />
-          <LatticeReveal cols={6} rows={8} />
         </div>
       </div>
     </section>
