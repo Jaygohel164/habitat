@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-active: var(--primary-active);
+  --color-indigo: var(--indigo);
+  --color-sandstone: var(--sandstone);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Dwarkesh PG, Direction A "Jaali & lime-wash" (docs/design-direction.md).
+     All text pairs ≥ 4.5:1 (WCAG AA). Source of truth: design-system/dwarkesh-pg/MASTER.md */
+  --background: #f3eee4;          /* lime-wash ground; ink 14.6:1 */
+  --foreground: #201c18;          /* ink */
+  --card: #fbf8f2;
+  --card-foreground: #201c18;
+  --popover: #fbf8f2;
+  --popover-foreground: #201c18;
+  --primary: #a8482b;             /* terracotta action; white 5.8:1 */
+  --primary-foreground: #ffffff;
+  --primary-active: #8e3b22;      /* pressed; white 7.5:1 */
+  --secondary: #e9e1d3;           /* deeper lime-wash band */
+  --secondary-foreground: #201c18;
+  --muted: #e9e1d3;
+  --muted-foreground: #6b5f52;    /* 5.4:1 on ground, 4.8:1 on band */
+  --accent: #d8b98a;              /* sandstone */
+  --accent-foreground: #201c18;
+  --indigo: #22325f;              /* dark bands */
+  --sandstone: #d8b98a;
+  --destructive: #a12a1c;
+  --border: #dccfbc;
+  --input: #cbbca6;
+  --ring: #a8482b;
+  --chart-1: #a8482b;
+  --chart-2: #22325f;
+  --chart-3: #d8b98a;
+  --chart-4: #6b5f52;
+  --chart-5: #201c18;
+  --radius: 0.25rem;
+  --sidebar: #fbf8f2;
+  --sidebar-foreground: #201c18;
+  --sidebar-primary: #a8482b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9e1d3;
+  --sidebar-accent-foreground: #201c18;
+  --sidebar-border: #dccfbc;
+  --sidebar-ring: #a8482b;
+}
+
+/* Indigo band (footer, dark sections): apply with className="dark" */
+.dark {
+  --background: #22325f;
+  --foreground: #f3eee4;          /* 10.8:1 */
+  --card: #2a3b6e;
+  --card-foreground: #f3eee4;
+  --popover: #2a3b6e;
+  --popover-foreground: #f3eee4;
+  --primary: #e8c9a0;             /* sandstone on indigo; indigo text 7.9:1 */
+  --primary-foreground: #22325f;
+  --primary-active: #f3dcbd;
+  --secondary: #2a3b6e;
+  --secondary-foreground: #f3eee4;
+  --muted: #2a3b6e;
+  --muted-foreground: #c9bfae;    /* 6.8:1 */
+  --accent: #2a3b6e;
+  --accent-foreground: #f3eee4;
+  --destructive: #f0a08f;
+  --border: rgb(243 238 228 / 16%);
+  --input: rgb(243 238 228 / 24%);
+  --ring: #e8c9a0;
+  --chart-1: #e8c9a0;
+  --chart-2: #f3eee4;
+  --chart-3: #c9bfae;
+  --chart-4: #8c97b8;
+  --chart-5: #2a3b6e;
+  --sidebar: #2a3b6e;
+  --sidebar-foreground: #f3eee4;
+  --sidebar-primary: #e8c9a0;
+  --sidebar-primary-foreground: #22325f;
+  --sidebar-accent: #2a3b6e;
+  --sidebar-accent-foreground: #f3eee4;
+  --sidebar-border: rgb(243 238 228 / 16%);
+  --sidebar-ring: #e8c9a0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1, h2, h3 {
+    @apply font-heading;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--sandstone);
+    color: var(--foreground);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+/* ---------- Dwarkesh PG motion + motif utilities ---------- */
+@layer components {
+  /* Jaali lattice texture (our own geometry; see src/components/brand/jaali.tsx) */
+  .jaali-texture {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23a8482b' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M18 0 36 18 18 36 0 18Z'/%3E%3Cpath d='M18 8 28 18 18 28 8 18Z'/%3E%3Ccircle cx='18' cy='18' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 36px 36px;
+  }
+  .dark .jaali-texture,
+  .jaali-texture-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23e8c9a0' stroke-opacity='.18' stroke-width='1'%3E%3Cpath d='M18 0 36 18 18 36 0 18Z'/%3E%3Cpath d='M18 8 28 18 18 28 8 18Z'/%3E%3Ccircle cx='18' cy='18' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 36px 36px;
+  }
+  /* Jharokha arch crop */
+  .arch {
+    border-radius: 999px 999px 0 0 / 520px 520px 0 0;
+  }
+}
+
+/* Lenis smooth scroll (https://github.com/darkroomengineering/lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* Lattice cover: visible only when motion is allowed (html.motion set before paint);
+   lifts itself after 3 s if scripts never run. */
+[data-lattice] { visibility: hidden; }
+html.motion [data-lattice] { visibility: visible; animation: lattice-fallback 0s 3s forwards; }
+@keyframes lattice-fallback { to { visibility: hidden; } }
+
+/* City map pins (MapLibre markers): numbered terracotta pins; name shows on hover/focus/active */
+.dpg-pin { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; cursor: pointer; }
+.dpg-pin__badge {
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px;
+  background: var(--primary); color: #fff; font: 600 14px/1 var(--font-sans), system-ui, sans-serif;
+  box-shadow: 0 4px 12px rgb(32 28 24 / 25%); border: 2px solid #fff; transition: transform .25s ease, background .25s ease;
+  margin-bottom: 8px;
+}
+.dpg-pin__badge::after {
+  content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top: 8px solid #fff; border-bottom: 0;
+}
+.dpg-pin__name {
+  order: -1; white-space: nowrap; padding: 3px 8px; border-radius: 4px; background: var(--card); color: var(--foreground);
+  font: 500 12px/1.3 var(--font-sans), system-ui, sans-serif; box-shadow: 0 2px 8px rgb(32 28 24 / 18%);
+  opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease; pointer-events: none;
+}
+.dpg-pin:hover .dpg-pin__name, .dpg-pin:focus-visible .dpg-pin__name, .dpg-pin.is-active .dpg-pin__name { opacity: 1; transform: none; }
+.dpg-pin:hover .dpg-pin__badge, .dpg-pin.is-active .dpg-pin__badge { background: var(--primary-active); transform: scale(1.12); }
+.dpg-pin:focus-visible { outline: none; }
+.dpg-pin:focus-visible .dpg-pin__badge { outline: 3px solid var(--ring); outline-offset: 2px; }
+.dpg-pin.is-active { z-index: 2; }

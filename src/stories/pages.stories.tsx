@@ -1,0 +1,54 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { expect } from 'storybook/test'
+
+import HomePage from '@/app/page'
+import DesignSystemPage from '@/app/design-system/page'
+import { MobileActionBar } from '@/components/site/contact-actions'
+import { SiteFooter } from '@/components/site/site-footer'
+import { SiteHeader } from '@/components/site/site-header'
+import { business } from '@/content/business'
+
+/** Full pages with the real layout chrome, for design review. */
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader name={business.name} />
+      <main id="main" className="flex-1">
+        {children}
+      </main>
+      <SiteFooter business={business} />
+      <MobileActionBar phone={business.contact.phone} whatsapp={business.contact.whatsapp} name={business.name} />
+    </div>
+  )
+}
+
+const meta = {
+  title: 'Pages',
+  parameters: { layout: 'fullscreen' },
+} satisfies Meta
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Home: Story = {
+  render: () => (
+    <Shell>
+      <HomePage />
+    </Shell>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(/PG living in Vadodara/)
+  },
+}
+
+export const HomeMobile: Story = {
+  ...Home,
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+}
+
+export const DesignSystem: Story = {
+  render: () => (
+    <Shell>
+      <DesignSystemPage />
+    </Shell>
+  ),
+}

@@ -1,6 +1,6 @@
-# Habitat: kickoff report (Phase 0)
+# Dwarkesh PG (repo: habitat): kickoff report (Phase 0)
 
-Date: 2026-11-30 · Status: **awaiting approval**, no implementation started.
+Date: 2026-11-30 · Status: **approved**; Phase 1 complete (see `docs/phase-1.md`).
 
 ---
 
@@ -77,7 +77,9 @@ npm, GitHub and Google Fonts work.
 
 ---
 
-## 3. Reference website analysis: **blocked**
+## 3. Reference website analysis
+
+**Done: see `docs/reference-analysis.md`.** (The note below is from before the host was allowed.)
 
 `blisshomespg.com` is refused by this environment's network policy, both from
 the container and from the web fetcher. I have **not** analysed it, and nothing
