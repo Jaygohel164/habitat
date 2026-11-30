@@ -50,8 +50,8 @@
 }
 
 :root {
-  /* Habitat palette: "three stones" (Taste Skill, place/hotel) + olive action.
-     All text pairs checked ≥ 4.5:1 (WCAG AA). See design-system/habitat/MASTER.md */
+  /* v0.1 palette (superseded once the Dwarkesh PG direction is chosen): "three stones" (Taste Skill, place/hotel) + olive action.
+     All text pairs checked ≥ 4.5:1 (WCAG AA). See design-system/dwarkesh-pg/MASTER.md */
   --background: #eeecea;          /* stone ground */
   --foreground: #333231;          /* ink, 10.9:1 on ground */
   --card: #f7f6f4;

@@ -1,4 +1,4 @@
-# Habitat design system: MASTER (v0.1, draft for review)
+# Dwarkesh PG design system: MASTER (v0.1, draft for review)
 
 Global source of truth. Page-specific overrides go in `pages/<page>.md`.
 Live reference: `/design-system` route and Storybook (`npm run storybook`).

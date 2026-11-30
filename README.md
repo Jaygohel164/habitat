@@ -33,7 +33,7 @@ are baked in at build time, so rebuild after changing them.
 
 ## Docs
 - `docs/kickoff-report.md`: plan, stack, design direction, roadmap, open questions
-- `design-system/habitat/MASTER.md`: design tokens and rules
+- `design-system/dwarkesh-pg/MASTER.md`: design tokens and rules
 - `CLAUDE.md`: working rules for AI-assisted development
 
 Draft status: anything in a dashed box on the site is waiting for real client content.

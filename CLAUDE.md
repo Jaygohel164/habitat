@@ -1,11 +1,14 @@
-# Habitat: PG accommodation website
+# Dwarkesh PG website (repo: habitat)
 
-Website + light business platform for a client who runs PG (paying guest)
-accommodation. Planning docs: `docs/kickoff-report.md`.
+Website + light business platform for **Dwarkesh PG**, a PG (paying guest) business in
+**Vadodara, Gujarat** with multiple locations. The repo name stays `habitat`; the brand is
+always "Dwarkesh PG". Planning docs: `docs/kickoff-report.md`, `docs/design-direction.md`,
+`docs/content-checklist.md`.
 
 ## Status
-Plan approved 2026-11-30. **Phase 1 (foundation) done**; next is Phase 2 (design system review)
-and the client content checklist in `docs/kickoff-report.md`.
+Phase 1 foundation done. **Stage 2 (design direction) awaiting the owner's choice** of
+direction A/B/C in `docs/design-direction.md`. Don't restyle or rebuild pages until chosen.
+The v0.1 stone/olive theme is a placeholder, not the brand.
 
 ## Stack and commands
 Next.js 16 (App Router, Cache Components, Turbopack) · TypeScript · Tailwind v4 ·
@@ -16,8 +19,11 @@ in `node_modules/next/dist/docs/`.
 - `npm run dev`: app on :3000 · `npm run storybook`: Storybook + MCP on :6006
 - `npm run lint` · `npm run typecheck` · `npm run build` · `npm run test:stories`
   (every story is a browser test; a11y violations fail it)
-- Content lives in `src/content/site.ts` (client facts are `null` until supplied;
-  replaced by Payload CMS in Phase 3). Design tokens: `design-system/habitat/MASTER.md`.
+- Content: multi-property model in `src/content/model.ts`, `business.ts`, `properties.ts`;
+  pages read only through `src/lib/content.ts`. `src/content/site.ts` is a temporary adapter
+  for the Phase 1 draft. Client facts are `null` until supplied (CMS in Phase 3).
+- Photos: `public/properties/<slug>/<category>/`, each with alt text in the property's `gallery`.
+- Gujarati text: never publish machine-guessed Gujarati; the owner confirms every string. Design tokens: `design-system/dwarkesh-pg/MASTER.md`.
 
 ## Ground rules
 - Never invent client facts: names, prices, addresses, amenities, rules, photos,
@@ -29,7 +35,7 @@ in `node_modules/next/dist/docs/`.
 
 ## Design workflow (project skills in `.claude/skills/`)
 1. `ui-ux-pro-max`: design-system queries, UX/a11y rules, Next.js/shadcn stack
-   guidance. Persist decisions to `design-system/habitat/MASTER.md`.
+   guidance. Persist decisions to `design-system/dwarkesh-pg/MASTER.md`.
 2. `design-taste-frontend` (Taste Skill): anti-generic rules. Our kind is
    **place** (people come to it): photo-led, flat colour, no shader effects.
    Its Stop hook runs a finish gate only once a build is armed.

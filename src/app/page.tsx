@@ -21,11 +21,10 @@ export default function HomePage() {
         <div className="flex flex-col gap-6">
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <MapPinIcon className="size-4" aria-hidden />
-            {site.area && site.city ? `${site.area}, ${site.city}` : <Placeholder>Area, City</Placeholder>}
+            {site.area ? `${site.area}, ${site.city}` : <><Placeholder>Area</Placeholder>, {site.city}</>}
           </p>
           <h1 className="text-5xl leading-[1.05] md:text-6xl lg:text-7xl">
-            PG rooms in {site.area ?? <Placeholder className="align-middle text-[0.6em]">Area</Placeholder>}, with prices
-            listed upfront.
+            PG rooms in {site.city}, with prices listed upfront.
           </h1>
           <p className="max-w-xl text-lg text-muted-foreground">
             {site.audience ? (

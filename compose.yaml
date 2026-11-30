@@ -1,4 +1,4 @@
-# Habitat: local Docker run
+# Dwarkesh PG website: local Docker run
 #   docker compose up --build      → http://localhost:3000
 #   docker compose down             → stop
 # Values come from .env (copy .env.example to .env first).
@@ -8,12 +8,12 @@ services:
       context: .
       args:
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
-        NEXT_PUBLIC_SITE_NAME: ${NEXT_PUBLIC_SITE_NAME:-Habitat}
+        NEXT_PUBLIC_SITE_NAME: ${NEXT_PUBLIC_SITE_NAME:-Dwarkesh PG}
         NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-}
         NEXT_PUBLIC_CONTACT_PHONE: ${NEXT_PUBLIC_CONTACT_PHONE:-}
         NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
     image: habitat:local
-    container_name: habitat-web
+    container_name: dwarkesh-pg-web
     ports:
       - "3000:3000"
     env_file:

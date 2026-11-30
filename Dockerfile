@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Habitat: production image (Next.js standalone output)
+# Dwarkesh PG website: production image (Next.js standalone output)
 # Build:  docker build -t habitat .
 # Run:    docker run --rm -p 3000:3000 --env-file .env habitat
 
@@ -18,9 +18,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # NEXT_PUBLIC_* values are baked in at build time. Pass them as build args
-# (docker compose does this from .env), e.g. --build-arg NEXT_PUBLIC_SITE_NAME=Habitat
+# (docker compose does this from .env), e.g. --build-arg NEXT_PUBLIC_SITE_NAME="Dwarkesh PG"
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
-ARG NEXT_PUBLIC_SITE_NAME=Habitat
+ARG NEXT_PUBLIC_SITE_NAME="Dwarkesh PG"
 ARG NEXT_PUBLIC_WHATSAPP_NUMBER=
 ARG NEXT_PUBLIC_CONTACT_PHONE=
 ARG NEXT_PUBLIC_CONTACT_EMAIL=

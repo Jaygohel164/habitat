@@ -2,7 +2,7 @@
 
 ## Built
 - Next.js 16.4 app (App Router, Cache Components, Turbopack), TypeScript, Tailwind v4
-- shadcn/ui on Base UI, style `sera`, re-themed to the Habitat tokens (`design-system/habitat/MASTER.md`)
+- shadcn/ui on Base UI, style `sera`, re-themed to the v0.1 tokens (`design-system/dwarkesh-pg/MASTER.md`)
 - Draft homepage (`/`): hero → rooms & prices → what's included → the place → location → FAQ → book a visit
 - `/design-system` page: colours with contrast ratios, type scale, actions, badges, price table, photo slots
 - Site chrome: sticky header + mobile sheet menu, inverse footer, phone bottom bar (Call · WhatsApp · Book a visit)

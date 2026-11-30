@@ -33,7 +33,7 @@ export default function DesignSystemPage() {
   return (
     <>
       <Section
-        title="Habitat design system"
+        title="Dwarkesh PG design system"
         eyebrow="Draft v0.1 · for review"
         intro="Calm, lived-in, honest. Stone neutrals, one olive action colour, a warm serif for headlines and a plain sans for everything you read or tap."
       >

@@ -1,0 +1,47 @@
+# Dwarkesh PG: content checklist
+
+Send these in any format (WhatsApp messages, a Google Doc, voice notes are fine).
+Nothing goes on the website until you've given it to us; missing items show as placeholders.
+
+## 1. Business (once)
+- [ ] Gujarati spelling of the name, if you want it on the site (proposed: દ્વારકેશ પીજી)
+- [ ] Owner name, a short message from the owner, and an owner photo (optional)
+- [ ] 2–3 lines on how Dwarkesh PG started and what it stands for
+- [ ] Year started (for "years running")
+- [ ] Main phone, WhatsApp number, email, office/visiting hours
+- [ ] Real numbers for stats, only if you're comfortable publishing them: residents hosted so far, locations, total beds
+- [ ] Logo (if one exists); otherwise we design a wordmark
+- [ ] Instagram handle (when created), Google Business Profile / reviews link
+
+## 2. Per location (repeat for each PG)
+- [ ] Name or identifier (e.g. "Dwarkesh PG, Alkapuri")
+- [ ] Boys / girls / co-living; students, working professionals, or both
+- [ ] Address (street + area), and the **Google Maps link**: open the place in Google Maps → Share → Copy link
+- [ ] 3–6 nearby landmarks with travel time (college, offices, bus/railway station, hospital, market)
+- [ ] Room types offered (single / double / triple / …), and for each: rent per month, deposit, AC or not, attached or shared bathroom, what furniture is included, beds available now
+- [ ] Facilities, and which are included in rent vs paid extra (meals, Wi-Fi, laundry, housekeeping, AC, power backup, RO water, parking, CCTV, …)
+- [ ] Meals: how many per day, veg/non-veg, timings; weekly menu if you have one
+- [ ] House rules: entry time at night, visitors, notice period, lock-in, documents needed
+- [ ] A separate phone/WhatsApp for this location's manager (if different from the main number)
+
+## 3. Photos (per location)
+The site is designed around photography, so photos matter most.
+
+**What to shoot:** building front · entrance · each room type (2–3 angles) · bathroom · common area · dining/kitchen · study area · terrace/parking/garden if any · the street outside.
+
+**How to shoot (phone is fine):**
+- Daylight, lights on, curtains open; tidy the room and make the bed
+- Hold the phone **horizontal** for rooms, at chest height, from a corner of the room
+- Also take 3–4 **vertical** shots (used on mobile and Instagram)
+- Don't use filters or beauty mode; send originals (WhatsApp "Document" mode or Google Drive, so they aren't compressed)
+- No residents' faces without their permission
+
+**Folder layout (we sort them if you don't):**
+```
+public/properties/<location-slug>/
+  exterior/  room/  bathroom/  common/  dining/  kitchen/  amenity/  surroundings/
+```
+File names like `room-double-01.jpg`. We resize, convert to AVIF/WebP and write alt text for each photo.
+
+## 4. Reviews (only real ones)
+- [ ] Screenshots or links of Google reviews, or written feedback from residents with their permission to publish (name + course/job is enough; photo only with consent)
