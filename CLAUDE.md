@@ -65,6 +65,25 @@ in `node_modules/next/dist/docs/`.
   visuals, copy text, or photos.
 - Explain the reasoning behind any architectural or design decision; ask before big ones.
 
+## Working guidelines (Karpathy-inspired)
+Adopted 2026-11-30 from https://github.com/multica-ai/andrej-karpathy-skills. They bias toward
+caution over speed; for trivial changes (a typo, an obvious one-liner) use judgment.
+
+1. **Think before coding.** State assumptions; when a request has more than one reading, say so
+   instead of picking silently; push back when a simpler approach exists; when unclear, name what
+   is unclear and ask.
+2. **Simplicity first.** The minimum code that solves the problem: no features, abstractions,
+   configurability or error handling that wasn't asked for or can't happen. If 200 lines could be
+   50, rewrite it.
+3. **Surgical changes.** Touch only what the request needs: don't "improve" adjacent code,
+   comments or formatting; match the existing style; mention unrelated dead code, don't delete it.
+   Remove only the imports/variables/functions your own change made unused. Every changed line
+   should trace to the request.
+4. **Goal-driven execution.** Turn tasks into checks (a bug → a story/test that reproduces it,
+   then make it pass; a refactor → tests green before and after). For multi-step work, state a
+   short plan with a check per step: here that is `lint`, `typecheck`, `test:stories`, `build`,
+   and a Playwright look at 1440 and 390.
+
 ## Design workflow (project skills in `.claude/skills/`)
 1. `ui-ux-pro-max`: design-system queries, UX/a11y rules, Next.js/shadcn stack
    guidance. Persist decisions to `design-system/dwarkesh-pg/MASTER.md`.
