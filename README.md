@@ -17,6 +17,20 @@ npm run storybook         # http://localhost:6006 (component workshop + MCP at /
 | `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
 | `npm run test:stories` | Every Storybook story as a browser test, including a11y checks |
 
+## Run with Docker
+
+Needs Docker Desktop (or Docker Engine with Compose v2).
+
+```bash
+cp .env.example .env          # once
+docker compose up --build     # http://localhost:3000
+docker compose down           # stop
+```
+
+The image is a multi-stage build on `node:22-slim` that runs Next.js standalone
+output as a non-root user, with a health check. `NEXT_PUBLIC_*` values from `.env`
+are baked in at build time, so rebuild after changing them.
+
 ## Docs
 - `docs/kickoff-report.md`: plan, stack, design direction, roadmap, open questions
 - `design-system/habitat/MASTER.md`: design tokens and rules

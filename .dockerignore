@@ -1,0 +1,19 @@
+# Keep the build context small and secrets out of the image
+.git
+node_modules
+.next
+out
+storybook-static
+coverage
+.env
+.env.*
+!.env.example
+.vercel
+.agents
+.claude
+.taste-skill
+.extract-design-system
+docs/screenshots
+*.log
+Dockerfile
+compose.yaml

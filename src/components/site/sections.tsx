@@ -158,7 +158,8 @@ export function FaqList({ items }: { items: Faq[] }) {
       {items.map((f) => (
         <AccordionItem key={f.id} value={f.id} className="border-border">
           <AccordionTrigger className="py-5 text-left text-lg">{f.question}</AccordionTrigger>
-          <AccordionContent className="pb-5 text-base text-muted-foreground">
+          {/* keepMounted keeps answers in the server HTML (SEO, FAQPage schema, Ctrl+F) */}
+          <AccordionContent keepMounted className="pb-5 text-base text-muted-foreground">
             {f.answer ?? <Placeholder>Answer from the client</Placeholder>}
           </AccordionContent>
         </AccordionItem>
