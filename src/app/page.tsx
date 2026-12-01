@@ -43,7 +43,6 @@ export default function HomePage() {
         eyebrow="Our PGs"
         title={`${total} PGs across ${business.city}.`}
         intro="For students and working bachelors. Pick a PG to see its photos, rooms, facilities and exact location, then call to visit."
-        tone="band"
       >
         <PropertyExplorer
           summaries={summaries}
@@ -67,7 +66,7 @@ export default function HomePage() {
         id="life"
         eyebrow="Life at Dwarkesh PG"
         title="Comfort, not a hostel."
-        tone="indigo"
+        tone="band"
       >
         <LifeSection photos={lifePhotos(properties.flatMap((p) => p.gallery))} />
       </Section>
@@ -87,10 +86,10 @@ export default function HomePage() {
         eyebrow="Contact"
         title="Ready for permanent goodvibes?"
         intro="Call to ask about rooms and prices, or to fix a time to see any of our PGs in person."
-        tone="indigo"
+        tone="deep"
       >
         <CallBlock phone={business.contact.phone} hours={business.contact.hours} />
-        <VadodaraSkyline className="mt-20 -mb-24 text-sandstone/80 md:-mb-36" />
+        <VadodaraSkyline className="mt-20 -mb-24 text-leaf/80 md:-mb-36" />
       </Section>
     </>
   )

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f3eee4",
+  themeColor: "#f5f6f2",
 }
 
 // Runs before first paint: marks JS (PG showcases switch from :target to scripted open)

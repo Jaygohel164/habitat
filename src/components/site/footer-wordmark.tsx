@@ -64,14 +64,14 @@ export function FooterWordmark({
     <div ref={root} className="flex flex-col gap-8">
       {/* Fills the container ("DWARKESH PG" is 9.06em wide); the meaning sits under "PG" */}
       <div className="flex w-fit max-w-full flex-col items-end gap-3">
-        <p className="type-display text-[min(calc((100vw-2.5rem)/9.3),7.4rem)] lg:text-[min(calc((100vw-4rem)/9.3),7.4rem)] leading-[0.9] font-semibold tracking-[-0.03em] whitespace-nowrap">
+        <p className="wordmark text-[min(calc((100vw-2.5rem)/9.3),7.4rem)] lg:text-[min(calc((100vw-4rem)/9.3),7.4rem)] leading-[0.9] font-semibold tracking-[-0.03em] whitespace-nowrap">
           <span className="sr-only">{name}</span>
           <span aria-hidden>
             <span data-fw-word>{first}</span>
             {last && (
               <>
                 {" "}
-                <span data-fw-word className="text-sandstone">
+                <span data-fw-word className="text-leaf">
                   {last}
                 </span>
               </>
@@ -80,7 +80,7 @@ export function FooterWordmark({
         </p>
         {meaning && (
           <p data-fw-meaning>
-            <BrandMeaning text={meaning} initialClassName="text-sandstone" className="text-xs md:text-sm" />
+            <BrandMeaning text={meaning} initialClassName="text-leaf" className="text-xs md:text-sm" />
           </p>
         )}
       </div>
@@ -88,8 +88,8 @@ export function FooterWordmark({
         <div className="flex flex-col gap-4">
           {tagline && (
             <p className="flex items-center gap-4">
-              <span data-fw-rule aria-hidden className="h-px w-10 shrink-0 bg-sandstone md:w-14" />
-              <span data-fw-tagline className="font-heading text-[clamp(1.4rem,2.4vw,2.1rem)] leading-tight font-medium italic">
+              <span data-fw-rule aria-hidden className="h-px w-10 shrink-0 bg-leaf md:w-14" />
+              <span data-fw-tagline className="font-heading text-[clamp(1.4rem,2.4vw,2.1rem)] leading-tight font-medium">
                 {tagline}
               </span>
             </p>

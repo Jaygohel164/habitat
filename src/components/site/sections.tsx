@@ -27,7 +27,6 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { JaaliDivider } from "@/components/brand/jaali"
 import { CountUp, Reveal, SplitHeading } from "@/components/motion/reveal"
 import { Placeholder } from "@/components/site/placeholder"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -54,7 +53,7 @@ export function Section({
   title: string
   intro?: React.ReactNode
   children: React.ReactNode
-  tone?: "plain" | "band" | "indigo"
+  tone?: "plain" | "band" | "deep"
   className?: string
 }) {
   return (
@@ -64,21 +63,17 @@ export function Section({
       className={cn(
         "relative scroll-mt-20 py-16 md:py-36",
         tone === "band" && "bg-secondary",
-        tone === "indigo" && "dark bg-background text-foreground",
+        tone === "deep" && "dark bg-background text-foreground",
         className
       )}
     >
-      {tone === "indigo" && <div aria-hidden className="jaali-texture-light pointer-events-none absolute inset-0 opacity-60" />}
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <header className="mb-10 grid gap-5 md:mb-20 md:gap-6 md:grid-cols-12">
           <div className="flex flex-col gap-5 md:col-span-8">
             {eyebrow && (
-              <p className="flex items-center gap-3 text-sm font-medium tracking-wide text-primary-active">
-                <JaaliDivider className="h-3.5" tone={tone === "indigo" ? "sandstone" : "terracotta"} />
-                {eyebrow}
-              </p>
+              <p className="text-sm font-medium text-primary">{eyebrow}</p>
             )}
-            <SplitHeading id={id ? `${id}-title` : undefined} className="text-[clamp(2rem,4.2vw,3.6rem)]">
+            <SplitHeading id={id ? `${id}-title` : undefined} className="text-[clamp(2.2rem,4.6vw,4rem)]">
               {title}
             </SplitHeading>
           </div>

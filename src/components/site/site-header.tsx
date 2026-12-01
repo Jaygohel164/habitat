@@ -86,7 +86,7 @@ export function SiteHeader({ name, phone = null, homes = [] }: { name: string; p
         <Link
           href="/"
           onClick={(e) => onNav(e, "/")}
-          className="type-display flex items-baseline gap-2 rounded-sm text-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
+          className="wordmark flex items-baseline gap-2 rounded-sm text-lg font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           {name}
         </Link>
@@ -176,9 +176,9 @@ export function SiteHeader({ name, phone = null, homes = [] }: { name: string; p
             <SheetTrigger className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "lg:hidden")} aria-label="Open menu">
               <MenuIcon />
             </SheetTrigger>
-            <SheetContent side="right" className="jaali-texture overflow-y-auto">
+            <SheetContent side="right" className="overflow-y-auto">
               <SheetHeader>
-                <SheetTitle className="type-display text-2xl">{name}</SheetTitle>
+                <SheetTitle className="wordmark text-2xl font-medium tracking-normal">{name}</SheetTitle>
                 <SheetDescription className="sr-only">Site navigation</SheetDescription>
               </SheetHeader>
               <nav aria-label="Mobile" className="px-4 pb-8">

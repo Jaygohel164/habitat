@@ -61,7 +61,7 @@ export function LatticeReveal({
 }
 
 /** Thin lattice band that draws itself as it scrolls into view. */
-export function JaaliDivider({ className, tone = "terracotta" }: { className?: string; tone?: "terracotta" | "sandstone" }) {
+export function JaaliDivider({ className, tone = "green" }: { className?: string; tone?: "green" | "leaf" }) {
   const ref = useRef<SVGSVGElement>(null)
   useGSAP(
     () => {
@@ -83,7 +83,7 @@ export function JaaliDivider({ className, tone = "terracotta" }: { className?: s
       ref={ref}
       aria-hidden
       viewBox={`0 0 ${n * 24} 24`}
-      className={cn("h-6 w-auto", tone === "terracotta" ? "text-primary" : "text-sandstone", className)}
+      className={cn("h-6 w-auto", tone === "green" ? "text-primary" : "text-leaf", className)}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.25"

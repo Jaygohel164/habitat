@@ -73,9 +73,8 @@ export function PropertyShowcase({
   ]
 
   return (
-    <div className="relative rounded-sm bg-indigo p-2 md:p-3">
-      <div aria-hidden className="jaali-texture-light pointer-events-none absolute inset-0 rounded-sm" />
-      <div className="relative rounded-sm bg-background">
+    <div className="relative rounded-lg border border-border bg-card">
+      <div className="relative">
         {/* ---------- header ---------- */}
         <header className="grid gap-10 p-6 md:grid-cols-12 md:items-end md:p-12">
           <div data-stagger="" className="flex flex-col gap-5 md:col-span-7">

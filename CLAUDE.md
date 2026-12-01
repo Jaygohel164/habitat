@@ -55,8 +55,10 @@ in `node_modules/next/dist/docs/`.
   No About / Gallery / Facilities sections.
 - **Naming:** never show "PG 1 / PG 2". A PG shows its owner-given name, else its area
   ("Race Course"), else its label ("Location One", "Location Two", …), with the label as the eyebrow.
-- **Type:** wide display capitals for the wordmark/titles/names, Rasa italic for the tagline,
-  Hind Vadodara for text (`src/lib/fonts.ts`). The owner's Scenesa font is personal-use only:
+- **Theme "Under the banyan" (2026-12-01):** shade white, banyan green `#2E5E4A`, deep-green
+  ending (Contact + footer); no lattice textures on bands. Wide capitals for the DWARKESH PG
+  wordmark only (`wordmark`); Bricolage Grotesque sentence-case headings; Hind Vadodara for text
+  (`src/lib/fonts.ts`). The owner's Scenesa font is personal-use only:
   never commit it (public repo); Unbounded stands in until a commercial licence is bought.
 
 ## Ground rules

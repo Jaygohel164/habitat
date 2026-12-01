@@ -1,51 +1,52 @@
-# Dwarkesh PG design system: MASTER (Direction A, v1.0)
+# Dwarkesh PG design system: MASTER (theme "Under the banyan", v2.0, 2026-12-01)
 
-Chosen by the owner: **Direction A, "Jaali & lime-wash"**, with expressive ("high-tech") motion.
+Owner asked (2026-12-01) for a complete, simple and subtle new theme. It replaces Direction A
+("Jaali & lime-wash": cream, terracotta, indigo, lattice textures). Motion is unchanged.
 Live reference: `/design-system` route and Storybook (`npm run storybook`).
 
 ## Idea
-The stone lattice screens (jaali) and lime-plastered walls of Gujarat's old homes. Light
-through a screen is what a good home feels like. Architectural, calm, premium, local.
+Vadodara takes its name from the *vad*, the banyan tree. Cool shade, quiet type, one green.
+Calm surfaces let the real photographs carry the colour; the arch is the one memorable shape.
+One dark moment only: the deep-green ending (Contact + footer).
 
 ## Colour (tokens in `src/app/globals.css`)
 | Role | Token | Hex | Contrast |
 |---|---|---|---|
-| Lime-wash ground | `--background` | `#F3EEE4` | ink 14.6:1 |
-| Band | `--secondary` / `--muted` | `#E9E1D3` | muted ink 6.6:1 |
-| Card | `--card` | `#FBF8F2` | ink 16.0:1 |
-| Ink | `--foreground` | `#201C18` | |
-| Muted ink | `--muted-foreground` | `#554A3F` (indigo band `#D0C7B7`) | 7.45:1 on ground; body text at 7:1 (Taste Skill) |
-| Terracotta (action) | `--primary` | `#A8482B` | white 5.8:1 |
-| Terracotta pressed | `--primary-active` | `#8E3B22` | white 7.5:1 |
-| Sandstone | `--sandstone` / `--accent` | `#D8B98A` | ink 9.1:1 |
-| Indigo band | `--indigo`, `.dark` | `#22325F` | lime-wash 10.8:1, sandstone action 7.9:1 |
+| Shade white ground | `--background` | `#F5F6F2` | ink 14.6:1 |
+| Leaf tint band | `--secondary` / `--muted` | `#E7EDE7` | muted ink 7.3:1 |
+| Card | `--card` | `#FFFFFF` | |
+| Ink | `--foreground` | `#1C2420` | |
+| Muted ink | `--muted-foreground` | `#424E48` (deep band `#C3D0C8`) | 8.1:1 on ground |
+| Banyan green (action) | `--primary` | `#2E5E4A` | white 7.5:1 |
+| Deep green (ending) | `--deep`, `.dark` | `#183229` | text `#EEF2EE` 12.2:1 |
+| Leaf (accent on deep) | `--leaf` | `#B7D3C1` | on deep 8.6:1 |
+
+Section tones: plain ground; `band` = leaf tint (Life at Dwarkesh PG); `deep` = Contact + footer.
+No lattice textures on bands; the faint lattice remains only inside empty photo slots and the map frame.
 
 ## Type
 Three roles (all set in `src/lib/fonts.ts`):
-- **Display** (`--font-display`, `h1–h3`, `.type-display`): wide geometric capitals. The owner picked
-  **Scenesa** (Funtype), which is personal-use only until a commercial licence is bought, and this repo
-  is public, so **Unbounded** (SIL OFL) stands in; swapping is one block in `fonts.ts`. Short lines only:
-  the wordmark, section titles (≤ ~4 words), PG names, room types, prices, stats. Weight 500 (wordmark 600),
-  tracking −0.015em (wordmark −0.03em), line-height 1.02, `font-synthesis: none` (Scenesa has one weight).
-  Sizes: sections clamp(2rem, 4.2vw, 3.6rem); PG name in the index clamp(1.75rem, 3.2vw, 2.6rem).
-  The wordmarks are sized from their column width (DWARKESH = 7.1em, DWARKESH PG = 9.06em) so they never wrap.
-- **Editorial serif** (`--font-heading`, `font-heading`): **Rasa** (has a matching Gujarati design) for the
-  tagline (italic 500, after a short rule), lead paragraphs, quotes, FAQ questions, addresses, the phone number.
+- **Wordmark** (`--font-display`, `.wordmark`): wide capitals for DWARKESH PG only (hero, header,
+  footer). The owner picked **Scenesa** (Funtype), personal-use only until a commercial licence is
+  bought, and this repo is public, so **Unbounded** (SIL OFL) stands in; swapping is one block in `fonts.ts`.
+- **Headings** (`--font-heading`, `h1–h3`, `.type-display`, `font-heading`): **Bricolage Grotesque**,
+  sentence case, weight 600, tracking −0.025em. Also the tagline (500), lead paragraphs, FAQ questions,
+  addresses and the phone number (400). Sections clamp(2.2rem, 4.6vw, 4rem).
 - **Text** (`--font-sans`): **Hind Vadodara** 400/500/600 for body and UI (Gujarati/Latin, named after the city); 16px minimum.
-- Write copy in sentence case; the display face makes it capitals. Gujarati subset added only once the owner confirms Gujarati copy.
+- Write copy in sentence case; only the wordmark is set in capitals. Gujarati subset added only once the owner confirms Gujarati copy.
 
 ### Signature: start and end
-- **Hero:** stacked wordmark DWARKESH / PG (PG in terracotta), letters rising out of their masks one by one,
-  "PERMANENT / GOODVIBES" (small tracked caps, P and G in terracotta) wipes in beside "PG", then a terracotta
-  rule draws and the italic tagline wipes in ("Your comfort zone, away from your hometown."), with the
+- **Hero:** stacked wordmark DWARKESH / PG (PG in banyan green), letters rising out of their masks one by one,
+  "PERMANENT / GOODVIBES" (small tracked caps, P and G in banyan green) wipes in beside "PG", then a green
+  rule draws and the tagline wipes in ("Your comfort zone, away from your hometown."), with the
   values Comfort ◆ Care ◆ Community (lattice diamonds as separators).
-- **Footer:** the same wordmark across the full width on indigo (PG in sandstone, "Permanent Goodvibes" under it),
+- **Footer:** the same wordmark across the full width on deep green (PG in leaf, "Permanent Goodvibes" under it),
   tagline + values + "Call to book a visit",
   replaying the letter rise when it scrolls in.
 
 - **Closing call (Contact):** "Ready for permanent goodvibes?" over an original line drawing of Vadodara
   (`VadodaraSkyline`: palace front and tower, temple spire with its flag, the city gate, chhatris), in
-  sandstone on indigo, drawing itself once with DrawSVG; complete without motion.
+  leaf on deep green, drawing itself once with DrawSVG; complete without motion.
 
 ### Rooms and facilities
 - **Room cards** (`RoomCards`): one card per sharing type; rent large in the display face, deposit,

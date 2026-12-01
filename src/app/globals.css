@@ -37,8 +37,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-primary-active: var(--primary-active);
-  --color-indigo: var(--indigo);
-  --color-sandstone: var(--sandstone);
+  --color-deep: var(--deep);
+  --color-leaf: var(--leaf);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -53,79 +53,80 @@
 }
 
 :root {
-  /* Dwarkesh PG, Direction A "Jaali & lime-wash" (docs/design-direction.md).
-     All text pairs ≥ 4.5:1 (WCAG AA). Source of truth: design-system/dwarkesh-pg/MASTER.md */
-  --background: #f3eee4;          /* lime-wash ground; ink 14.6:1 */
-  --foreground: #201c18;          /* ink */
-  --card: #fbf8f2;
-  --card-foreground: #201c18;
-  --popover: #fbf8f2;
-  --popover-foreground: #201c18;
-  --primary: #a8482b;             /* terracotta action; white 5.8:1 */
+  /* Dwarkesh PG, theme "Under the banyan" (2026-12-01): Vadodara is named after the vad (banyan).
+     Shade white ground, banyan-green ink and action, one deep-green ending.
+     All text pairs ≥ 7:1 for body text, ≥ 4.5:1 otherwise. Source of truth: design-system/dwarkesh-pg/MASTER.md */
+  --background: #f5f6f2;          /* shade white; ink 14.6:1 */
+  --foreground: #1c2420;          /* ink */
+  --card: #ffffff;
+  --card-foreground: #1c2420;
+  --popover: #ffffff;
+  --popover-foreground: #1c2420;
+  --primary: #2e5e4a;             /* banyan green; white 7.5:1 */
   --primary-foreground: #ffffff;
-  --primary-active: #8e3b22;      /* pressed; white 7.5:1 */
-  --secondary: #e9e1d3;           /* deeper lime-wash band */
-  --secondary-foreground: #201c18;
-  --muted: #e9e1d3;
-  --muted-foreground: #554a3f;    /* 7.45:1 on ground, 6.6:1 on band (Taste Skill: body text 7:1) */
-  --accent: #d8b98a;              /* sandstone */
-  --accent-foreground: #201c18;
-  --indigo: #22325f;              /* dark bands */
-  --sandstone: #d8b98a;
+  --primary-active: #234a3a;      /* pressed */
+  --secondary: #e7ede7;           /* leaf tint band */
+  --secondary-foreground: #1c2420;
+  --muted: #e7ede7;
+  --muted-foreground: #424e48;    /* 8.1:1 on ground, 7.3:1 on tint */
+  --accent: #e7ede7;
+  --accent-foreground: #1c2420;
+  --deep: #183229;                /* the ending: Contact + footer */
+  --leaf: #b7d3c1;                /* soft green on deep; 8.6:1 */
   --destructive: #a12a1c;
-  --border: #dccfbc;
-  --input: #cbbca6;
-  --ring: #a8482b;
-  --chart-1: #a8482b;
-  --chart-2: #22325f;
-  --chart-3: #d8b98a;
-  --chart-4: #6b5f52;
-  --chart-5: #201c18;
-  --radius: 0.25rem;
-  --sidebar: #fbf8f2;
-  --sidebar-foreground: #201c18;
-  --sidebar-primary: #a8482b;
+  --border: #d5ddd6;
+  --input: #c3cec6;
+  --ring: #2e5e4a;
+  --chart-1: #2e5e4a;
+  --chart-2: #183229;
+  --chart-3: #b7d3c1;
+  --chart-4: #424e48;
+  --chart-5: #1c2420;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1c2420;
+  --sidebar-primary: #2e5e4a;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e9e1d3;
-  --sidebar-accent-foreground: #201c18;
-  --sidebar-border: #dccfbc;
-  --sidebar-ring: #a8482b;
+  --sidebar-accent: #e7ede7;
+  --sidebar-accent-foreground: #1c2420;
+  --sidebar-border: #d5ddd6;
+  --sidebar-ring: #2e5e4a;
 }
 
-/* Indigo band (footer, dark sections): apply with className="dark" */
+/* Deep-green ending (Contact, footer): apply with className="dark" */
 .dark {
-  --background: #22325f;
-  --foreground: #f3eee4;          /* 10.8:1 */
-  --card: #2a3b6e;
-  --card-foreground: #f3eee4;
-  --popover: #2a3b6e;
-  --popover-foreground: #f3eee4;
-  --primary: #e8c9a0;             /* sandstone on indigo; indigo text 7.9:1 */
-  --primary-foreground: #22325f;
-  --primary-active: #f3dcbd;
-  --secondary: #2a3b6e;
-  --secondary-foreground: #f3eee4;
-  --muted: #2a3b6e;
-  --muted-foreground: #d0c7b7;    /* 7.4:1 */
-  --accent: #2a3b6e;
-  --accent-foreground: #f3eee4;
+  --background: #183229;
+  --foreground: #eef2ee;          /* 12.2:1 */
+  --card: #20402f;
+  --card-foreground: #eef2ee;
+  --popover: #20402f;
+  --popover-foreground: #eef2ee;
+  --primary: #b7d3c1;             /* leaf on deep; deep text on it 8.6:1 */
+  --primary-foreground: #183229;
+  --primary-active: #cfe2d5;
+  --secondary: #20402f;
+  --secondary-foreground: #eef2ee;
+  --muted: #20402f;
+  --muted-foreground: #c3d0c8;    /* 8.6:1 */
+  --accent: #20402f;
+  --accent-foreground: #eef2ee;
   --destructive: #f0a08f;
-  --border: rgb(243 238 228 / 16%);
-  --input: rgb(243 238 228 / 24%);
-  --ring: #e8c9a0;
-  --chart-1: #e8c9a0;
-  --chart-2: #f3eee4;
-  --chart-3: #c9bfae;
-  --chart-4: #8c97b8;
-  --chart-5: #2a3b6e;
-  --sidebar: #2a3b6e;
-  --sidebar-foreground: #f3eee4;
-  --sidebar-primary: #e8c9a0;
-  --sidebar-primary-foreground: #22325f;
-  --sidebar-accent: #2a3b6e;
-  --sidebar-accent-foreground: #f3eee4;
-  --sidebar-border: rgb(243 238 228 / 16%);
-  --sidebar-ring: #e8c9a0;
+  --border: rgb(238 242 238 / 16%);
+  --input: rgb(238 242 238 / 24%);
+  --ring: #b7d3c1;
+  --chart-1: #b7d3c1;
+  --chart-2: #eef2ee;
+  --chart-3: #c3d0c8;
+  --chart-4: #8fa89a;
+  --chart-5: #20402f;
+  --sidebar: #20402f;
+  --sidebar-foreground: #eef2ee;
+  --sidebar-primary: #b7d3c1;
+  --sidebar-primary-foreground: #183229;
+  --sidebar-accent: #20402f;
+  --sidebar-accent-foreground: #eef2ee;
+  --sidebar-border: rgb(238 242 238 / 16%);
+  --sidebar-ring: #b7d3c1;
 }
 
 @layer base {
@@ -142,19 +143,17 @@
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
   }
-  /* Display headings: wide geometric capitals (see src/lib/fonts.ts) */
+  /* Headings: Bricolage Grotesque, sentence case (see src/lib/fonts.ts) */
   h1, h2, h3 {
-    @apply font-display;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: -0.015em;
-    line-height: 1.02;
+    @apply font-heading;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
     text-wrap: balance;
-    font-synthesis: none;
   }
   ::selection {
-    background: var(--sandstone);
-    color: var(--foreground);
+    background: var(--leaf);
+    color: #1c2420;
   }
   p {
     text-wrap: pretty;
@@ -172,12 +171,12 @@
 @layer components {
   /* Jaali lattice texture (our own geometry; see src/components/brand/jaali.tsx) */
   .jaali-texture {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23a8482b' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M18 0 36 18 18 36 0 18Z'/%3E%3Cpath d='M18 8 28 18 18 28 8 18Z'/%3E%3Ccircle cx='18' cy='18' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%232e5e4a' stroke-opacity='.14' stroke-width='1'%3E%3Cpath d='M18 0 36 18 18 36 0 18Z'/%3E%3Cpath d='M18 8 28 18 18 28 8 18Z'/%3E%3Ccircle cx='18' cy='18' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 36px 36px;
   }
   .dark .jaali-texture,
   .jaali-texture-light {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23e8c9a0' stroke-opacity='.18' stroke-width='1'%3E%3Cpath d='M18 0 36 18 18 36 0 18Z'/%3E%3Cpath d='M18 8 28 18 18 28 8 18Z'/%3E%3Ccircle cx='18' cy='18' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23b7d3c1' stroke-opacity='.14' stroke-width='1'%3E%3Cpath d='M18 0 36 18 18 36 0 18Z'/%3E%3Cpath d='M18 8 28 18 18 28 8 18Z'/%3E%3Ccircle cx='18' cy='18' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 36px 36px;
   }
   /* Jharokha arch crop */
@@ -197,12 +196,12 @@ html.lenis, html.lenis body { height: auto; }
 html.motion [data-lattice] { visibility: visible; animation: lattice-fallback 0s 3s forwards; }
 @keyframes lattice-fallback { to { visibility: hidden; } }
 
-/* City map pins (MapLibre markers): numbered terracotta pins; name shows on hover/focus/active */
+/* City map pins (MapLibre markers): numbered green pins; name shows on hover/focus/active */
 .dpg-pin { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; cursor: pointer; }
 .dpg-pin__badge {
   position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px;
   background: var(--primary); color: #fff; font: 600 14px/1 var(--font-sans), system-ui, sans-serif;
-  box-shadow: 0 4px 12px rgb(32 28 24 / 25%); border: 2px solid #fff; transition: transform .25s ease, background .25s ease;
+  box-shadow: 0 4px 12px rgb(24 50 41 / 25%); border: 2px solid #fff; transition: transform .25s ease, background .25s ease;
   margin-bottom: 8px;
 }
 .dpg-pin__badge::after {
@@ -211,7 +210,7 @@ html.motion [data-lattice] { visibility: visible; animation: lattice-fallback 0s
 }
 .dpg-pin__name {
   order: -1; white-space: nowrap; padding: 3px 8px; border-radius: 4px; background: var(--card); color: var(--foreground);
-  font: 500 12px/1.3 var(--font-sans), system-ui, sans-serif; box-shadow: 0 2px 8px rgb(32 28 24 / 18%);
+  font: 500 12px/1.3 var(--font-sans), system-ui, sans-serif; box-shadow: 0 2px 8px rgb(24 50 41 / 18%);
   opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease; pointer-events: none;
 }
 .dpg-pin:hover .dpg-pin__name, .dpg-pin:focus-visible .dpg-pin__name, .dpg-pin.is-active .dpg-pin__name { opacity: 1; transform: none; }
@@ -222,13 +221,18 @@ html.motion [data-lattice] { visibility: visible; animation: lattice-fallback 0s
 /* PG showcases: without JavaScript a showcase opens through its #pg-N link (:target) */
 html:not(.js) [data-showcase]:target { display: block !important; }
 
-/* Short display lines outside h1–h3 (PG names, prices, stats, the wordmark) */
+/* Short heading-style lines outside h1–h3 (PG names, room types, prices) */
 @utility type-display {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* The DWARKESH PG wordmark only: wide capitals (weight and tracking set where used) */
+@utility wordmark {
   font-family: var(--font-display);
-  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: -0.015em;
-  line-height: 1.02;
   font-synthesis: none;
 }
 

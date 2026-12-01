@@ -1,10 +1,10 @@
-import { Hind_Vadodara, Rasa, Unbounded } from "next/font/google"
+import { Bricolage_Grotesque, Hind_Vadodara, Unbounded } from "next/font/google"
 
 /*
  * Type system (design-system/dwarkesh-pg/MASTER.md → Typography):
- * - Display: wide geometric capitals for the wordmark, page/section titles, PG names,
- *   prices and stats. Short lines only.
- * - Heading (editorial serif): Rasa, for the tagline, pull-quotes and longer lead lines.
+ * Theme "Under the banyan" (2026-12-01): quiet, sentence-case type.
+ * - Display: wide geometric capitals for the DWARKESH PG wordmark only (`wordmark` utility).
+ * - Heading: Bricolage Grotesque for headings, PG names, prices, the tagline and lead lines.
  * - Sans: Hind Vadodara (Gujarati/Latin, named after the city) for text and UI.
  * Add the "gujarati" subset once the owner confirms Gujarati copy for the site.
  *
@@ -29,10 +29,9 @@ export const displayFont = Unbounded({
   display: "swap",
 })
 
-export const headingFont = Rasa({
+export const headingFont = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  axes: ["opsz"],
   variable: "--font-heading",
   display: "swap",
 })

@@ -121,14 +121,14 @@ export function Hero({
         </div>
         <div
           data-hero-shade
-          className="absolute inset-0 bg-gradient-to-t from-indigo/85 via-indigo/30 to-transparent opacity-0"
+          className="absolute inset-0 bg-gradient-to-t from-deep/85 via-deep/30 to-transparent opacity-0"
         />
         <div className="absolute inset-y-0 right-[5%] left-[50%] top-[13%]">
           <LatticeReveal cols={7} rows={9} />
         </div>
         <p
           data-hero-second
-          className="type-display absolute right-0 bottom-0 left-0 mx-auto max-w-6xl px-8 pb-16 text-4xl text-[#f3eee4] opacity-0 lg:text-5xl"
+          className="type-display absolute right-0 bottom-0 left-0 mx-auto max-w-6xl px-8 pb-16 text-4xl text-white opacity-0 lg:text-5xl"
         >
           Every room photographed.
           <br />
@@ -149,7 +149,7 @@ export function Hero({
             <h1
               id="hero-title"
               aria-label={meaning ? `${name}: ${meaning}` : name}
-              className="flex flex-col text-[min(calc((100vw-2rem)/7.4),4.8rem)] leading-[0.92] font-semibold tracking-[-0.03em] whitespace-nowrap md:text-[calc((min(100vw,72rem)-4rem)*0.44/7.4)]"
+              className="wordmark flex flex-col text-[min(calc((100vw-2rem)/7.4),4.8rem)] leading-[0.92] font-semibold tracking-[-0.03em] whitespace-nowrap md:text-[calc((min(100vw,72rem)-4rem)*0.44/7.4)]"
             >
               <span data-hero-word className="block">
                 {first}
@@ -174,7 +174,7 @@ export function Hero({
                 <span data-hero-rule aria-hidden className="h-px w-10 shrink-0 bg-primary md:w-14" />
                 <span
                   data-hero-tagline
-                  className="font-heading text-[clamp(1.3rem,2.2vw,2.1rem)] leading-tight font-medium text-foreground italic"
+                  className="font-heading text-[clamp(1.3rem,2.2vw,2.1rem)] leading-tight font-medium text-foreground"
                 >
                   {tagline}
                 </span>

@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import { JaaliDivider } from "@/components/brand/jaali"
 import { formatPhone } from "@/components/site/call-block"
 import { FooterWordmark } from "@/components/site/footer-wordmark"
 import { navItems } from "@/components/site/nav"
@@ -13,7 +12,7 @@ export function SiteFooter({ business, count }: { business: Business; count: num
   const { contact, social } = business
   return (
     <footer className="dark relative overflow-hidden bg-background pb-24 text-foreground md:pb-0">
-      {/* A Vadodara landmark, softly blurred, rising behind the wordmark; fades into indigo above and below.
+      {/* A Vadodara landmark, softly blurred, rising behind the wordmark; fades into the deep green above and below.
           TODO(client): trial photo of unknown licence. Replace with the owner's own photo or a
           freely licensed one before it goes to production. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[44rem] md:h-[48rem]">
@@ -26,7 +25,6 @@ export function SiteFooter({ business, count }: { business: Business; count: num
         />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--background)_0%,transparent_28%,transparent_55%,var(--background)_100%)]" />
       </div>
-      <div aria-hidden className="jaali-texture-light pointer-events-none absolute inset-0 opacity-70" />
       <div className="relative mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:px-8">
         <FooterWordmark
           name={business.name}
@@ -35,8 +33,7 @@ export function SiteFooter({ business, count }: { business: Business; count: num
           values={business.values}
           phone={contact.phone}
         />
-        <JaaliDivider tone="sandstone" className="mt-14 h-5" />
-        <div className="mt-10 grid gap-10 border-t border-border py-12 md:grid-cols-3">
+        <div className="mt-16 grid gap-10 border-t border-border py-12 md:grid-cols-3">
           <p className="max-w-xs text-muted-foreground">
             {business.intro ??
               `Comfortable PG rooms for students and working bachelors, at ${countWord(count)} locations across ${business.city}.`}

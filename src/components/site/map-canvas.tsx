@@ -16,26 +16,26 @@ import { cn } from "@/lib/utils"
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty"
 const VADODARA: [number, number] = [73.1812, 22.3072] // [lng, lat], city centre
 
-/** Direction A palette applied over the Liberty style (keeps all of its detail). */
+/** "Under the banyan" palette applied over the Liberty style (keeps all of its detail). */
 const PAINT: [RegExp, Record<string, string>][] = [
-  [/^background$/, { "background-color": "#f3eee4" }],
-  [/^landuse_residential$/, { "fill-color": "#ece4d6" }],
-  [/^(park|landcover_grass|landcover_wood|landuse_pitch)$/, { "fill-color": "#dfe3cd" }],
-  [/^landuse_(hospital|school)$/, { "fill-color": "#f1e0cf" }],
-  [/^water$/, { "fill-color": "#bcc6dd" }],
-  [/^waterway_(river|other|tunnel)$/, { "line-color": "#9eabca" }],
-  [/^building$/, { "fill-color": "#e6dccd" }],
-  [/^building-3d$/, { "fill-extrusion-color": "#e6dccd" }],
-  [/^(road|bridge|tunnel)_(minor|street|service_track|link|path_pedestrian)$/, { "line-color": "#fffdf8" }],
-  [/^(road|bridge|tunnel)_secondary_tertiary$/, { "line-color": "#fbf1df" }],
-  [/^(road|bridge|tunnel)_trunk_primary$/, { "line-color": "#f2d8b6" }],
-  [/^(road|bridge|tunnel)_motorway(_link)?$/, { "line-color": "#e8c9a0" }],
-  [/_casing$/, { "line-color": "#d9ccb7" }],
-  [/_(major|transit)_rail$/, { "line-color": "#a3978a" }],
-  [/^label_(city|town|village|other)/, { "text-color": "#201c18", "text-halo-color": "#f3eee4" }],
-  [/^highway-name/, { "text-color": "#6b5f52", "text-halo-color": "#fbf8f2" }],
-  [/^poi_/, { "text-color": "#6b5f52", "text-halo-color": "#f3eee4" }],
-  [/^(water_name|waterway_line_label)/, { "text-color": "#22325f", "text-halo-color": "#f3eee4" }],
+  [/^background$/, { "background-color": "#f5f6f2" }],
+  [/^landuse_residential$/, { "fill-color": "#eceee9" }],
+  [/^(park|landcover_grass|landcover_wood|landuse_pitch)$/, { "fill-color": "#d9e6da" }],
+  [/^landuse_(hospital|school)$/, { "fill-color": "#e9ece4" }],
+  [/^water$/, { "fill-color": "#c4d8de" }],
+  [/^waterway_(river|other|tunnel)$/, { "line-color": "#9fbcc6" }],
+  [/^building$/, { "fill-color": "#e2e6e0" }],
+  [/^building-3d$/, { "fill-extrusion-color": "#e2e6e0" }],
+  [/^(road|bridge|tunnel)_(minor|street|service_track|link|path_pedestrian)$/, { "line-color": "#ffffff" }],
+  [/^(road|bridge|tunnel)_secondary_tertiary$/, { "line-color": "#fbfcf9" }],
+  [/^(road|bridge|tunnel)_trunk_primary$/, { "line-color": "#e3ece4" }],
+  [/^(road|bridge|tunnel)_motorway(_link)?$/, { "line-color": "#cddfd1" }],
+  [/_casing$/, { "line-color": "#d3dad4" }],
+  [/_(major|transit)_rail$/, { "line-color": "#9aa49e" }],
+  [/^label_(city|town|village|other)/, { "text-color": "#1c2420", "text-halo-color": "#f5f6f2" }],
+  [/^highway-name/, { "text-color": "#424e48", "text-halo-color": "#ffffff" }],
+  [/^poi_/, { "text-color": "#424e48", "text-halo-color": "#f5f6f2" }],
+  [/^(water_name|waterway_line_label)/, { "text-color": "#2f5560", "text-halo-color": "#f5f6f2" }],
 ]
 
 function applyPalette(map: MapLibreMap) {
