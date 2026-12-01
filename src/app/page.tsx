@@ -12,6 +12,7 @@ import {
   getBusiness,
   getProperties,
   mapLocations,
+  propertyDisplayName,
   propertySummaries,
   testimonials,
 } from "@/lib/content"
@@ -21,8 +22,16 @@ export default function HomePage() {
   const properties = getProperties()
   const summaries = propertySummaries()
   const total = properties.length
-  // Hero photo: the first PG with a cover
-  const heroCover = properties.map((p) => coverImage(p)).find(Boolean)
+  // Hero photos: the first PG with a cover, plus one of its rooms; labels are real facts
+  // (the PG's name and the photo's room type)
+  const heroPg = properties.find((p) => coverImage(p))
+  const heroCover = heroPg && coverImage(heroPg)
+  const heroRoom = heroPg?.gallery.find((g) => g.category === "room" && g.src !== heroCover?.src)
+  const heroName = heroPg ? propertyDisplayName(heroPg) : business.city
+  const heroPhotos = [
+    { image: heroCover, note: heroName },
+    ...(heroRoom ? [{ image: heroRoom, note: `${heroName}, a bedroom` }] : []),
+  ]
 
   return (
     <>
@@ -33,8 +42,7 @@ export default function HomePage() {
         values={business.values}
         count={total}
         city={business.city}
-        cover={heroCover}
-        coverLabel="building front or best room, in daylight"
+        photos={heroPhotos}
         phone={business.contact.phone}
       />
 
@@ -89,7 +97,7 @@ export default function HomePage() {
         tone="deep"
       >
         <CallBlock phone={business.contact.phone} hours={business.contact.hours} />
-        <VadodaraSkyline className="mt-20 -mb-24 text-leaf/80 md:-mb-36" />
+        <VadodaraSkyline className="mt-20 -mb-24 text-white/60 md:-mb-36" />
       </Section>
     </>
   )

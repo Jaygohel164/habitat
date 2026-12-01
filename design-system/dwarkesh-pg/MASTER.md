@@ -1,52 +1,58 @@
-# Dwarkesh PG design system: MASTER (theme "Under the banyan", v2.0, 2026-12-01)
+# Dwarkesh PG design system: MASTER (theme "Notebook", v3.0, 2026-12-01)
 
-Owner asked (2026-12-01) for a complete, simple and subtle new theme. It replaces Direction A
-("Jaali & lime-wash": cream, terracotta, indigo, lattice textures). Motion is unchanged.
+Owner picked "Notebook" (2026-12-01) from four mock-ups (kite festival, marigold, notebook,
+night lights). It replaces "Under the banyan" (v2) and Direction A (v1).
 Live reference: `/design-system` route and Storybook (`npm run storybook`).
 
 ## Idea
-Vadodara takes its name from the *vad*, the banyan tree. Cool shade, quiet type, one green.
-Calm surfaces let the real photographs carry the colour; the arch is the one memorable shape.
-One dark moment only: the deep-green ending (Contact + footer).
+A student's ruled notebook: the people this is for are students and working bachelors.
+Paper with faint blue rules, ballpoint-blue ink, highlighter marks, real room photos taped in
+like polaroids, a few handwritten notes. One blue ending (Contact + footer).
 
 ## Colour (tokens in `src/app/globals.css`)
 | Role | Token | Hex | Contrast |
 |---|---|---|---|
-| Shade white ground | `--background` | `#F5F6F2` | ink 14.6:1 |
-| Leaf tint band | `--secondary` / `--muted` | `#E7EDE7` | muted ink 7.3:1 |
+| Notebook paper | `--background` | `#FBFBF7` (+ rules `--rule` `#DFE6F5` every 32px) | ink 14.2:1 |
+| Highlighter band | `--secondary` | `#FFF3A3` | ink 13.1:1, muted 8.9:1 |
+| Pale blue fill | `--muted` | `#EEF1F9` | empty photo / map frames |
 | Card | `--card` | `#FFFFFF` | |
-| Ink | `--foreground` | `#1C2420` | |
-| Muted ink | `--muted-foreground` | `#424E48` (deep band `#C3D0C8`) | 8.1:1 on ground |
-| Banyan green (action) | `--primary` | `#2E5E4A` | white 7.5:1 |
-| Deep green (ending) | `--deep`, `.dark` | `#183229` | text `#EEF2EE` 12.2:1 |
-| Leaf (accent on deep) | `--leaf` | `#B7D3C1` | on deep 8.6:1 |
+| Ink | `--foreground` | `#1A2550` | |
+| Muted ink | `--muted-foreground` | `#36406A` (blue band `#DBE3FA`) | 9.7:1 on paper |
+| Ballpoint blue (action) | `--primary`, `--deep` | `#1F3A93` | white 10.1:1 |
+| Highlight | `--highlight` | `#FFF06A` | heading marks, tape; on blue 8.6:1 |
+| Margin red | `--margin` | `#E05D5D` | decoration only (hero margin line, desktop) |
 
-Section tones: plain ground; `band` = leaf tint (Life at Dwarkesh PG); `deep` = Contact + footer.
-No lattice textures on bands; the faint lattice remains only inside empty photo slots and the map frame.
+Section tones: plain paper (rules show); `band` = highlighter (Life at Dwarkesh PG); `deep` = Contact + footer.
 
 ## Type
-Three roles (all set in `src/lib/fonts.ts`):
-- **Wordmark** (`--font-display`, `.wordmark`): wide capitals for DWARKESH PG only (hero, header,
-  footer). The owner picked **Scenesa** (Funtype), personal-use only until a commercial licence is
-  bought, and this repo is public, so **Unbounded** (SIL OFL) stands in; swapping is one block in `fonts.ts`.
-- **Headings** (`--font-heading`, `h1–h3`, `.type-display`, `font-heading`): **Bricolage Grotesque**,
-  sentence case, weight 600, tracking −0.025em. Also the tagline (500), lead paragraphs, FAQ questions,
-  addresses and the phone number (400). Sections clamp(2.2rem, 4.6vw, 4rem).
-- **Text** (`--font-sans`): **Hind Vadodara** 400/500/600 for body and UI (Gujarati/Latin, named after the city); 16px minimum.
-- Write copy in sentence case; only the wordmark is set in capitals. Gujarati subset added only once the owner confirms Gujarati copy.
+Four roles (all set in `src/lib/fonts.ts`):
+- **Wordmark** (`--font-display`, `.wordmark`): wide capitals for DWARKESH PG only. Scenesa (owner's pick)
+  is personal-use only and the repo is public, so **Unbounded** (SIL OFL) stands in.
+- **Headings** (`--font-heading`, `h1–h3`, `.type-display`): **Space Grotesk**, sentence case, 700,
+  tracking −0.03em. Also lead paragraphs and FAQ questions. Sections clamp(2.2rem, 4.6vw, 4rem).
+- **Hand** (`--font-hand`, `font-hand`): **Kalam** 700, for a few notes only: the tagline, polaroid
+  labels, "Photos coming soon", the phone number. Never for body text.
+- **Text** (`--font-sans`): **Hind Vadodara** 400/500/600 (Gujarati/Latin, named after the city); 16px minimum.
 
-### Signature: start and end
-- **Hero:** stacked wordmark DWARKESH / PG (PG in banyan green), letters rising out of their masks one by one,
-  "PERMANENT / GOODVIBES" (small tracked caps, P and G in banyan green) wipes in beside "PG", then a green
-  rule draws and the tagline wipes in ("Your comfort zone, away from your hometown."), with the
-  values Comfort ◆ Care ◆ Community (lattice diamonds as separators).
-- **Footer:** the same wordmark across the full width on deep green (PG in leaf, "Permanent Goodvibes" under it),
-  tagline + values + "Call to book a visit",
-  replaying the letter rise when it scrolls in.
+### Signature motion
+- **Highlighter swipe:** every section heading gets a highlighter mark (`.highlight`) that swipes
+  across once as it arrives (`HighlightHeading`); on the blue ending it is a thin underline.
+- **Polaroids:** hero photos drop onto the page on load and drift apart while scrolling; the Life
+  strip of four polaroids slides sideways with the scroll; a polaroid straightens and lifts on hover.
+- **Hover/tap:** PG cards lift 2px with a shadow and their photo zooms 1.03; buttons press 1px.
 
-- **Closing call (Contact):** "Ready for permanent goodvibes?" over an original line drawing of Vadodara
-  (`VadodaraSkyline`: palace front and tower, temple spire with its flag, the city gate, chhatris), in
-  leaf on deep green, drawing itself once with DrawSVG; complete without motion.
+### Layout
+- **Hero:** DWARKESH PG across the page (two lines on phones), handwritten tagline, values, intro,
+  two taped polaroids (labels from real facts: PG name, room type). Phones: name, tagline, photos, rest.
+- **Our PGs:** photo cards in a grid (1/2/3 columns); details open full-width right under the card,
+  one at a time; coming-soon cards are dashed with a handwritten note (no empty photo on phones).
+- **Life at Dwarkesh PG:** lead line, polaroid strip (Living room, Common area, Bedroom, Kitchen),
+  checklist + "Who it's for" paper cards.
+- **Contact:** "Ready for permanent goodvibes?" with the phone number in handwriting, over the
+  original Vadodara skyline line drawing (`VadodaraSkyline`, white on blue, draws itself once).
+- **Footer:** DWARKESH PG across the full width (PG in highlighter yellow, "Permanent Goodvibes"
+  under it), handwritten tagline, values, call button; letters rise as it scrolls in; the blurred
+  dome photo behind it (licence to confirm, see the checklist).
 
 ### Rooms and facilities
 - **Room cards** (`RoomCards`): one card per sharing type; rent large in the display face, deposit,

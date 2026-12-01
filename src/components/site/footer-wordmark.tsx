@@ -71,7 +71,7 @@ export function FooterWordmark({
             {last && (
               <>
                 {" "}
-                <span data-fw-word className="text-leaf">
+                <span data-fw-word className="text-highlight">
                   {last}
                 </span>
               </>
@@ -80,7 +80,7 @@ export function FooterWordmark({
         </p>
         {meaning && (
           <p data-fw-meaning>
-            <BrandMeaning text={meaning} initialClassName="text-leaf" className="text-xs md:text-sm" />
+            <BrandMeaning text={meaning} initialClassName="text-highlight" className="text-xs md:text-sm" />
           </p>
         )}
       </div>
@@ -88,8 +88,8 @@ export function FooterWordmark({
         <div className="flex flex-col gap-4">
           {tagline && (
             <p className="flex items-center gap-4">
-              <span data-fw-rule aria-hidden className="h-px w-10 shrink-0 bg-leaf md:w-14" />
-              <span data-fw-tagline className="font-heading text-[clamp(1.4rem,2.4vw,2.1rem)] leading-tight font-medium">
+              <span data-fw-rule aria-hidden className="h-px w-10 shrink-0 bg-highlight md:w-14" />
+              <span data-fw-tagline className="font-hand text-[clamp(1.6rem,2.6vw,2.3rem)] leading-tight font-bold">
                 {tagline}
               </span>
             </p>

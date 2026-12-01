@@ -11,14 +11,14 @@ import type { RoomType } from "@/content/model"
 export const metadata: Metadata = { title: "Design system" }
 
 const colors = [
-  { name: "Shade white", token: "--background", hex: "#F5F6F2", note: "Ground · ink 14.6:1" },
-  { name: "Leaf tint", token: "--secondary", hex: "#E7EDE7", note: "Alternate sections" },
-  { name: "Card", token: "--card", hex: "#FFFFFF", note: "Panels, room cards" },
-  { name: "Ink", token: "--foreground", hex: "#1C2420", note: "Text" },
-  { name: "Muted ink", token: "--muted-foreground", hex: "#424E48", note: "8.1:1 on ground" },
-  { name: "Banyan green", token: "--primary", hex: "#2E5E4A", note: "Actions · white 7.5:1" },
-  { name: "Deep green", token: "--deep", hex: "#183229", note: "Contact + footer · 12.2:1" },
-  { name: "Leaf", token: "--leaf", hex: "#B7D3C1", note: "Accents on deep green · 8.6:1" },
+  { name: "Notebook paper", token: "--background", hex: "#FBFBF7", note: "Ground, faint rules · ink 14.2:1" },
+  { name: "Highlighter", token: "--secondary", hex: "#FFF3A3", note: "Life band · ink 13.1:1" },
+  { name: "Card", token: "--card", hex: "#FFFFFF", note: "PG cards, polaroids" },
+  { name: "Ink", token: "--foreground", hex: "#1A2550", note: "Text" },
+  { name: "Muted ink", token: "--muted-foreground", hex: "#36406A", note: "9.7:1 on paper" },
+  { name: "Ballpoint blue", token: "--primary", hex: "#1F3A93", note: "Actions · white 10.1:1; the ending" },
+  { name: "Highlight", token: "--highlight", hex: "#FFF06A", note: "Heading marks, tape · on blue 8.6:1" },
+  { name: "Margin red", token: "--margin", hex: "#E05D5D", note: "Notebook margin line (decoration)" },
 ]
 
 const sampleRooms: RoomType[] = [
@@ -29,7 +29,7 @@ const sampleRooms: RoomType[] = [
 
 export default function DesignSystemPage() {
   return (
-    <Section title="Dwarkesh PG design system" eyebrow="Theme · Under the banyan" intro="Vadodara is named after the vad, the banyan: shade white, banyan green and one deep-green ending; Bricolage Grotesque and Hind Vadodara; an arch for the lead photographs.">
+    <Section title="Dwarkesh PG design system" eyebrow="Theme · Notebook" intro="A student\u2019s ruled notebook: paper, ballpoint blue, highlighter marks and taped-in polaroids; Space Grotesk, Kalam handwriting and Hind Vadodara.">
       <h3 className="mb-6 text-3xl">Colour</h3>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {colors.map((c) => (
@@ -48,10 +48,10 @@ export default function DesignSystemPage() {
       <dl className="flex flex-col divide-y divide-border border-y border-border">
         {[
           ["Wordmark · Display 600", "wordmark text-7xl font-semibold tracking-[-0.03em]", "Dwarkesh PG"],
-          ["Section · Bricolage 600", "type-display text-5xl", "5 PGs across Vadodara."],
-          ["Title · Bricolage 600", "type-display text-2xl", "Double sharing"],
-          ["Tagline · Bricolage 500", "font-heading text-4xl font-medium", "Your comfort zone, away from your hometown."],
-          ["Lead · Bricolage 400", "font-heading text-3xl leading-snug", "Moving to Vadodara shouldn’t feel like checking into a hostel."],
+          ["Section · Space Grotesk 700", "type-display text-5xl", "5 PGs across Vadodara."],
+          ["Title · Space Grotesk 600", "type-display text-2xl", "Double sharing"],
+          ["Tagline · Kalam 700", "font-hand text-4xl font-bold text-primary", "Your comfort zone, away from your hometown."],
+          ["Lead · Space Grotesk 500", "font-heading text-3xl leading-snug font-medium", "Moving to Vadodara shouldn’t feel like checking into a hostel."],
           ["Lead · Hind Vadodara", "text-lg text-muted-foreground", "Rooms, prices, food and photos for every location."],
           ["Body · Hind Vadodara 16px", "text-base", "Body text and forms are set in Hind Vadodara, a typeface named after the city."],
         ].map(([label, cls, sample]) => (

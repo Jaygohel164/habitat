@@ -63,8 +63,8 @@ export const SwitchBetweenPGs: Story = {
     const btn = (slug: string) => doc.querySelector<HTMLElement>(`[data-row-for="${slug}"] :is([data-open-pg],[data-close-pg])`)!
     await userEvent.click(btn('pg-1'))
     await waitFor(() => expect(doc.getElementById('pg-1')).toBeVisible())
-    // details open right under their own row, not at the end of the list
-    await expect(doc.querySelector('[data-row-for="pg-1"]')!.contains(doc.getElementById('pg-1'))).toBe(true)
+    // details open right under their own card, not at the end of the list
+    await expect(doc.querySelector('[data-row-for="pg-1"]')!.nextElementSibling).toBe(doc.getElementById('pg-1'))
     await expect(btn('pg-1')).toHaveTextContent(/close details/i)
     await userEvent.click(btn('pg-2'))
     await expect(btn('pg-2')).toHaveAttribute('aria-expanded', 'true')

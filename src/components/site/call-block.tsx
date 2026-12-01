@@ -33,7 +33,7 @@ export function CallBlock({
         <>
           <a
             href={`tel:${phone}`}
-            className="w-fit rounded-sm font-heading text-[clamp(2.4rem,6vw,4.5rem)] leading-none tabular-nums underline decoration-1 underline-offset-[0.18em] transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="w-fit rounded-sm font-hand font-bold text-[clamp(2.6rem,6.5vw,5rem)] leading-none tabular-nums underline decoration-1 underline-offset-[0.18em] transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             {formatPhone(phone)}
           </a>

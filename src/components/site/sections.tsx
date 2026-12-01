@@ -27,7 +27,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { CountUp, Reveal, SplitHeading } from "@/components/motion/reveal"
+import { CountUp, HighlightHeading, Reveal } from "@/components/motion/reveal"
 import { Placeholder } from "@/components/site/placeholder"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
@@ -38,7 +38,7 @@ import { cn } from "@/lib/utils"
 
 // ------------------------------------------------------------------ frame
 
-/** Section frame: eyebrow, a heading that fills in on scroll, optional intro. */
+/** Section frame: eyebrow, a heading with a highlighter mark, optional intro. */
 export function Section({
   id,
   eyebrow,
@@ -73,9 +73,9 @@ export function Section({
             {eyebrow && (
               <p className="text-sm font-medium text-primary">{eyebrow}</p>
             )}
-            <SplitHeading id={id ? `${id}-title` : undefined} className="text-[clamp(2.2rem,4.6vw,4rem)]">
+            <HighlightHeading id={id ? `${id}-title` : undefined} className="text-[clamp(2.2rem,4.6vw,4rem)]">
               {title}
-            </SplitHeading>
+            </HighlightHeading>
           </div>
           {intro && <div className="self-end text-lg text-muted-foreground md:col-span-4">{intro}</div>}
         </header>

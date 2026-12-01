@@ -153,7 +153,7 @@ export function Gallery({
           <div key={ri} data-row="" className="flex flex-wrap gap-2 md:flex-nowrap md:gap-3">
             {row.map((t, i) => {
               const style = { flexGrow: t.ratio, flexBasis: 0, aspectRatio: String(t.ratio) }
-              const tileClass = "group relative min-w-[calc(50%-0.25rem)] overflow-hidden rounded-sm bg-secondary md:min-w-0"
+              const tileClass = "group relative min-w-[calc(50%-0.25rem)] overflow-hidden rounded-sm bg-muted md:min-w-0"
               return t.image ? (
                 <a
                   key={t.image.src}

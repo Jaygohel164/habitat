@@ -1,10 +1,11 @@
-import { Bricolage_Grotesque, Hind_Vadodara, Unbounded } from "next/font/google"
+import { Hind_Vadodara, Kalam, Space_Grotesk, Unbounded } from "next/font/google"
 
 /*
  * Type system (design-system/dwarkesh-pg/MASTER.md → Typography):
- * Theme "Under the banyan" (2026-12-01): quiet, sentence-case type.
+ * Theme "Notebook" (2026-12-01, owner's pick): a student's ruled notebook.
  * - Display: wide geometric capitals for the DWARKESH PG wordmark only (`wordmark` utility).
- * - Heading: Bricolage Grotesque for headings, PG names, prices, the tagline and lead lines.
+ * - Heading: Space Grotesk for headings, PG names, prices and lead lines.
+ * - Hand: Kalam (handwriting) for a few notes only: the tagline, photo labels, the phone number.
  * - Sans: Hind Vadodara (Gujarati/Latin, named after the city) for text and UI.
  * Add the "gujarati" subset once the owner confirms Gujarati copy for the site.
  *
@@ -29,10 +30,17 @@ export const displayFont = Unbounded({
   display: "swap",
 })
 
-export const headingFont = Bricolage_Grotesque({
+export const headingFont = Space_Grotesk({
   subsets: ["latin"],
-  axes: ["opsz"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-heading",
+  display: "swap",
+})
+
+export const handFont = Kalam({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-hand",
   display: "swap",
 })
 
@@ -44,4 +52,4 @@ export const sansFont = Hind_Vadodara({
 })
 
 /** All font CSS variables, for <html> and the Storybook decorator. */
-export const fontVariables = [displayFont.variable, headingFont.variable, sansFont.variable].join(" ")
+export const fontVariables = [displayFont.variable, headingFont.variable, handFont.variable, sansFont.variable].join(" ")

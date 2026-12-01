@@ -38,7 +38,7 @@ export function PhotoSlot({ label, className }: { label: string; className?: str
       data-placeholder=""
       role="img"
       aria-label={`Photo to come: ${label}`}
-      className={cn("jaali-texture relative flex size-full items-end bg-secondary", className)}
+      className={cn("jaali-texture relative flex size-full items-end bg-muted", className)}
     >
       <span className="m-3 rounded-sm bg-background/90 px-2 py-1 text-xs text-muted-foreground">Photo: {label}</span>
     </div>

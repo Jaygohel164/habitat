@@ -112,7 +112,7 @@ export function PropertyShowcase({
             </div>
           </div>
           <div data-showcase-cover="" className="md:col-span-5">
-            <ArchFrame className="aspect-[4/5] w-full bg-secondary">
+            <ArchFrame className="aspect-[4/5] w-full bg-muted">
               <Photo image={coverImage(p)} label={`${name}: building or best room`} sizes="(min-width: 768px) 40vw, 100vw" />
             </ArchFrame>
           </div>
@@ -298,7 +298,7 @@ export function PropertyShowcase({
                       data-open-pg={o.slug}
                       className="group flex flex-col gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
-                      <span className="relative block aspect-[4/3] overflow-hidden rounded-sm bg-secondary">
+                      <span className="relative block aspect-[4/3] overflow-hidden rounded-sm bg-muted">
                         <Photo
                           image={o.cover ?? undefined}
                           label={o.name}
@@ -311,7 +311,7 @@ export function PropertyShowcase({
                     </a>
                   ) : (
                     <div className="flex flex-col gap-3">
-                      <span className="relative block aspect-[4/3] overflow-hidden rounded-sm bg-secondary">
+                      <span className="relative block aspect-[4/3] overflow-hidden rounded-sm bg-muted">
                         <Photo label={o.name} />
                       </span>
                       <span className="type-display text-lg">{o.name}</span>

@@ -4,20 +4,21 @@ import { useRef } from "react"
 import Link from "next/link"
 import { ArrowDownIcon, MapPinIcon, PhoneIcon } from "lucide-react"
 
-import { LatticeReveal } from "@/components/brand/jaali"
 import { BrandMeaning, BrandValues } from "@/components/site/brand-meaning"
 import { Photo } from "@/components/site/placeholder"
 import { buttonVariants } from "@/components/ui/button"
 import type { GalleryImage } from "@/content/model"
-import { DESKTOP_MOTION, MOTION_OK, SplitText, gsap, useGSAP } from "@/lib/gsap"
+import { MOTION_OK, SplitText, gsap, useGSAP } from "@/lib/gsap"
 import { countWord } from "@/lib/words"
 import { cn } from "@/lib/utils"
 
+/** A photo taped into the notebook, with a short handwritten label (real facts only). */
+export type HeroPhoto = { image?: GalleryImage; note: string }
+
 /**
- * Cinematic hero. Desktop: the arched photo is a clip-path window onto a full-bleed
- * image; scrolling pins the hero and opens the arch to the full screen while the
- * headline steps aside and a second line arrives. Phones: the arch sits under the
- * copy with the lattice reveal, no pinning.
+ * Notebook hero: DWARKESH PG written across the page, the tagline in handwriting, and two
+ * real room photos taped in like polaroids. On load the letters rise, the tagline writes
+ * itself in and the photos drop onto the page; while scrolling they drift apart gently.
  */
 export function Hero({
   name,
@@ -26,192 +27,187 @@ export function Hero({
   values,
   count,
   city,
-  cover,
-  coverLabel,
+  photos,
   phone,
 }: {
-  /** The wordmark, e.g. "Dwarkesh PG": shown huge, its last word on its own line */
+  /** The wordmark, e.g. "Dwarkesh PG" */
   name: string
   /** What the initials stand for, e.g. "Permanent Goodvibes", shown beside "PG" */
   meaning: string | null
-  /** One line under the wordmark */
+  /** One handwritten line under the wordmark */
   tagline: string | null
   /** e.g. Comfort · Care · Community */
   values: string[]
   /** How many PGs the business runs */
   count: number
   city: string
-  cover?: GalleryImage
-  coverLabel: string
+  /** Up to two photos; the first is the big one */
+  photos: HeroPhoto[]
   /** Visits are booked by phone; without a number the button goes to the Contact section */
   phone: string | null
 }) {
   const root = useRef<HTMLElement>(null)
-  // "Dwarkesh PG" → "Dwarkesh" / "PG"
+  // "Dwarkesh PG" → "Dwarkesh" + "PG"
   const words = name.trim().split(/\s+/)
   const last = words.length > 1 ? words.pop() : undefined
   const first = words.join(" ")
+  const [big, small] = photos
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia()
-
-      mm.add(MOTION_OK, () => {
-        // Wordmark: letters rise out of their own masks; the tagline then draws in from the left
+      gsap.matchMedia().add(MOTION_OK, () => {
+        // Letters rise out of their masks; masks come off when they land (no clipped tops at rest)
         const split = SplitText.create("[data-hero-word]", { type: "chars", mask: "chars", aria: "none" })
-        // Masks come off once the letters land, so tall glyphs are never clipped at rest
         const tl = gsap.timeline({ delay: 0.15, onComplete: () => split.revert() })
-        tl.from(split.chars, { yPercent: 115, duration: 1.1, stagger: 0.045, ease: "expo.out" })
-          .from("[data-hero-rule]", { scaleX: 0, transformOrigin: "left center", duration: 0.8, ease: "expo.inOut" }, 0.55)
-          .fromTo(
-            "[data-hero-tagline]",
-            { clipPath: "inset(0% 100% -20% 0%)" },
-            { clipPath: "inset(0% 0% -20% 0%)", duration: 1, ease: "expo.inOut", clearProps: "clipPath" },
-            0.7,
-          )
+        tl.from(split.chars, { yPercent: 115, duration: 1.1, stagger: 0.04, ease: "expo.out" })
           .fromTo(
             "[data-hero-meaning]",
             { clipPath: "inset(0% 100% 0% 0%)" },
             { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.inOut", clearProps: "clipPath" },
             0.5,
           )
-          .from("[data-hero-fade]", { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1 }, 0.9)
-        return () => split.revert()
-      })
+          // the tagline writes itself in, left to right, like a pen
+          .fromTo(
+            "[data-hero-tagline]",
+            { clipPath: "inset(-20% 100% -30% 0%)" },
+            { clipPath: "inset(-20% 0% -30% 0%)", duration: 1.3, ease: "power1.inOut", clearProps: "clipPath" },
+            0.7,
+          )
+          // photos drop onto the page and settle at their tilt
+          .from(
+            "[data-polaroid]",
+            { y: -60, rotate: "+=10", scale: 1.08, autoAlpha: 0, duration: 1, stagger: 0.18, ease: "back.out(1.6)" },
+            0.45,
+          )
+          .from("[data-hero-fade]", { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 1)
 
-      // Phones: the hero photo settles from a slight zoom as it scrolls past
-      mm.add("(prefers-reduced-motion: no-preference) and (max-width: 767px)", () => {
-        gsap.fromTo(
-          "[data-hero-mobile-zoom]",
-          { scale: 1.18, yPercent: -4 },
-          {
-            scale: 1,
-            yPercent: 4,
-            ease: "none",
-            scrollTrigger: { trigger: "[data-hero-mobile-photo]", start: "top bottom", end: "bottom top", scrub: true },
-          },
-        )
-      })
-
-      mm.add(DESKTOP_MOTION, () => {
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: root.current, start: "top top", end: "+=110%", scrub: 0.6, pin: true },
+        // while scrolling, the two photos drift apart a little
+        gsap.to("[data-drift='slow']", {
+          yPercent: -6,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
         })
-        tl.fromTo(
-          "[data-hero-window]",
-          { clipPath: "inset(13% 5% 0% 50% round 22vw 22vw 0vw 0vw)" },
-          { clipPath: "inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)" },
-        )
-          .to("[data-hero-copy]", { xPercent: -12, autoAlpha: 0 }, 0)
-          .fromTo("[data-hero-shade]", { opacity: 0 }, { opacity: 1 }, 0.35)
-          .fromTo("[data-hero-second]", { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1 }, 0.55)
-          .fromTo("[data-hero-photo]", { scale: 1.12 }, { scale: 1 }, 0)
+        gsap.to("[data-drift='fast']", {
+          yPercent: -22,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
+        })
+        return () => split.revert()
       })
     },
     { scope: root },
   )
 
   return (
-    <section ref={root} aria-labelledby="hero-title" className="relative isolate overflow-hidden md:h-svh md:min-h-[640px]">
-      {/* Desktop: full-bleed photo shown through an arch-shaped window */}
-      <div data-hero-window className="absolute inset-0 hidden [clip-path:inset(13%_5%_0%_50%_round_22vw_22vw_0vw_0vw)] md:block">
-        <div data-hero-photo className="absolute inset-0">
-          <Photo image={cover} label={coverLabel} priority sizes="100vw" />
-        </div>
-        <div
-          data-hero-shade
-          className="absolute inset-0 bg-gradient-to-t from-deep/85 via-deep/30 to-transparent opacity-0"
-        />
-        <div className="absolute inset-y-0 right-[5%] left-[50%] top-[13%]">
-          <LatticeReveal cols={7} rows={9} />
-        </div>
-        <p
-          data-hero-second
-          className="type-display absolute right-0 bottom-0 left-0 mx-auto max-w-6xl px-8 pb-16 text-4xl text-white opacity-0 lg:text-5xl"
-        >
-          Every room photographed.
-          <br />
-          Every price listed.
-        </p>
-      </div>
-
-      <div className="relative mx-auto grid max-w-6xl px-4 pt-10 pb-14 sm:px-6 md:h-full md:items-center md:pt-0 md:pb-0 lg:px-8">
-        <div data-hero-copy className="flex max-w-xl flex-col gap-7 md:max-w-[44%]">
-          <p data-hero-fade className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary-active">
+    <section ref={root} aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+      {/* the notebook's red margin line */}
+      <span
+        aria-hidden
+        className="absolute inset-y-0 left-[max(0.75rem,calc((100vw-72rem)/2-0.25rem))] hidden w-px bg-margin/70 md:block"
+      />
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-4 pt-10 pb-16 sm:px-6 md:gap-14 md:pt-16 md:pb-24 lg:px-8">
+        <div className="flex flex-col gap-5">
+          <p data-hero-fade className="flex items-center gap-2 text-sm font-medium tracking-wide text-primary">
             <MapPinIcon className="size-4" aria-hidden />
             {city}, Gujarat · {count} locations
           </p>
-          <div className="flex flex-col gap-5">
-            {/* The label keeps the name whole for screen readers once the letters are split;
-                the text itself reads "Dwarkesh PG" for search engines.
-                Sized from the column width so "DWARKESH" (7.1em wide) always fits on one line. */}
-            <h1
-              id="hero-title"
-              aria-label={meaning ? `${name}: ${meaning}` : name}
-              className="wordmark flex flex-col text-[min(calc((100vw-2rem)/7.4),4.8rem)] leading-[0.92] font-semibold tracking-[-0.03em] whitespace-nowrap md:text-[calc((min(100vw,72rem)-4rem)*0.44/7.4)]"
-            >
-              <span data-hero-word className="block">
-                {first}
+          {/* Phones: two lines (DWARKESH / PG). Desktop: one line across the page.
+              Sizes come from the width so the name never wraps or spills. */}
+          <h1
+            id="hero-title"
+            aria-label={meaning ? `${name}: ${meaning}` : name}
+            className="wordmark flex flex-col text-[min(calc((100vw-2rem)/7.4),4.8rem)] leading-[0.92] font-semibold tracking-[-0.03em] whitespace-nowrap md:flex-row md:items-end md:gap-[0.28em] md:text-[calc((min(100vw,72rem)-4rem-9rem)/9.6)]"
+          >
+            <span data-hero-word className="block">
+              {first}
+            </span>
+            {last && " "}
+            {last && (
+              <span className="flex items-end gap-4">
+                <span data-hero-word className="block text-primary">
+                  {last}
+                </span>{" "}
+                {/* PG = Permanent Goodvibes: the initials light up */}
+                {meaning && (
+                  <span data-hero-meaning className="mb-[0.14em] block">
+                    <BrandMeaning text={meaning} stacked className="text-xs leading-snug text-foreground md:text-sm" />
+                  </span>
+                )}
               </span>
-              {last && " "}
-              {last && (
-                <span className="flex items-end gap-4">
-                  <span data-hero-word className="block text-primary">
-                    {last}
-                  </span>{" "}
-                  {/* PG = Permanent Goodvibes: the initials light up */}
-                  {meaning && (
-                    <span data-hero-meaning className="mb-[0.14em] block">
-                      <BrandMeaning text={meaning} stacked className="text-xs leading-snug text-foreground md:text-sm" />
-                    </span>
-                  )}
-                </span>
-              )}
-            </h1>
+            )}
+          </h1>
+        </div>
+
+        {/* Phones: tagline, then the photos (a real room on the first screen), then the rest */}
+        <div className="grid gap-7 md:grid-cols-12 md:items-start md:gap-10">
+          <div className="contents md:col-span-6 md:flex md:flex-col md:gap-7 md:pt-6">
             {tagline && (
-              <p className="flex items-center gap-4">
-                <span data-hero-rule aria-hidden className="h-px w-10 shrink-0 bg-primary md:w-14" />
-                <span
-                  data-hero-tagline
-                  className="font-heading text-[clamp(1.3rem,2.2vw,2.1rem)] leading-tight font-medium text-foreground"
-                >
-                  {tagline}
-                </span>
+              <p
+                data-hero-tagline
+                className="order-1 md:order-none font-hand text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.15] font-bold text-primary"
+              >
+                {tagline}
               </p>
             )}
-            <div data-hero-fade>
+            <div data-hero-fade className="order-3 md:order-none">
               <BrandValues values={values} className="text-muted-foreground" />
             </div>
-          </div>
-          {/* Phones: the arch sits right under the name, so a real room is on the first screen;
-              it settles from a slight zoom as you scroll (the phone version of the desktop opening) */}
-          <div data-hero-mobile-photo className="arch relative -mx-1 aspect-[5/4] overflow-hidden md:hidden">
-            <div data-hero-mobile-zoom className="absolute inset-0">
-              <Photo image={cover} label={coverLabel} priority sizes="100vw" />
+            <p data-hero-fade className="order-3 max-w-md text-lg text-muted-foreground md:order-none">
+              For students and working bachelors new to the city: {countWord(count)} Dwarkesh PG locations where you can live in
+              comfort. See each PG&apos;s photos, rooms and location, then call to book a visit.
+            </p>
+            <div data-hero-fade className="order-3 flex flex-col gap-3 sm:flex-row md:order-none">
+              {/* On phones the fixed call bar is always there, so the hero doesn't repeat it */}
+              <a
+                href={phone ? `tel:${phone}` : "/#contact"}
+                className={cn(buttonVariants({ size: "lg" }), "hidden md:inline-flex")}
+              >
+                <PhoneIcon data-icon="inline-start" aria-hidden />
+                Call to book a visit
+              </a>
+              <Link href="/#our-pgs" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group/a bg-card")}>
+                Explore our PGs
+                <ArrowDownIcon className="transition-transform group-hover/a:translate-y-0.5" aria-hidden />
+              </Link>
             </div>
-            <LatticeReveal cols={6} rows={5} />
           </div>
-          <p data-hero-fade className="max-w-md text-lg text-muted-foreground">
-            For students and working bachelors new to the city: {countWord(count)} Dwarkesh PG locations where you can live in
-            comfort. See each PG&apos;s photos, rooms and location, then call to book a visit.
-          </p>
-          <div data-hero-fade className="flex flex-col gap-3 sm:flex-row">
-            {/* On phones the fixed call bar is always there, so the hero doesn't repeat it */}
-            <a
-              href={phone ? `tel:${phone}` : "/#contact"}
-              className={cn(buttonVariants({ size: "lg" }), "hidden md:inline-flex")}
-            >
-              <PhoneIcon data-icon="inline-start" aria-hidden />
-              Call to book a visit
-            </a>
-            <Link href="/#our-pgs" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group/a")}>
-              Explore our PGs
-              <ArrowDownIcon className="transition-transform group-hover/a:translate-y-0.5" aria-hidden />
-            </Link>
+
+          {/* Two photos taped into the notebook */}
+          <div className="relative order-2 mx-auto w-full max-w-md pb-14 md:order-none md:col-span-6 md:max-w-none md:pb-24 md:pl-10">
+            {big && (
+              <div data-drift="slow">
+                <figure data-polaroid="" className="polaroid relative w-[84%] -rotate-2">
+                  <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-3" />
+                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                    <Photo image={big.image} label={big.note} priority sizes="(min-width: 768px) 40vw, 85vw" />
+                  </div>
+                  <figcaption className="absolute inset-x-0 bottom-2 pl-4 text-left font-hand text-lg text-primary">
+                    {big.note}
+                  </figcaption>
+                </figure>
+              </div>
+            )}
+            {small && (
+              <div data-drift="fast" className="absolute right-0 bottom-0 w-[52%]">
+                <figure data-polaroid="" className="polaroid relative rotate-3">
+                  <Tape className="-top-3 right-6 rotate-6" />
+                  <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+                    <Photo image={small.image} label={small.note} sizes="(min-width: 768px) 22vw, 45vw" />
+                  </div>
+                  <figcaption className="absolute inset-x-0 bottom-2 text-center font-hand text-base text-primary">
+                    {small.note}
+                  </figcaption>
+                </figure>
+              </div>
+            )}
           </div>
         </div>
       </div>
     </section>
   )
+}
+
+/** A strip of highlighter-yellow tape holding a photo to the page. */
+function Tape({ className }: { className?: string }) {
+  return <span aria-hidden className={cn("absolute z-10 h-6 w-20 bg-highlight/75 shadow-sm", className)} />
 }

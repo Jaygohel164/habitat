@@ -2,7 +2,7 @@
 
 import { useRef } from "react"
 
-import { MOTION_OK, SplitText, gsap, useGSAP } from "@/lib/gsap"
+import { MOTION_OK, gsap, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
 
 /**
@@ -34,90 +34,50 @@ export function Reveal({ children, className, stagger = 0.08 }: { children: Reac
 }
 
 /**
- * Section heading whose words fill from pale to ink as you scroll (the effect from the
- * reference recording), finished early so it is never left half-readable.
- * mode "rise": lines slide up out of a mask once, used for hero-sized type.
+ * Section heading with a highlighter mark: the mark swipes across once as the heading
+ * arrives (the Notebook theme's signature moment). Fully marked without motion.
  */
-export function SplitHeading({
+export function HighlightHeading({
   as: Tag = "h2",
   children,
   className,
-  mode = "fill",
   id,
 }: {
   as?: "h1" | "h2" | "h3"
-  children: string
+  children: React.ReactNode
   className?: string
-  mode?: "fill" | "rise"
   id?: string
 }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION_OK, () => {
-        if (!ref.current) return
-        const split = SplitText.create(ref.current, {
-          type: mode === "fill" ? "words" : "lines",
-          mask: mode === "rise" ? "lines" : undefined,
-          aria: "auto",
-          autoSplit: true,
-          onSplit(self) {
-            if (mode === "rise") {
-              return gsap.from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.09, ease: "expo.out", delay: 0.15 })
-            }
-            // Phones: tied to the finger, the fill often stops half-grey (short screen, call bar
-            // at the bottom), so there it plays once, word by word, as the heading arrives.
-            if (window.matchMedia("(max-width: 767px)").matches) {
-              return gsap.fromTo(
-                self.words,
-                { opacity: 0.18 },
-                { opacity: 1, duration: 0.5, stagger: 0.09, ease: "power1.out", scrollTrigger: { trigger: ref.current, start: "top 85%", once: true } }
-              )
-            }
-            return gsap.fromTo(
-              self.words,
-              { opacity: 0.18 },
-              {
-                opacity: 1,
-                ease: "none",
-                stagger: 0.12,
-                scrollTrigger: { trigger: ref.current, start: "top 88%", end: "top 45%", scrub: true },
-              }
-            )
-          },
-        })
-        return () => split.revert()
+        const mark = ref.current?.querySelector("[data-highlight]")
+        if (!mark) return
+        gsap.fromTo(
+          mark,
+          { backgroundSize: "0% 100%" },
+          {
+            backgroundSize: "100% 100%",
+            duration: 1.1,
+            ease: "power2.inOut",
+            delay: 0.15,
+            scrollTrigger: { trigger: ref.current, start: "top 85%", once: true },
+          }
+        )
       })
     },
     { scope: ref }
   )
   return (
     <Tag ref={ref} id={id} className={className}>
-      {children}
+      <span data-highlight="" className="highlight">
+        {children}
+      </span>
     </Tag>
   )
 }
 
-/** Image wipe: the frame opens upward while the picture settles from a slight zoom. */
-export function ClipReveal({ children, className }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useGSAP(
-    () => {
-      gsap.matchMedia().add(MOTION_OK, () => {
-        const inner = ref.current?.firstElementChild
-        const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top 85%", once: true } })
-        tl.from(ref.current, { clipPath: "inset(100% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut" })
-        if (inner) tl.from(inner, { scale: 1.18, duration: 1.6, ease: "expo.out" }, 0)
-      })
-    },
-    { scope: ref }
-  )
-  return (
-    <div ref={ref} className={cn("overflow-hidden [clip-path:inset(0%_0%_0%_0%)]", className)}>
-      {children}
-    </div>
-  )
-}
 
 /** Counts up to a real, owner-provided number once it scrolls into view. */
 export function CountUp({ value, suffix = "", className }: { value: number; suffix?: string; className?: string }) {

@@ -180,7 +180,7 @@ export function MapCanvas({
       ref={box}
       role="region"
       aria-label={label}
-      className={cn("jaali-texture relative overflow-hidden rounded-sm border border-border bg-secondary", className)}
+      className={cn("jaali-texture relative overflow-hidden rounded-sm border border-border bg-muted", className)}
     >
       {!ready && (
         <p className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">

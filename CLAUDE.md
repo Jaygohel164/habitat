@@ -7,8 +7,8 @@ always "Dwarkesh PG". Planning docs: `docs/kickoff-report.md`, `docs/design-dire
 
 ## Status
 Direction A with expressive motion. **Single-page structure (owner-approved):** all 5 PGs live
-on the homepage. "Our PGs" = a list of PG rows; each PG's showcase opens right under its own row,
-one at a time (`PropertyExplorer` + `PropertyShowcase`); no per-PG pages. PG 1 has address, pin and 7 photos;
+on the homepage. "Our PGs" = photo cards in a grid; each PG's showcase opens full width right under its
+card, one at a time (`PropertyExplorer` + `PropertyShowcase`); no per-PG pages. PG 1 has address, pin and 7 photos;
 PGs 2–5 are placeholders. Proposal/spec: `docs/property-showcase-proposal.md`.
 
 ## Motion rules
@@ -55,10 +55,10 @@ in `node_modules/next/dist/docs/`.
   No About / Gallery / Facilities sections.
 - **Naming:** never show "PG 1 / PG 2". A PG shows its owner-given name, else its area
   ("Race Course"), else its label ("Location One", "Location Two", …), with the label as the eyebrow.
-- **Theme "Under the banyan" (2026-12-01):** shade white, banyan green `#2E5E4A`, deep-green
-  ending (Contact + footer); no lattice textures on bands. Wide capitals for the DWARKESH PG
-  wordmark only (`wordmark`); Bricolage Grotesque sentence-case headings; Hind Vadodara for text
-  (`src/lib/fonts.ts`). The owner's Scenesa font is personal-use only:
+- **Theme "Notebook" (2026-12-01, owner's pick):** ruled paper, ballpoint blue `#1F3A93`,
+  highlighter `#FFF06A` (heading marks swipe in), taped polaroid photos, blue ending (Contact +
+  footer). Wide capitals for the DWARKESH PG wordmark only (`wordmark`); Space Grotesk headings;
+  Kalam handwriting for a few notes (`font-hand`); Hind Vadodara for text (`src/lib/fonts.ts`). The owner's Scenesa font is personal-use only:
   never commit it (public repo); Unbounded stands in until a commercial licence is bought.
 
 ## Ground rules
